@@ -18,7 +18,8 @@
       "branded-sign-in/",
       "agent-cli/",
       "immutable-reports/",
-      "agent-prompt/"
+      "agent-prompt/",
+      "kits/"
     ],
     "devin-thomas/starter-pack": [
       "public/skills/starter-pack/",
