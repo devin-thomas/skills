@@ -406,6 +406,24 @@
       "prerequisites": [],
       "recommendationOnly": false,
       "sourceRef": "main"
+    },
+    {
+      "id": "kits",
+      "slug": "kits",
+      "title": "Kits",
+      "summary": "Check the Uppercut Labs kits for a released package that covers a need before writing new code, and use it when it fits.",
+      "category": "build",
+      "order": 11,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "kits/SKILL.md",
+      "sourceRef": "main",
+      "sourceRevision": "1581742c502d7ba349c116ed68a3ee50fd99fd9a",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [],
+      "prerequisites": [],
+      "recommendationOnly": false
     }
   ]
 }

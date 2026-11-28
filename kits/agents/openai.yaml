@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kits"
+  short_description: "Find an Uppercut Labs kit package before writing new code"
+  default_prompt: "Check whether an Uppercut Labs kit package already covers what this task needs, and use it if one fits."
