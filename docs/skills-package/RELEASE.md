@@ -2,6 +2,12 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.2.0 the kits skill, snapshots repinned to published commits
+
+Adds `kits`, which checks the Uppercut Labs kits catalog for a released package before an agent writes new code; the bundle has twenty skills. The `devin-thomas/skills` history was rewritten after 1.1.0, so its recorded pins no longer existed on GitHub and the compiler could not read them. Every `devin-thomas/skills` snapshot is repinned to published commit `5c691dd`, where each skill tree is identical to the tree at its old pin; no skill content changes. Starter Pack and Computer Setup keep `devin-thomas/starter-pack` `eafca0f`, and `vidchopper-cli` keeps `428963b`.
+
+Published to [npm as 1.2.0](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.2.0), with `latest` pointing to 1.2.0, from the gate-accepted tarball of `712274c` (27 of 27 checks). The registry and [GitHub release](https://github.com/devin-thomas/skills/releases/tag/v1.2.0) archives are byte-identical to it: SHA-256 `79193c29d4fc8bb88be006760657b37bae006f76449f7795bb22bdb2ffd04643` (release gate `--compare` against both). A clean `npx @uppercut-labs/skills@1.2.0 list` lists `kits`, and `add kits --host claude` installs it.
+
 ## 1.1.0 every skill at 1.1.0, programmatic harness retired
 
 Every owned skill and the installer move to 1.1.0. The catalog format version stays 1.0.0, because that is the format installers read. The programmatic harness skill is retired; `agent-cli` already covers driving Codex and other agent CLIs, so the bundle has nineteen skills. Quick Build drops its harness sentence and moves to `7d121b9`. Starter Pack and Computer Setup move to `devin-thomas/starter-pack` `eafca0f` (Starter Pack 1.1.0). The other snapshots keep their pins.
