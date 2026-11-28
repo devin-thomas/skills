@@ -17,7 +17,7 @@ for entry in skills:
     text = entry.read_text(encoding='utf-8')
     match = re.match(r'\A---\n(.*?)\n---\n', text, re.S)
     if not match:
-        errors.append(f'{entry.relative_to(root)}: missing frontmatter')
+        errors.append(f'{entry.relative_to(root).as_posix()}: missing frontmatter')
         continue
 
     fields = match.group(1)
@@ -25,32 +25,32 @@ for entry in skills:
     description_match = re.search(r'^description:\s*(.+)$', fields, re.M)
 
     if not name_match:
-        errors.append(f'{entry.relative_to(root)}: missing name')
+        errors.append(f'{entry.relative_to(root).as_posix()}: missing name')
     else:
         name = name_match.group(1).strip()
         if name != entry.parent.name:
-            errors.append(f'{entry.relative_to(root)}: folder/name mismatch')
+            errors.append(f'{entry.relative_to(root).as_posix()}: folder/name mismatch')
         if len(name) > 64:
-            errors.append(f'{entry.relative_to(root)}: name exceeds 64 characters')
+            errors.append(f'{entry.relative_to(root).as_posix()}: name exceeds 64 characters')
         if not skill_name_pattern.fullmatch(name):
-            errors.append(f'{entry.relative_to(root)}: name must use lowercase letters, digits, and hyphens')
+            errors.append(f'{entry.relative_to(root).as_posix()}: name must use lowercase letters, digits, and hyphens')
         if xml_tag_pattern.search(name):
-            errors.append(f'{entry.relative_to(root)}: name must not contain XML tags')
+            errors.append(f'{entry.relative_to(root).as_posix()}: name must not contain XML tags')
 
     if not description_match:
-        errors.append(f'{entry.relative_to(root)}: missing description')
+        errors.append(f'{entry.relative_to(root).as_posix()}: missing description')
     else:
         description = description_match.group(1).strip()
         if len(description) > 1024:
-            errors.append(f'{entry.relative_to(root)}: description exceeds 1024 characters')
+            errors.append(f'{entry.relative_to(root).as_posix()}: description exceeds 1024 characters')
         if xml_tag_pattern.search(description):
-            errors.append(f'{entry.relative_to(root)}: description must not contain XML tags')
+            errors.append(f'{entry.relative_to(root).as_posix()}: description must not contain XML tags')
 
     if len(text.splitlines()) >= 500:
-        errors.append(f'{entry.relative_to(root)}: entry point needs progressive disclosure')
+        errors.append(f'{entry.relative_to(root).as_posix()}: entry point needs progressive disclosure')
 
     for violation in skill_violations(entry):
-        errors.append(f'{entry.relative_to(root)}: not model-invocable: {violation}. {INVOCABLE_RULE}')
+        errors.append(f'{entry.relative_to(root).as_posix()}: not model-invocable: {violation}. {INVOCABLE_RULE}')
 
 for document in sorted(root.rglob('*.md')):
     if {'.git', 'node_modules', 'dist', 'build', 'coverage'} & set(document.parts):
@@ -60,13 +60,13 @@ for document in sorted(root.rglob('*.md')):
     portable_text = text.replace('/home/box/agent-data', '<grokbot-logical-root>')
     portable_text = portable_text.replace('/home/box/sand-data', '<grokbot-physical-root>')
     if re.search(r'/Users/[^/\s]+/|/home/[^/\s]+/', portable_text):
-        errors.append(f'{document.relative_to(root)}: machine-specific home path')
+        errors.append(f'{document.relative_to(root).as_posix()}: machine-specific home path')
     for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', text):
         parsed = urlsplit(target.strip('<>'))
         if parsed.scheme or not parsed.path:
             continue
         if not (document.parent / unquote(parsed.path)).exists():
-            errors.append(f'{document.relative_to(root)}: missing link {target}')
+            errors.append(f'{document.relative_to(root).as_posix()}: missing link {target}')
 
 for error in errors:
     print(error, file=sys.stderr)
