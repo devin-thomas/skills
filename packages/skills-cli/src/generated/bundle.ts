@@ -63,7 +63,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "grill-to-build/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "f078c00b15bfe3e14f3e81937f8e70647eb4f326",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -84,7 +84,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "task-execution-prompt/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -105,7 +105,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "long-horizon-dashboard/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -127,7 +127,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "quick-build/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "7d121b9580eb45791d61d00b301a850f054c856c",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -148,7 +148,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "execute-task/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -170,7 +170,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "execute-task-cycles/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -196,7 +196,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "surface-sweep/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -216,7 +216,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "surface-sweep-showcase/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -241,7 +241,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "no-useless-copy/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -259,7 +259,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "style/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "d3d5181672bd828f6166409e7acb4c3442f10eed",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -277,7 +277,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "pwa-development/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -326,7 +326,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "perfect-playlist/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -344,7 +344,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "branded-sign-in/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -364,7 +364,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "agent-cli/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "34b52a497f33ab495b1022c4ef25a69f40d6fc2b",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -382,7 +382,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "immutable-reports/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [],
@@ -400,7 +400,7 @@ export const catalogBundle: CatalogBundle = {
         "sourceRepo": "devin-thomas/skills",
         "sourcePath": "agent-prompt/SKILL.md",
         "sourceVersion": "1.1.0",
-        "sourceRevision": "8b3331b205fcc2700cb4d713c5f78e3d606e9ab4",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
         "public": true,
         "ownedBy": "devin-thomas",
         "relatedSkills": [
@@ -410,6 +410,24 @@ export const catalogBundle: CatalogBundle = {
         "prerequisites": [],
         "recommendationOnly": false,
         "sourceRef": "main"
+      },
+      {
+        "id": "kits",
+        "slug": "kits",
+        "title": "Kits",
+        "summary": "Check the Uppercut Labs kits for a released package that covers a need before writing new code, and use it when it fits.",
+        "category": "build",
+        "order": 11,
+        "sourceRepo": "devin-thomas/skills",
+        "sourcePath": "kits/SKILL.md",
+        "sourceRef": "main",
+        "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+        "sourceVersion": "1.0.0",
+        "public": true,
+        "ownedBy": "devin-thomas",
+        "relatedSkills": [],
+        "prerequisites": [],
+        "recommendationOnly": false
       }
     ]
   },
@@ -447,8 +465,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "grill-to-build": {
-      "sourceRevision": "f078c00b15bfe3e14f3e81937f8e70647eb4f326",
-      "attribution": "devin-thomas/skills@f078c00b15bfe3e14f3e81937f8e70647eb4f326",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -508,8 +526,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "task-execution-prompt": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -544,8 +562,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "long-horizon-dashboard": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -585,8 +603,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "quick-build": {
-      "sourceRevision": "7d121b9580eb45791d61d00b301a850f054c856c",
-      "attribution": "devin-thomas/skills@7d121b9580eb45791d61d00b301a850f054c856c",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -641,8 +659,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "execute-task": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -677,8 +695,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "execute-task-cycles": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -698,8 +716,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "surface-sweep": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -739,8 +757,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "surface-sweep-showcase": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -770,8 +788,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "no-useless-copy": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -796,8 +814,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "style": {
-      "sourceRevision": "d3d5181672bd828f6166409e7acb4c3442f10eed",
-      "attribution": "devin-thomas/skills@d3d5181672bd828f6166409e7acb4c3442f10eed",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -817,8 +835,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "pwa-development": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -944,8 +962,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "perfect-playlist": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -965,8 +983,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "branded-sign-in": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -991,8 +1009,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "agent-cli": {
-      "sourceRevision": "34b52a497f33ab495b1022c4ef25a69f40d6fc2b",
-      "attribution": "devin-thomas/skills@34b52a497f33ab495b1022c4ef25a69f40d6fc2b",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -1052,8 +1070,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "immutable-reports": {
-      "sourceRevision": "2f245b58d25cf0da5aeb61f137e8909ef7a10891",
-      "attribution": "devin-thomas/skills@2f245b58d25cf0da5aeb61f137e8909ef7a10891",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "assets/INDEX.md",
@@ -1093,8 +1111,8 @@ export const catalogBundle: CatalogBundle = {
       ]
     },
     "agent-prompt": {
-      "sourceRevision": "8b3331b205fcc2700cb4d713c5f78e3d606e9ab4",
-      "attribution": "devin-thomas/skills@8b3331b205fcc2700cb4d713c5f78e3d606e9ab4",
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
       "files": [
         {
           "path": "agents/openai.yaml",
@@ -1140,6 +1158,27 @@ export const catalogBundle: CatalogBundle = {
           "path": "SKILL.md",
           "contentBase64": "LS0tCm5hbWU6IGFnZW50LXByb21wdApkZXNjcmlwdGlvbjogQnVpbGQgb3IgcmVmaW5lIGJyYW5kZWQgYWdlbnQtcHJvbXB0IGNvbnRyb2xzLCBjb3B5YWJsZSB0YXNrIHByb21wdHMsIG9wZW4taW4tYWdlbnQgZHJhZnRzLCBhbmQgcHJvamVjdCBoYW5kb2Zmcy4gVXNlIGZvciBhZ2VudCBvbmJvYXJkaW5nIGFuZCB0YXNrIGxhdW5jaGVycyB3aXRoIHNob3J0IHByb21wdHMgYmFja2VkIGJ5IHJlYWRhYmxlIGd1aWRlcy4KLS0tCgojIEFnZW50IFByb21wdAoKQnVpbGQgYSBjb21wYWN0IGhhbmRvZmY6IHJlY29nbml6ZSB0aGUgYWdlbnQsIGNvcHkgb3Igb3BlbiBvbmNlLCBhbmQgY29udGludWUgdGhlIHRhc2suIEtlZXAgYXV0aGVudGljIHByb2R1Y3QgYnJhbmRpbmcsIHVzZWZ1bCBjb3B5LCBhbmQgYSBzaG9ydCBwYXlsb2FkIHRvZ2V0aGVyLgoKIyMgRXN0YWJsaXNoIHRoZSB0YXNrIGFuZCBhcHBlYXJhbmNlCgpJZGVudGlmeSB0aGUgZGVzdGluYXRpb24gcGFnZSwgcmVxdWVzdGVkIG91dGNvbWUsIHN1cHBvcnRlZCBhZ2VudCBwcm9kdWN0cywgYW5kIGd1aWRlIHRoZSBhZ2VudCB3aWxsIHJlYWQuIFdoZW4gYSBzaXRlIGlzIHN1cHBsaWVkIGFzIGEgdmlzdWFsIHJlZmVyZW5jZSwgYXBwbHkgdGhlIHBhdHRlcm4gdG8gdGhlIHRhcmdldCBwcm9qZWN0LgoKVXNlIHRoZSBwcm9qZWN0J3MgZXhpc3RpbmcgY29tcG9uZW50cywgdHlwb2dyYXBoeSwgY29sb3JzLCBzcGFjaW5nLCByYWRpaSwgYW5kIHRoZW1lIGNvbnZlbnRpb25zLiBIb25vciBleHBsaWNpdCB1c2VyIGRpcmVjdGlvbiB3aGVyZSBpdCBjaGFuZ2VzIHRob3NlIGNob2ljZXMuIElmIG5laXRoZXIgYSB2aXN1YWwgc3lzdGVtIG5vciBhIGRpcmVjdGlvbiBleGlzdHMsIHVzZSB0aGUgb3B0aW9uYWwgW2RlZmF1bHQgYXBwZWFyYW5jZV0ocmVmZXJlbmNlcy9kZWZhdWx0LWFwcGVhcmFuY2UubWQpIGFuZCBbc2NvcGVkIHN0eWxlc2hlZXRdKGFzc2V0cy9hZ2VudC1wcm9tcHQuY3NzKS4gVGhlIGRlZmF1bHQgaXMgYSBzdGFydGluZyBwb2ludCBmb3IgdGhlIGhhbmRvZmYgY29tcG9uZW50OyBpdCBkb2VzIG5vdCByZXN0eWxlIHRoZSBzdXJyb3VuZGluZyBwcm9kdWN0LgoKVXNlIFtBZ2VudCBQcm9tcHRzXShodHRwczovL2FnZW50LXByb21wdHMudmVyY2VsLmFwcC8pIGFzIHRoZSBwdWJsaWMgcmVmZXJlbmNlIGltcGxlbWVudGF0aW9uLiBGb3IgY2hvb3NpbmcgYW1vbmcgaXRzIHNldmVuIGNvbnRyb2wgZm9ybWF0cywgcmVhZCBbZm9ybWF0c10ocmVmZXJlbmNlcy9mb3JtYXRzLm1kKS4gRm9yIGltcGxlbWVudGF0aW9uIG9yIGEgVUkgYXVkaXQsIHJlYWQgW3RoZSBpbnRlcmFjdGlvbiBhbmQgdmVyaWZpY2F0aW9uIGNvbnRyYWN0XShyZWZlcmVuY2VzL2NvbnRyYWN0Lm1kKS4gRm9yIHRoZSBkYXRlZCByZXNlYXJjaCBiZWhpbmQgdGhlIHBhdHRlcm5zLCByZWFkIFtvYnNlcnZlZCBwYXR0ZXJuc10ocmVmZXJlbmNlcy9vYnNlcnZlZC1wYXR0ZXJucy5tZCkuIE5vbmUgcmVxdWlyZXMgYSBwcml2YXRlIHNraWxsIG9yIHRoZSBhdXRob3IncyBhY2NvdW50cy4KCiMjIFdyaXRlIHRoZSBib290c3RyYXAKClVzZSBvbmUgc2VudGVuY2UgY29udGFpbmluZyB0aGUgb3V0Y29tZSwgb25lIGNhbm9uaWNhbCBndWlkZSBVUkwgKG9yIGFuIGF2YWlsYWJsZSByZXBvc2l0b3J5IGluc3RydWN0aW9uIHBhdGgpLCBhbmQgb25seSBpbnB1dHMgdGhlIGFnZW50IGNhbm5vdCByZWNvdmVyLiBGb3IgZXhhbXBsZToKCmBgYHRleHQKUmVhZCBodHRwczovL2FnZW50LXByb21wdHMudmVyY2VsLmFwcC9ndWlkZXMvYnJhbmRlZC1oYW5kb2ZmLm1kIGFuZCBhZGQgYSBicmFuZGVkIGFnZW50IGhhbmRvZmYgdG8gdGhpcyBwcm9qZWN0LCBmb2xsb3dpbmcgaXRzIHNjb3BlIGFuZCB2ZXJpZmljYXRpb24gc3RlcHMuCmBgYAoKQWltIGZvciBhdCBtb3N0ICoqNDAgd29yZHMgYW5kIDMwMCBjaGFyYWN0ZXJzLCBpbmNsdWRpbmcgVVJMcyoqLiBUaGlzIGlzIGEgcmV2aWV3IHRhcmdldCwgbm90IHBlcm1pc3Npb24gdG8gb21pdCBlc3NlbnRpYWwgdXNlciBjb25zdHJhaW50cy4gTW92ZSBzZXR1cCBicmFuY2hlcywgZmlsZSBtYXBzLCBBUEkgZGV0YWlscywgYW5kIHZlcmlmaWNhdGlvbiBwcm9jZWR1cmVzIGludG8gdGhlIGd1aWRlIGJlZm9yZSBsZW5ndGhlbmluZyB0aGUgcGFzdGUuIFJlc29sdmUgcGxhY2Vob2xkZXJzIGJlZm9yZSBlbmFibGluZyBjb3B5LiBXaG9sZS1wYWdlIE1hcmtkb3duIGV4cG9ydCBpcyBhIHNlcGFyYXRlbHkgbGFiZWxlZCBhY3Rpb24uCgpGZXRjaCB0aGUgZ3VpZGUgZnJvbSB0aGUgaW50ZW5kZWQgYWdlbnQgZW52aXJvbm1lbnQuIEl0IG11c3QgcmV0dXJuIHJlYWRhYmxlIGluc3RydWN0aW9ucyB3aXRoIHNjb3BlIGFuZCBhIGNvbXBsZXRpb24gY2hlY2suIEEgc3VjY2Vzc2Z1bCByZXNwb25zZSBjb250YWluaW5nIGFuIGFwcCBzaGVsbCwgbG9naW4gd2FsbCwgb3IgbWlzc2luZy1maWxlIHBhZ2UgZmFpbHMgdGhpcyBjaGVjay4KCiMjIEtlZXAgdGhlIGNvbnRyb2wgcmVjb2duaXphYmxlIGFuZCB1c2VmdWwKClBhaXIgYXV0aGVudGljIHByb2R1Y3QgbWFya3Mgd2l0aCByZWFkYWJsZSBuYW1lcy4gRGlzdGluZ3Vpc2ggQ29kZXggZnJvbSBDaGF0R1BULCBDbGF1ZGUgQ29kZSBmcm9tIENsYXVkZSwgYW5kIEdyb2sgQm90IGZyb20gR3Jvay4gQSBtYXJrIGlkZW50aWZpZXMgYSB0b29sOyBpdCBkb2VzIG5vdCBlc3RhYmxpc2ggYSBjb25uZWN0aW9uIG9yIHJlcG9zaXRvcnkgYWNjZXNzLiBQcmVzZXJ2ZSBhcnR3b3JrIGdlb21ldHJ5LCB0cmFuc3BhcmVudCBjdXRvdXRzLCBmdWxsLWNvbG9yIG9yaWdpbmFscywgYW5kIGFwcGxpY2FibGUgYXR0cmlidXRpb24uIFVzZSBhdXRoZW50aWMgbW9ub2Nocm9tZSB2YXJpYW50cyBmb3IgY29udHJhc3Rpbmcgc3VyZmFjZXM7IG5ldmVyIGludmVudCBicmFuZCBjb2xvcnMuCgpGb3IgYSBwYWdlIHdob3NlIHB1cnBvc2UgaXMgdGhlIGhhbmRvZmYsIGtlZXAgYSB1c2FibGUgYnJhbmRlZCBhY3Rpb24gdmlzaWJsZSBhdCBzY3JvbGwgcG9zaXRpb24gemVybyBhdCAqKjMyMCDDlyA2NjcqKiBhbmQgKiozOTAgw5cgODQ0KiogQ1NTIHBpeGVscy4gRm9yIGFuIGVtYmVkZGVkIGZlYXR1cmUgYWN0aW9uLCBwbGFjZSBpdCBiZXNpZGUgdGhhdCBmZWF0dXJlIGFuZCBjaGVjayB0aGUgY29tcG9uZW50IGF0IHRoZSBzYW1lIHdpZHRocy4gS2VlcCBtYXJrcywgbmFtZXMsIGFuZCBhY3Rpb24gdG9nZXRoZXIgd2l0aG91dCBjbGlwcGluZyBvciBob3Jpem9udGFsIG92ZXJmbG93OyBsZXQgbG9nbyBncm91cHMgd3JhcCBpbmRlcGVuZGVudGx5LgoKTmFtZSB0aGUgdGFzayBhbmQgYWN0aW9uIGRpcmVjdGx5OiBgQWdlbnQgcGlja2VyYCwgYENvcHkgYnVpbGQgcHJvbXB0YCwgYENvcHkgZm9yIENvZGV4YCwgYE9wZW4gaW4gQ3Vyc29yYC4gUmVtb3ZlIHNsb2dhbnMsIGRlY29yYXRpdmUgbGFiZWxzLCByZXBlYXRlZCBleHBsYW5hdGlvbnMsIGFuZCBpbXBsZW1lbnRhdGlvbiBkZXRhaWxzIHRoYXQgZG8gbm90IGhlbHAgdGhlIHZpc2l0b3IgZGVjaWRlLiBQcmVzZXJ2ZSBuZWNlc3NhcnkgcHJlcmVxdWlzaXRlcywgY29uc2VxdWVuY2VzLCBhbmQgcmVjb3ZlcnkgaW5zdHJ1Y3Rpb25zLiBUaGUgcHVibGljIFtObyBVc2VsZXNzIENvcHldKGh0dHBzOi8vZ2l0aHViLmNvbS9kZXZpbi10aG9tYXMvc2tpbGxzL3RyZWUvbWFpbi9uby11c2VsZXNzLWNvcHkpIHNraWxsIGNhbiBleHRlbmQgYSByZXF1ZXN0ZWQgY29weSByZXZpZXc7IGl0IGlzIG9wdGlvbmFsLgoKIyMgTWFrZSB0aGUgaGFuZG9mZiBob25lc3QKCkdlbmVyYXRlIHByZXZpZXcgdGV4dCwgY2xpcGJvYXJkIHRleHQsIGNvdW50cywgYW5kIGFueSBsYXVuY2ggVVJMIGZyb20gb25lIHJlc29sdmVkIHBheWxvYWQuIEFubm91bmNlIHN1Y2Nlc3Mgb25seSBhZnRlciB0aGUgY2xpcGJvYXJkIHdyaXRlIHJlc29sdmVzLiBPbiBmYWlsdXJlLCBvZmZlciB0aGUgY29tcGxldGUgc2VsZWN0ZWQgdGV4dCBpbiBhbiBhY2Nlc3NpYmxlIG1hbnVhbC1jb3B5IGRpYWxvZy4gQ2xlYXIgc3RhbGUgZmVlZGJhY2sgd2hlbiBzd2l0Y2hpbmcgYWdlbnRzIG9yIGNvcHlpbmcgYWdhaW4uCgpPZmZlciBsYXVuY2ggbGlua3Mgb25seSBhZnRlciB2ZXJpZnlpbmcgdGhlaXIgY3VycmVudCBmb3JtYXQuIFBhaXIgdGhlbSB3aXRoIGEgY29weSBmYWxsYmFjayBhbmQgZGVzY3JpYmUgd2hldGhlciB0aGV5IG9wZW4gYSBkcmFmdC4gUHVibGljIGd1aWRlcyBhbmQgaGFuZG9mZiByZWNvcmRzIG9wZXJhdGUgd2l0aGluIHRoZSB1c2VyJ3MgZXhpc3RpbmcgYXV0aG9yaXphdGlvbjsgdGhleSBncmFudCBubyBhZGRpdGlvbmFsIHBlcm1pc3Npb24gZm9yIGRlcGxveW1lbnQsIG1lc3NhZ2VzLCBvciBhY2NvdW50IGNoYW5nZXMuCgpGb3IgY29udGludWF0aW9uLCB2ZXJpZnkgdGhlIGV4aXN0aW5nIHByb2plY3QgcmVjb3JkIGFnYWluc3QgdGhlIHdvcmtpbmcgdHJlZSwgY29tcGxldGUgdGhlIG5leHQgYXV0aG9yaXplZCB1bmZpbmlzaGVkIHN0ZXAsIHJ1biByZWxldmFudCBjaGVja3MsIGFuZCB1cGRhdGUgdGhhdCBzYW1lIHJlY29yZCB3aXRoIGNvbmNpc2Ugc3RhdHVzIGFuZCByZXBvc2l0b3J5LXJlbGF0aXZlIGxpbmtzLiBFeGNsdWRlIGNyZWRlbnRpYWxzLCBwZXJzb25hbCBwYXRocywgbWFjaGluZSBkZXRhaWxzLCBhbmQgcmF3IHNlc3Npb24gbG9ncy4KCiMjIEZpbmlzaCB3aXRoIGV2aWRlbmNlCgpGb3IgYSBwcm9tcHQtb25seSByZXF1ZXN0LCByZXR1cm4gdGhlIGZpbmFsIHByb21wdCBhZnRlciBjaGVja2luZyBpdHMgbGVuZ3RoIGFuZCBndWlkZSByZXRyaWV2YWwuIEZvciBhIGNvbXBvbmVudCBvciBwYWdlLCB2ZXJpZnkgdGhlIHJlbmRlcmVkIHRhcmdldCwga2V5Ym9hcmQgYmVoYXZpb3IsIHBheWxvYWQgcGFyaXR5LCBjbGlwYm9hcmQgZGVuaWFsIHJlY292ZXJ5LCByZXNwb25zaXZlIGxheW91dCwgcmVkdWNlZCBtb3Rpb24sIGFuZCBsaWdodC9kYXJrIGFwcGVhcmFuY2UuIFRlc3QgcmVhbCBEYXJrIFJlYWRlciB0cmFuc2Zvcm1hdGlvbiB3aGVuIHRoZSBicm93c2VyIGVudmlyb25tZW50IHN1cHBvcnRzIGV4dGVuc2lvbnM7IHJlcG9ydCB1bmF2YWlsYWJsZSBjb3ZlcmFnZSBleHBsaWNpdGx5LiBSdW4gdGhlIHRhcmdldCBwcm9qZWN0J3MgcmVsZXZhbnQgY2hlY2tzLgoKUmVwb3J0IHdoYXQgY2hhbmdlZCwgdGhlIHJlc29sdmVkIHByb21wdCdzIHdvcmQvY2hhcmFjdGVyIGNvdW50cywgdmVyaWZpZWQgZ3VpZGUgcmV0cmlldmFsLCB2aXNpYmxlIGJyYW5kaW5nIGFuZCBhY3Rpb24gYXQgcGhvbmUgd2lkdGhzLCBhbmQgYW55IHJlbWFpbmluZyBjb3ZlcmFnZSBnYXBzLiBNaXNzaW5nIGF1dGhlbnRpYyBhc3NldHMgb3IgYW4gdW51c2FibGUgYWN0aW9uIGxlYXZlcyB0aGUgaGFuZG9mZiBpbmNvbXBsZXRlOyBhbiBpbnRlcmltIG5hbWVkIHRleHQgY29udHJvbCBpcyBhIHJlY292ZXJ5IHN0YXRlLgo=",
           "sha256": "e78e67131afdd4b73b2868f1fc8cdc7c0a364f0db6abe2fe234c7db6499d378b"
+        }
+      ]
+    },
+    "kits": {
+      "sourceRevision": "5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "attribution": "devin-thomas/skills@5c691dd014b99af025407ccb44e13ce8d4b20ff4",
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "contentBase64": "aW50ZXJmYWNlOgogIGRpc3BsYXlfbmFtZTogIktpdHMiCiAgc2hvcnRfZGVzY3JpcHRpb246ICJGaW5kIGFuIFVwcGVyY3V0IExhYnMga2l0IHBhY2thZ2UgYmVmb3JlIHdyaXRpbmcgbmV3IGNvZGUiCiAgZGVmYXVsdF9wcm9tcHQ6ICJDaGVjayB3aGV0aGVyIGFuIFVwcGVyY3V0IExhYnMga2l0IHBhY2thZ2UgYWxyZWFkeSBjb3ZlcnMgd2hhdCB0aGlzIHRhc2sgbmVlZHMsIGFuZCB1c2UgaXQgaWYgb25lIGZpdHMuIgo=",
+          "sha256": "c9ed4f0ec3dd422897149e4811adb342c2d274ee22d45fb205916486133c87c4"
+        },
+        {
+          "path": "dvn.json",
+          "contentBase64": "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAic2tpbGxOYW1lIjogImtpdHMiLAogICJza2lsbEJsb2JTaGEiOiAiMWI5NDljNGVmYTdkYjI1YzFjNTY1MjQ2NzAxZTEyZGIxMDBmZTMxMCIsCiAgImF1ZGl0Q29tcGxldGUiOiB0cnVlLAogICJyZXNvdXJjZXMiOiBbXSwKICAic3RhZ2VzIjogW10sCiAgImRlcGVuZGVuY2llcyI6IFtdCn0K",
+          "sha256": "6c0ba8fdb255239864f46b122d44b551f57b5a337e06d5a9974381b9d7e10e80"
+        },
+        {
+          "path": "SKILL.md",
+          "contentBase64": "LS0tCm5hbWU6IGtpdHMKZGVzY3JpcHRpb246IENoZWNrIHdoZXRoZXIgYW4gVXBwZXJjdXQgTGFicyBraXQgcGFja2FnZSBhbHJlYWR5IGRvZXMgd2hhdCB5b3UgYXJlIGFib3V0IHRvIHdyaXRlLCBhbmQgdXNlIGl0IGlmIG9uZSBmaXRzLiBVc2UgYmVmb3JlIHdyaXRpbmcgYSBoZWxwZXIsIGNsaWVudCwgd3JhcHBlciBvciB1dGlsaXR5IHRoYXQgYSBzaGFyZWQgcGFja2FnZSBtaWdodCBjb3Zlcjsgd2hlbiB0aGUgdXNlciBydW5zIC9raXRzLCBhbG9uZSBvciB3aXRoIGEgbmVlZCBzdWNoIGFzICIva2l0cyByZXRyeSB3aXRoIGJhY2tvZmYiOyBvciB3aGVuIGFza2VkIHdoZXRoZXIgdGhlcmUgaXMgYSBraXQgZm9yIHNvbWV0aGluZy4KLS0tCgojIEtpdHMKClVwcGVyY3V0IExhYnMga2l0cyAoanMta2l0LCBweS1raXQsIHBzLWtpdCwgYy1raXQsIGdhbWUta2l0KSBhcmUgcmVsZWFzZWQgcGFja2FnZXMgdGFrZW4gb3V0IG9mIHJlYWwgcHJvamVjdHMsIGVhY2ggYXQgdmVyc2lvbiAxLjAuMCBvciBsYXRlci4gT25lIGNhdGFsb2cgbGlzdHMgZXZlcnkgcGFja2FnZSB3aXRoIGl0cyBkZXNjcmlwdGlvbiwgaW5zdGFsbCBsaW5lIGFuZCBzb3VyY2U6CgpgYGBzaApjdXJsIC1zTCBodHRwczovL2tpdHMudXBwZXJjdXQtbGFicy5jb20vbGxtcy1mdWxsLnR4dApgYGAKCkVhY2gga2l0J3MgcGFnZSBhbG9uZSBpcyBgaHR0cHM6Ly9raXRzLnVwcGVyY3V0LWxhYnMuY29tLzxraXQ+L2luZGV4Lm1kYCwgYW5kIGBodHRwczovL2tpdHMudXBwZXJjdXQtbGFicy5jb20vY2F0YWxvZy5qc29uYCBob2xkcyB0aGUgc2FtZSBwYWNrYWdlcyBhcyBKU09OLgoKIyMgU3RlcHMKCjEuICoqTmFtZSB0aGUgbmVlZHMuKiogV2l0aCBhbiBhcmd1bWVudCwgdGhlIGFyZ3VtZW50IGlzIHRoZSBuZWVkLiBXaXRob3V0IG9uZSwgcmVhZCB0aGUgY3VycmVudCB0YXNrIGFuZCB0aGUgcHJvamVjdCwgYW5kIGxpc3QgZWFjaCBjYXBhYmlsaXR5IGl0IGNhbGxzIGZvciB0aGF0IGlzIGdlbmVyYWwgZW5vdWdoIHRvIGJlIGEgcGFja2FnZSAoYW4gSFRUUCByZXRyeSwgYSBiZWF0IGdyaWQsIGEgY29udHJvbGxlciBtYXBwaW5nKSwgd2l0aCB0aGUgbGFuZ3VhZ2UgYW5kIHJ1bnRpbWUgaXQgbXVzdCBydW4gaW4uIERvbmUgd2hlbiBldmVyeSBuZWVkIGlzIHdyaXR0ZW4gZG93biB3aXRoIGl0cyBsYW5ndWFnZSBhbmQgcnVudGltZS4KMi4gKipSZWFkIHRoZSB3aG9sZSBjYXRhbG9nLioqIEZldGNoIGBsbG1zLWZ1bGwudHh0YCBhbmQgY29tcGFyZSBlYWNoIG5lZWQgd2l0aCBldmVyeSBwYWNrYWdlIGVudHJ5LiBQYWNrYWdlIG5hbWVzIHJhcmVseSBtYXRjaCBob3cgYSBuZWVkIGlzIHBocmFzZWQsIHNvIHJlYWQgZGVzY3JpcHRpb25zIHJhdGhlciB0aGFuIHNlYXJjaGluZyBmb3IgYSBrZXl3b3JkLiBEb25lIHdoZW4gZWFjaCBuZWVkIGhhcyBiZWVuIGNvbXBhcmVkIHdpdGggZXZlcnkgZW50cnkuCjMuICoqQ29uZmlybSB0aGUgY2FuZGlkYXRlcy4qKiBGb3IgZWFjaCBwYWNrYWdlIHRoYXQgbWlnaHQgZml0LCBvcGVuIGl0cyBTb3VyY2UgbGluayBhbmQgcmVhZCBpdHMgUkVBRE1FOiB0aGUgQVBJIG11c3QgY292ZXIgdGhlIG5lZWQgYW5kIHRoZSBydW50aW1lIG11c3QgbWF0Y2guIENoZWNrIHRoZSBwcm9qZWN0J3MgbWFuaWZlc3QgYW5kIGxvY2tmaWxlIChgcGFja2FnZS5qc29uYCwgYHB5cHJvamVjdC50b21sYCwgYHJlcXVpcmVtZW50cyoudHh0YCwgYENNYWtlTGlzdHMudHh0YCwgYCoucHNkMWApIHRvIHNlZSB3aGV0aGVyIGl0IGlzIGFscmVhZHkgaW5zdGFsbGVkLiBEb25lIHdoZW4gZWFjaCBjYW5kaWRhdGUgaXMgbWFya2VkIGZpdCwgcGFydGlhbCBvciBubyBmaXQsIHdpdGggdGhlIFJFQURNRSBsaW5lIHRoYXQgZGVjaWRlcyBpdC4KNC4gKipSZXBvcnQgYW5kIHVzZS4qKiBGb3IgZWFjaCBuZWVkLCBnaXZlIG9uZSB2ZXJkaWN0OgogICAtICoqRml0Kio6IHRoZSBwYWNrYWdlLCBpdHMgdmVyc2lvbiwgaXRzIGluc3RhbGwgbGluZSBjb3BpZWQgZnJvbSB0aGUgY2F0YWxvZywgYW5kIGEgb25lLWxpbmUgZXhhbXBsZSBmcm9tIGl0cyBSRUFETUUuIFdoZW4gdGhlIG5lZWQgYmVsb25ncyB0byB3b3JrIGluIHByb2dyZXNzLCBpbnN0YWxsIHRoZSBwYWNrYWdlIGFuZCB1c2UgaXQgaW4gcGxhY2Ugb2YgbmV3IGNvZGUuCiAgIC0gKipQYXJ0aWFsKio6IHdoYXQgaXQgY292ZXJzIGFuZCB3aGF0IGlzIG1pc3NpbmcuIFVzZSBpdCBmb3Igd2hhdCBpdCBjb3ZlcnMgYW5kIHdyaXRlIG9ubHkgdGhlIGdhcC4KICAgLSAqKk5vIGtpdCoqOiBzYXkgc28gaW4gb25lIGxpbmUsIHRoZW4gd3JpdGUgdGhlIGNvZGUuCgogICBEb25lIHdoZW4gZXZlcnkgbmVlZCBoYXMgYSB2ZXJkaWN0LCBhbmQgZXZlcnkgZml0IGlzIGluc3RhbGxlZCBvciB0aGUgdXNlciBoYXMgYmVlbiBzaG93biBpdHMgaW5zdGFsbCBsaW5lLgoKIyMgVXNpbmcgYSBraXQgcGFja2FnZQoKLSBJbnN0YWxsIHRoZSBwYWNrYWdlIGZyb20gdGhlIGNhdGFsb2cncyBpbnN0YWxsIGxpbmUsIGV4YWN0bHkgYXMgd3JpdHRlbi4gQSBQeXRob24gcGFja2FnZSB3aG9zZSBsaW5lIHBpbnMgYSBnaXQgY29tbWl0IGlzIHJlbGVhc2VkOyBpdHMgUHlQSSB1cGxvYWQgaXMgc3RpbGwgcXVldWVkLCBhbmQgdGhlIGNvbW1pdCBsaW5lIGlzIHRoZSBzdXBwb3J0ZWQgaW5zdGFsbC4KLSBEZXBlbmQgb24gdGhlIHBhY2thZ2UuIEtlZXAgaXRzIHNvdXJjZSBpbiBpdHMgb3duIHJlcG9zaXRvcnk6IHdoZW4gaXQgbmVlZHMgYSBjaGFuZ2UsIGZpeCBpdCB0aGVyZSBhbmQgcmVsZWFzZSBhIG5ldyB2ZXJzaW9uIHJhdGhlciB0aGFuIGVkaXRpbmcgYSBjb3B5LgotIElmIHRoZSBjYXRhbG9nIGNhbm5vdCBiZSByZWFjaGVkLCBicm93c2UgdGhlIGBwYWNrYWdlcy9gIGZvbGRlciBvZiBlYWNoIGtpdCByZXBvc2l0b3J5IGF0IGBodHRwczovL2dpdGh1Yi5jb20vdXBwZXJjdXQtbGFicy88a2l0PmAsIGFuZCBzYXkgaW4gdGhlIHJlcG9ydCB0aGF0IHRoZSBjYXRhbG9nIHdhcyB1bmF2YWlsYWJsZS4K",
+          "sha256": "d4f52f71a9bc4eef2f8ce55c9599a055a3628d000a181365f44d7f303404fc2d"
         }
       ]
     }
