@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "review-page",
+  "skillBlobSha": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}
