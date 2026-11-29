@@ -424,6 +424,26 @@
       "relatedSkills": [],
       "prerequisites": [],
       "recommendationOnly": false
+    },
+    {
+      "id": "review-page",
+      "slug": "review-page",
+      "title": "Review Page",
+      "summary": "Put finished work on a phone-friendly review page, send the link, and read the reviewer's verdicts and answers back.",
+      "category": "build",
+      "order": 12,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "review-page/SKILL.md",
+      "sourceRef": "main",
+      "sourceRevision": "a63f9f5445b4ba35d1e32688b4fbab6cf6bc9f22",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "kits"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false
     }
   ]
 }
