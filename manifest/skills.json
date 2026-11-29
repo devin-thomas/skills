@@ -334,7 +334,7 @@
       "id": "branded-sign-in",
       "slug": "branded-sign-in",
       "title": "Branded Sign-In",
-      "summary": "Branded authentication surfaces, provider and method artwork, original logo geometry and browser acceptance.",
+      "summary": "Branded authentication and authorization surfaces, provider, method and requesting-client artwork, original logo geometry and browser acceptance.",
       "category": "build",
       "order": 8,
       "sourceRepo": "devin-thomas/skills",
