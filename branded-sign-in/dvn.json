@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
   "skillName": "branded-sign-in",
-  "skillBlobSha": "61c0ce46999b7bee9b53d2132ae680fd4d925e32",
+  "skillBlobSha": "05f7ffb3c15ef0b67fc2276a86c872a3830323a1",
   "auditComplete": true,
-  "resources": [],
-  "stages": [],
+  "resources": [
+    {
+      "key": "authorization-screens",
+      "path": "references/authorization-screens.md",
+      "gitBlobSha": "940956c0cd22db5fa2d00df180adcb1e98cb2b8b",
+      "required": "optional"
+    }
+  ],
+  "stages": [
+    {
+      "key": "authorization-screens",
+      "resources": [
+        "authorization-screens"
+      ],
+      "dependencies": []
+    }
+  ],
   "dependencies": []
 }
