@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Page"
+  short_description: "Put finished work on a phone-friendly page and read the reviewer's verdicts back"
+  default_prompt: "Use $review-page to put this finished work on a review page, send the link, and read the verdicts and answers back."
