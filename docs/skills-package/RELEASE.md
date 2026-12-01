@@ -2,11 +2,17 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.4.0 material-design and prerender-for-agents, kits and better-ui refreshed
+
+Adds two skills that graduated to public on `main`; the bundle has twenty-nine skills. `material-design` gives web and Android interfaces the Material 3 look with official Material Symbols vendored into the repository. `prerender-for-agents` prerenders a client-rendered site at build time so readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards. `kits` now checks the kit repositories' `packages/` folders before calling a catalog miss "no kit". `better-ui`'s component check no longer reads shadcn/ui's invalid-state classes (`aria-invalid:border-destructive` and the like) as a destructive action. `material-design` and `prerender-for-agents` are pinned to `4ee766c`, `kits` and `better-ui` to `a0ee8c2`. The other snapshots keep their pins.
+
+The npm publish and the GitHub release are pending.
+
 ## 1.3.0 seven graduated skills, authorization screens in branded-sign-in
 
 Adds seven skills that graduated to public on `main`; the bundle has twenty-seven skills. `review-page` puts finished work on a phone-friendly review page and reads the verdicts back. `desktop-app` builds or improves a desktop app, with its starters and its `release` and `data-architecture` references. `watch-this-video` analyzes a video through local transcription and visual review, and `watch-this` turns a video into a reusable skill; installing `watch-this` also installs `watch-this-video`. `better-ui` makes generic web UI look and behave like a finished product. `claude-artifact-workflows` builds a single-file interactive page, proves it in a browser and turns a reviewer's decisions into work. `subagent-orchestration` plans and supervises bounded parallel sub-agents. `branded-sign-in` moves to `d7b79ed` (1.2.0), which adds authorization screens. `review-page` is pinned to `bbac0b8`, where its tree matches `main`. The other `devin-thomas/skills` snapshots keep `5c691dd`, Starter Pack and Computer Setup keep `devin-thomas/starter-pack` `eafca0f`, and `vidchopper-cli` keeps `428963b`.
 
-The npm publish and the GitHub release are pending.
+Published to [npm as 1.3.0](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.3.0), with `latest` pointing to 1.3.0, and attached to the [GitHub release](https://github.com/devin-thomas/skills/releases/tag/v1.3.0) from `466a808`.
 
 ## 1.2.0 the kits skill, snapshots repinned to published commits
 

@@ -26,7 +26,9 @@
       "watch-this/",
       "better-ui/",
       "claude-artifact-workflows/",
-      "subagent-orchestration/"
+      "subagent-orchestration/",
+      "material-design/",
+      "prerender-for-agents/"
     ],
     "devin-thomas/starter-pack": [
       "public/skills/starter-pack/",
