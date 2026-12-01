@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "skillName": "prerender-for-agents",
+  "skillBlobSha": "29c898f81ef107e16a272c7fb7f377c537394e6f",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "prerender-lib",
+      "path": "references/templates/prerender-lib.mjs",
+      "gitBlobSha": "a5c813a4615e8b55319e3ad5f90accf663d9daae",
+      "required": "optional"
+    },
+    {
+      "key": "prerender",
+      "path": "references/templates/prerender.mjs",
+      "gitBlobSha": "f6c128f6f7f91acd7b5f53f7a4ee9ad42e3565f8",
+      "required": "optional"
+    },
+    {
+      "key": "verify-site",
+      "path": "references/templates/verify-site.mjs",
+      "gitBlobSha": "2496a8255e169962b265b44d7e987a62858dabb9",
+      "required": "optional"
+    },
+    {
+      "key": "browser-check",
+      "path": "references/templates/browser-check.mjs",
+      "gitBlobSha": "0e77ab8a4c13b629297e43a8b0a391cedd59a1ca",
+      "required": "optional"
+    },
+    {
+      "key": "prerender-lib-test",
+      "path": "references/templates/prerender-lib.test.mjs",
+      "gitBlobSha": "3877365c966aecc8575c36c66206d4ddc4a7c394",
+      "required": "optional"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

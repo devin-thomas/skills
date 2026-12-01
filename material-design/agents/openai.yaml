@@ -1,0 +1,4 @@
+interface:
+  display_name: "Material Design"
+  short_description: "Material 3 look with official Material Symbols"
+  default_prompt: "Use $material-design to restyle this interface with Material 3 foundations and Google's Material Symbols, keeping every control's accessible name."
