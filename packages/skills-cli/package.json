@@ -1,6 +1,6 @@
 {
   "name": "@uppercut-labs/skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": false,
   "description": "Install and manage Uppercut Labs agent skills",
   "author": "Devin Thomas",

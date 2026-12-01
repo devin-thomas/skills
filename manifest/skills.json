@@ -435,7 +435,7 @@
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "review-page/SKILL.md",
       "sourceRef": "main",
-      "sourceRevision": "a63f9f5445b4ba35d1e32688b4fbab6cf6bc9f22",
+      "sourceRevision": "bbac0b83c84def32f5539fb53956a0fd52e0d577",
       "sourceVersion": "1.0.0",
       "public": true,
       "ownedBy": "devin-thomas",
@@ -494,7 +494,12 @@
       "sourceVersion": "1.0.0",
       "public": true,
       "ownedBy": "devin-thomas",
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "skillId": "watch-this-video",
+          "reason": "Uses watch-this-video for the video evidence"
+        }
+      ],
       "recommendationOnly": false,
       "id": "watch-this",
       "slug": "watch-this",
