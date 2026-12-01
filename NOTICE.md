@@ -41,3 +41,10 @@ The standalone `subagent-orchestration` instructions and configuration are dedic
 The standalone `better-ui` instructions and checkers are MIT licensed under
 [their own license](better-ui/LICENSE), Copyright (c) 2026 Uppercut Labs. Its sources and the
 guidance it restates are credited in [better-ui/NOTICE.md](better-ui/NOTICE.md).
+
+The standalone `material-design` instructions and script are MIT licensed under
+[their own license](material-design/LICENSE), Copyright (c) 2026 Devin Thomas. The Material Symbols
+it fetches are Google's, under the Apache License 2.0; the skill keeps that license beside the vendored files.
+
+The standalone `prerender-for-agents` instructions and templates are MIT licensed under
+[their own license](prerender-for-agents/LICENSE), Copyright (c) 2026 Devin Thomas.

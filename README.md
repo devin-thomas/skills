@@ -22,6 +22,8 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Build or refine account interfaces | [branded-sign-in](branded-sign-in/SKILL.md) | Branded auth methods, authorization screens that show the requesting app, original logo geometry and browser acceptance |
 | Build branded agent handoffs | [agent-prompt](agent-prompt/SKILL.md) | Short guide-backed prompts, authentic product marks, host styling with optional defaults |
 | Make a web UI look and behave finished | [better-ui](better-ui/SKILL.md) | Library choices, components built to their behaviour contracts, interface-guideline and polish checks, each with a browser checker |
+| Give an interface the Material 3 look | [material-design](material-design/SKILL.md) | Official Material Symbols vendored into the repository, Material 3 shapes and surfaces, icon-only controls that keep their accessible names; web and Android, including TV |
+| Make a single-page app readable without JavaScript | [prerender-for-agents](prerender-for-agents/SKILL.md) | Build-time HTML snapshots of every route, sitemap.xml, robots.txt and llms.txt, with before and after reader measurements and regression guards |
 | Remove unhelpful UI wording | [no-useless-copy](no-useless-copy/SKILL.md) | Scoped copy improvements with necessary guidance preserved |
 | Reuse a shared package before writing new code | [kits](kits/SKILL.md) | A fit, partial or no-kit verdict per need, with the catalog's install line, from the Uppercut Labs kits |
 | Get a person's verdicts on finished work | [review-page](review-page/SKILL.md) | Phone-friendly review page for videos, renders, apps and files; answers read back and acted on |
