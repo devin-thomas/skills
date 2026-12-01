@@ -15,9 +15,11 @@ By default, keep Dark Reader enabled during exploratory browsing and include Dar
 
 Identify local/preview/production targets and provider dependencies. Prefer isolated local fixtures for mutations. Label mocks and seeded sessions as simulated evidence. Do not put test-only auth or fixture bypasses into production. Carry out already-authorized delivery; a sweep alone does not authorize purchases, messages, production records, or deployment.
 
+Many visitors run a content blocker, and an ordinary headless browser runs with none. Plan a blocked-resource pass for every public or customer-facing surface: each surface loaded again with analytics, tag-manager, session-replay, ads and tracking requests blocked the way blockers block them. Prefer the real uBlock Origin Lite extension; fall back to the pattern list and record which mode ran. [blocked-resources.md](references/blocked-resources.md) has the setup, measurements, finding class and fixes.
+
 Verify that the running server serves the intended checkout and fresh build. If watching/HMR is disabled or stale, restart only the identified task-owned process and confirm a changed marker before judging post-fix captures.
 
-**Done when:** the target revision, design authority, run command, fixture mechanism, browser harness and selection reason, Dark Reader setup or exception, browser capabilities, and external-action boundary are recorded in the run's evidence.
+**Done when:** the target revision, design authority, run command, fixture mechanism, browser harness and selection reason, Dark Reader setup or exception, blocked-resource mode (extension or patterns) or exception, browser capabilities, and external-action boundary are recorded in the run's evidence.
 
 ## 2. Inventory surfaces and state transitions
 
@@ -27,7 +29,7 @@ Inventory from both source and browser navigation. Include every in-scope route 
 
 Distinguish source-implemented, entry-wired, and browser-reachable surfaces. For dormant components, locate the intended entry or test in an isolated component harness when in scope; otherwise record a reasoned exclusion or unresolved reachability. Do not add a production route solely to obtain coverage.
 
-Start with representative desktop, tablet, phone, and narrow supported widths (often 1440, 768, 390, and 320 CSS pixels). Add both sides of actual breakpoints and short-height/landscape views where controls or overlays are constrained. Enumerate all supported theme choices; test System against both OS schemes. Track authored theme, OS scheme, and Dark Reader state separately; a browser transformation does not establish an authored dark theme. Include Dark Reader-on cases for primary workflows at desktop and phone widths and for vulnerable controls, overlays, images, and dense content.
+Start with representative desktop, tablet, phone, and narrow supported widths (often 1440, 768, 390, and 320 CSS pixels). Add both sides of actual breakpoints and short-height/landscape views where controls or overlays are constrained. Enumerate all supported theme choices; test System against both OS schemes. Track authored theme, OS scheme, and Dark Reader state separately; a browser transformation does not establish an authored dark theme. Include Dark Reader-on cases for primary workflows at desktop and phone widths and for vulnerable controls, overlays, images, and dense content. Add a blocked-resource variant of every public entry page, landing page and lead form at phone and desktop widths, with its own case ID; it compares visible text, headline, primary action and forms against the same surface loaded normally.
 
 Use risk-based combinations outside critical paths instead of multiplying every axis blindly. State omissions explicitly. Assign stable case IDs and expected assertions before running. If delegation is available, split independent route families or visual review with isolated fixtures and output paths; retain one owner for shared CSS and the final matrix.
 
@@ -51,6 +53,8 @@ Inspect every capture counted as reviewed using an image-capable tool. Contact s
 
 Review hierarchy, spacing, readable proportions, text wrapping, icon containment, card density, preview/control balance, scroll effort, sticky obstruction, stacking, contrast, and state feedback against the existing design. In Dark Reader cases, also inspect text/background contrast, focus and selection visibility, icons/logos, images, and semantic status colors. Test pointer, touch emulation, and keyboard behavior: visible focus, tab order, selection, Escape, focus return, outside clicks where intended, input retention, disabled/pending controls, and recovery. Test real zoom or assistive technology only when available; narrow-width emulation is not proof of either.
 
+A surface that goes blank, loses its headline, primary action or lead form, or throws an uncaught error when blocked resources fail is a **breaks when blocked** finding. It is P0 when content or the primary action disappears. Its evidence is visible-text length and primary-action presence, normal against blocked, plus the console error and both screenshots; the fix makes third-party and analytics code optional (see [blocked-resources.md](references/blocked-resources.md#fix-guidance)).
+
 Record each finding with case ID, severity, symptom, before image, reproduction, root cause, and verification condition. Classify product defects separately from fixture/harness defects before changing code.
 
 Fix root causes in shared components/styles, then check their consumers. Prefer reflow and content-aware sizing over shrinking text, hiding controls, clipping glyphs, or global overflow suppression. Preserve all actions when adapting a desktop table into mobile cards. Keep useful error feedback visible; collapse routine detail only when it obstructs the workflow and preserves semantics.
@@ -69,6 +73,7 @@ Reconcile every planned case as passed, failed, blocked, or excluded with reason
 - [ ] Captures counted as reviewed were actually inspected.
 - [ ] Fixed findings have after evidence and passing regression checks.
 - [ ] Dark Reader cases have reviewed evidence and final dispositions; opt-outs and capability gaps are explicit.
+- [ ] Blocked-resource cases ran at phone and desktop widths, with the blocking mode recorded; no public surface breaks when blocked.
 - [ ] No known in-scope issue is hidden by a screenshot baseline, skip, mock, or CSS clip.
 - [ ] Final report links matrix, manifest, representative before/after images, commands/results, and unresolved limitations.
 

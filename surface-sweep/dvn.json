@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "surface-sweep",
-  "skillBlobSha": "586905bd0ce2974414db8b154a9b392913f10993",
+  "skillBlobSha": "70c456aa0a587d713a473ae768944fe86fe185fc",
   "auditComplete": true,
   "resources": [
     {
       "key": "coverage-and-evidence",
       "path": "references/coverage-and-evidence.md",
-      "gitBlobSha": "79a4224456f79db9d487fe030f7e7ccbb072c7fb",
+      "gitBlobSha": "c2250762fe2348a7e6fbddcc8926d746a059577b",
       "required": "mandatory"
     },
     {
@@ -17,12 +17,27 @@
       "required": "mandatory"
     },
     {
+      "key": "blocked-resources",
+      "path": "references/blocked-resources.md",
+      "gitBlobSha": "121845a7d88d8567f5b62438f44543b3786cffd7",
+      "required": "mandatory"
+    },
+    {
       "key": "browser-probes",
       "path": "scripts/browser-probes.mjs",
       "gitBlobSha": "a3cb9eccd53bd8dc65d4e609265508d03e6d2766",
       "required": "optional",
       "requires": [
         "browser-checks"
+      ]
+    },
+    {
+      "key": "blocked-resources-script",
+      "path": "scripts/blocked-resources.mjs",
+      "gitBlobSha": "bdf30ee0fecc521534ea66f15a9791737cbc6f4f",
+      "required": "optional",
+      "requires": [
+        "blocked-resources"
       ]
     }
   ],

@@ -14,7 +14,7 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Establish a repeatable project workflow | [task-execution-prompt](task-execution-prompt/SKILL.md) | Repository execution contract and read-only rehearsal |
 | Run several bounded task passes | [execute-task-cycles](execute-task-cycles/SKILL.md) | Sequential passes with stop conditions; requires execute-task |
 | Follow extended work and resume safely | [Long Horizon Dashboard](long-horizon-dashboard/SKILL.md) | Committed status snapshots, checked localhost serving; optional Claude artifacts or private Tailscale access |
-| Find and fix visual/interaction defects | [surface-sweep](surface-sweep/SKILL.md) | Corrected app, reviewed browser evidence, honest coverage gaps |
+| Find and fix visual/interaction defects | [surface-sweep](surface-sweep/SKILL.md) | Corrected app, reviewed browser evidence including pages that break under ad blockers, honest coverage gaps |
 | Present a working product | [surface-sweep-showcase](surface-sweep-showcase/SKILL.md) | Corrected app and screenshot-led showcase; requires surface-sweep |
 | Delegate a bounded task or hand off an agent session | [agent-cli](agent-cli/SKILL.md) | Supported vendor CLI workflow with separate execution, output and handoff evidence |
 | Preserve plans and verification history | [immutable-reports](immutable-reports/SKILL.md) | Append-only snapshots and a mutable evidence-linked index |
