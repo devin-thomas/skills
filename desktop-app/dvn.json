@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "desktop-app",
-  "skillBlobSha": "698ca581c71479e293c54f755d8ba7edfa32d11d",
+  "skillBlobSha": "e77bf4504b06f71c2aefdc4bdbe0ec3c09dd5165",
   "auditComplete": true,
   "resources": [
     {
@@ -120,6 +120,30 @@
         "content-app",
         "windows-content"
       ]
+    },
+    {
+      "key": "data-architecture",
+      "path": "references/data-architecture.md",
+      "gitBlobSha": "1db7cebc446203d78c0af4203ba6e11836ca55a8",
+      "required": "optional"
+    },
+    {
+      "key": "data-architecture-evidence",
+      "path": "references/data-architecture-evidence.md",
+      "gitBlobSha": "30fb5722464c91ad69c82ec89b460269dacf1a1d",
+      "required": "optional"
+    },
+    {
+      "key": "release",
+      "path": "references/release.md",
+      "gitBlobSha": "9c0cc9d333f07f60cc234eef2703caf9d925522b",
+      "required": "optional"
+    },
+    {
+      "key": "release-evidence",
+      "path": "references/release-evidence.md",
+      "gitBlobSha": "e07766424bf8b8f6239437e9e0f99faf3c5b41b9",
+      "required": "optional"
     }
   ],
   "stages": [
