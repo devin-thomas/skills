@@ -19,7 +19,14 @@
       "agent-cli/",
       "immutable-reports/",
       "agent-prompt/",
-      "kits/"
+      "kits/",
+      "review-page/",
+      "desktop-app/",
+      "watch-this-video/",
+      "watch-this/",
+      "better-ui/",
+      "claude-artifact-workflows/",
+      "subagent-orchestration/"
     ],
     "devin-thomas/starter-pack": [
       "public/skills/starter-pack/",

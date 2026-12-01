@@ -2,6 +2,12 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.3.0 seven graduated skills, authorization screens in branded-sign-in
+
+Adds seven skills that graduated to public on `main`; the bundle has twenty-seven skills. `review-page` puts finished work on a phone-friendly review page and reads the verdicts back. `desktop-app` builds or improves a desktop app, with its starters and its `release` and `data-architecture` references. `watch-this-video` analyzes a video through local transcription and visual review, and `watch-this` turns a video into a reusable skill; installing `watch-this` also installs `watch-this-video`. `better-ui` makes generic web UI look and behave like a finished product. `claude-artifact-workflows` builds a single-file interactive page, proves it in a browser and turns a reviewer's decisions into work. `subagent-orchestration` plans and supervises bounded parallel sub-agents. `branded-sign-in` moves to `d7b79ed` (1.2.0), which adds authorization screens. `review-page` is pinned to `bbac0b8`, where its tree matches `main`. The other `devin-thomas/skills` snapshots keep `5c691dd`, Starter Pack and Computer Setup keep `devin-thomas/starter-pack` `eafca0f`, and `vidchopper-cli` keeps `428963b`.
+
+The npm publish and the GitHub release are pending.
+
 ## 1.2.0 the kits skill, snapshots repinned to published commits
 
 Adds `kits`, which checks the Uppercut Labs kits catalog for a released package before an agent writes new code; the bundle has twenty skills. The `devin-thomas/skills` history was rewritten after 1.1.0, so its recorded pins no longer existed on GitHub and the compiler could not read them. Every `devin-thomas/skills` snapshot is repinned to published commit `5c691dd`, where each skill tree is identical to the tree at its old pin; no skill content changes. Starter Pack and Computer Setup keep `devin-thomas/starter-pack` `eafca0f`, and `vidchopper-cli` keeps `428963b`.

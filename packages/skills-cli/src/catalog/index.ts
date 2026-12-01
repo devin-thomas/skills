@@ -19,6 +19,7 @@ const DEFAULT_POLICY: Required<CatalogPolicy> = {
       'execute-task/', 'execute-task-cycles/', 'grill-to-build/', 'long-horizon-dashboard/',
       'no-useless-copy/', 'perfect-playlist/', 'pwa-development/', 'quick-build/', 'style/',
       'surface-sweep/', 'surface-sweep-showcase/', 'task-execution-prompt/', 'branded-sign-in/', 'agent-cli/', 'immutable-reports/', 'agent-prompt/', 'kits/',
+      'review-page/', 'desktop-app/', 'watch-this-video/', 'watch-this/', 'better-ui/', 'claude-artifact-workflows/', 'subagent-orchestration/',
     ],
     'devin-thomas/starter-pack': ['public/skills/'],
     'devin-thomas/vid-chopper': ['.agents/skills/'],
