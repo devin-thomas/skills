@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "skillName": "material-design",
+  "skillBlobSha": "6fd89761cc7cbcba80fe0e44feaefef6882cfad1",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "material-3-checklist",
+      "path": "references/material-3-checklist.md",
+      "gitBlobSha": "59ce6462ac35bf347b4dc5c618aa885042274a63",
+      "required": "optional"
+    },
+    {
+      "key": "symbols-and-sourcing",
+      "path": "references/symbols-and-sourcing.md",
+      "gitBlobSha": "07aff7a22dfe0ac53970103dbcece8f950039bea",
+      "required": "optional"
+    },
+    {
+      "key": "platform-recipes",
+      "path": "references/platform-recipes.md",
+      "gitBlobSha": "96e72e5a1c4393f2820b8321ed62b72dac660f5b",
+      "required": "optional"
+    },
+    {
+      "key": "fetch-material-symbols",
+      "path": "scripts/fetch_material_symbols.py",
+      "gitBlobSha": "4cb7f183d32da367b8542ceea2f7ebf883699e58",
+      "required": "optional"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

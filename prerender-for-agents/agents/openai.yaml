@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prerender for Agents"
+  short_description: "Make a single-page app readable by agents and crawlers without JavaScript"
+  default_prompt: "Use $prerender-for-agents to prerender this site so readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards."
