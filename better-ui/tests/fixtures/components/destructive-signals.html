@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- What counts as a destructive action for alertdialog-initial-focus. Each trigger opens its own
+     confirmation with focus on one button; destructive-cases.json says which ones must fail.
+     The Cancel buttons carry the classes every shadcn/ui control has for its invalid state
+     (aria-invalid:border-destructive and friends): they style another state and must not count. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destructive signals</title>
+<style>
+  body { margin: 0; padding: 16px; font: 16px system-ui; background: #fff; color: #111; }
+  .dialog { position: fixed; top: 120px; left: 320px; width: 420px; padding: 16px; background: #fff; border: 1px solid #888; }
+  .dialog[hidden] { display: none; }
+  :focus-visible { outline: 2px solid #06c; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Project settings</h1>
+    <button id="open-shadcn-cancel" type="button">Archive project</button>
+    <button id="open-invalid-frame" type="button">Archive logs</button>
+    <button id="open-bg" type="button">Reset project</button>
+    <button id="open-text" type="button">Reset logs</button>
+    <button id="open-variant" type="button">Reset keys</button>
+    <button id="open-name" type="button">Delete project</button>
+  </main>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t1" data-trigger="open-shadcn-cancel" hidden>
+    <h2 id="t1">Archive project?</h2>
+    <button type="button" data-focus class="inline-flex border border-input bg-background shadow-xs hover:bg-accent focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive">Cancel</button>
+    <button type="button" class="bg-primary text-primary-foreground">Archive</button>
+  </div>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t2" data-trigger="open-invalid-frame" hidden>
+    <h2 id="t2">Archive logs?</h2>
+    <button type="button" data-focus class="border-destructive ring-destructive/20 outline-destructive">Cancel</button>
+    <button type="button" class="bg-primary">Archive</button>
+  </div>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t3" data-trigger="open-bg" hidden>
+    <h2 id="t3">Reset project?</h2>
+    <button type="button">Cancel</button>
+    <button type="button" data-focus class="bg-destructive text-white hover:bg-destructive/90 aria-invalid:border-destructive">Continue</button>
+  </div>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t4" data-trigger="open-text" hidden>
+    <h2 id="t4">Reset logs?</h2>
+    <button type="button">Cancel</button>
+    <button type="button" data-focus class="bg-transparent text-destructive">Continue</button>
+  </div>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t5" data-trigger="open-variant" hidden>
+    <h2 id="t5">Reset keys?</h2>
+    <button type="button">Cancel</button>
+    <button type="button" data-focus data-variant="destructive" class="inline-flex">Continue</button>
+  </div>
+
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t6" data-trigger="open-name" hidden>
+    <h2 id="t6">Delete project?</h2>
+    <button type="button">Cancel</button>
+    <button type="button" data-focus class="inline-flex">Delete project</button>
+  </div>
+
+  <script>
+    for (const d of document.querySelectorAll("[data-trigger]")) {
+      const trigger = document.getElementById(d.dataset.trigger);
+      const close = () => { d.hidden = true; trigger.focus(); };
+      trigger.addEventListener("click", () => { d.hidden = false; d.querySelector("[data-focus]").focus(); });
+      for (const b of d.querySelectorAll("button")) b.addEventListener("click", close);
+      d.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") return close();
+        if (e.key !== "Tab") return;
+        const f = [...d.querySelectorAll("button")];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+  </script>
+</body>
+</html>

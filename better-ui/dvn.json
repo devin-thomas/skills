@@ -79,7 +79,7 @@
     {
       "key": "component-check",
       "path": "scripts/component_check.mjs",
-      "gitBlobSha": "548e6f3bd7060e502c4cf3257e2f7524d1d75034",
+      "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce",
       "required": "optional"
     },
     {
