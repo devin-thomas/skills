@@ -201,7 +201,18 @@ const PAGE = (dialogSelector) => {
   }
 
   // dialog-named and alertdialog-initial-focus (the state as it is on screen, before any key press)
-  const destructive = (b) => /^(delete|remove|revoke|disconnect|rotate|disable|discard|erase|destroy|terminate)\b/i.test(nameOf(b)) || /(error|danger|destructive)/i.test(`${b.className} ${b.getAttribute("data-variant") ?? ""} ${b.getAttribute("data-type") ?? ""}`);
+  // A class marks the button itself as destructive (bg-destructive, text-destructive, btn-danger). Two kinds
+  // of class only mention the word: ones behind a variant prefix (aria-invalid:border-destructive,
+  // focus-visible:ring-destructive/20, dark:aria-invalid:ring-destructive/40), which style another state, and
+  // border, ring and outline colours, which shadcn/ui puts on every control for its invalid state.
+  const destructiveClass = (cls) =>
+    String(cls ?? "")
+      .split(/\s+/)
+      .some((c) => c && !c.includes(":") && !/^(border|ring|outline)(-[xytrbl])?-(error|danger|destructive)\b/i.test(c) && /(error|danger|destructive)/i.test(c));
+  const destructive = (b) =>
+    /^(delete|remove|revoke|disconnect|rotate|disable|discard|erase|destroy|terminate)\b/i.test(nameOf(b)) ||
+    destructiveClass(b.getAttribute("class")) ||
+    /(error|danger|destructive)/i.test(`${b.getAttribute("variant") ?? ""} ${b.getAttribute("data-variant") ?? ""} ${b.getAttribute("data-type") ?? ""}`);
   for (const d of [...document.querySelectorAll(dialogSelector)].filter(visible)) {
     const named = (d.getAttribute("aria-label") ?? "").trim() || byIds(d.getAttribute("aria-labelledby"));
     add("dialog-named", named ? "pass" : "fail", named ? null : `${describe(d)} has no aria-label and no aria-labelledby that resolves to text`);

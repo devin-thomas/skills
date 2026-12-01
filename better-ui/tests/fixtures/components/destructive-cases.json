@@ -1,0 +1,13 @@
+{
+  "note": "Each case checks destructive-signals.html with one trigger and reads alertdialog-initial-focus. Focus on a Cancel button that only carries invalid-state classes must pass; focus on a button marked destructive by its background or text colour, its variant or its name must fail.",
+  "page": "destructive-signals",
+  "rule": "alertdialog-initial-focus",
+  "cases": [
+    { "open": "#open-shadcn-cancel", "expect": "pass", "why": "shadcn/ui Cancel with aria-invalid:border-destructive, aria-invalid:ring-destructive/20 and dark:aria-invalid:ring-destructive/40" },
+    { "open": "#open-invalid-frame", "expect": "pass", "why": "border, ring and outline colour utilities only" },
+    { "open": "#open-bg", "expect": "fail", "why": "bg-destructive" },
+    { "open": "#open-text", "expect": "fail", "why": "text-destructive" },
+    { "open": "#open-variant", "expect": "fail", "why": "data-variant=\"destructive\"" },
+    { "open": "#open-name", "expect": "fail", "why": "the name starts with Delete" }
+  ]
+}
