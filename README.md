@@ -24,6 +24,8 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Remove unhelpful UI wording | [no-useless-copy](no-useless-copy/SKILL.md) | Scoped copy improvements with necessary guidance preserved |
 | Reuse a shared package before writing new code | [kits](kits/SKILL.md) | A fit, partial or no-kit verdict per need, with the catalog's install line, from the Uppercut Labs kits |
 | Get a person's verdicts on finished work | [review-page](review-page/SKILL.md) | Phone-friendly review page for videos, renders, apps and files; answers read back and acted on |
+| Make an interactive page for planning or review | [claude-artifact-workflows](claude-artifact-workflows/SKILL.md) | Single-file HTML artifact proven in a real browser; reviewer decisions turned into an execution plan |
+| Split work across parallel sub-agents | [subagent-orchestration](subagent-orchestration/SKILL.md) | Bounded workers with model and effort routing, supervised and verified before results are merged |
 | Build or improve a desktop app | [desktop-app](desktop-app/SKILL.md) | SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on Windows, macOS and Linux; starters, a 112-rule premium bar and per-system verdicts |
 | Analyze a video with evidence | [watch-this-video](watch-this-video/SKILL.md) | Local Whisper transcript, glossary correction, direct visual review and a timestamped evidence report |
 | Turn a video into a skill | [watch-this](watch-this/SKILL.md) | A tested, reusable skill built from a video's evidence; requires watch-this-video |

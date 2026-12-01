@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Artifact Workflows"
+  short_description: "Build a click-through HTML page, prove it in a browser, turn decisions into a plan"
+  default_prompt: "Use $claude-artifact-workflows to turn this into an interactive single-file page, verify it in a real browser, and convert the reviewer's decisions into a plan."

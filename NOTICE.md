@@ -31,3 +31,9 @@ packages the starters install keep their own licenses.
 
 The standalone `watch-this` and `watch-this-video` instructions and helper script are MIT licensed under
 their own licenses ([watch-this](watch-this/LICENSE), [watch-this-video](watch-this-video/LICENSE)), Copyright (c) 2026 Uppercut Labs.
+
+The standalone `claude-artifact-workflows` instructions, templates and scripts are MIT licensed under
+[their own license](claude-artifact-workflows/LICENSE), Copyright (c) 2026 Devin Thomas.
+
+The standalone `subagent-orchestration` instructions and configuration are dedicated to the public domain under
+[CC0 1.0](subagent-orchestration/LICENSE.txt).

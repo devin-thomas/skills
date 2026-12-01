@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual handoff: a text list shown as the finished graphic</title>
+<style>
+:root{--bg:#101014;--card:#18181f;--line:#2a2a36;--text:#f2f2f6;--muted:#9a9aae;--accent:#ff5a36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:24px;margin:0 0 4px}.muted{color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,1.2fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-family:ui-monospace,monospace}
+.slide-edit{margin-bottom:12px}
+.slide-edit label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.slide-edit input,.slide-edit textarea{width:100%;background:#0e0e12;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+.slide-edit textarea{min-height:56px;resize:vertical}
+/* The graphic: fixed 4:5 aspect ratio, capped width, text sized with container units so the layout is stable.
+   cqw resolves against the container's CONTENT box, so padding lives on the inner wrapper, never on the container itself. */
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.slide{width:100%;max-width:380px;aspect-ratio:4/5;container-type:inline-size;background:linear-gradient(160deg,#1c1c26,#0c0c10);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.slide .in{display:flex;flex-direction:column;align-items:center;gap:5cqw;padding:0 9cqw}
+.slide .h{font:800 9.5cqw/1.05 "Arial Black",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.slide .h em{font-style:normal;color:var(--accent)}
+.slide .b{font-size:4.6cqw;line-height:1.35;color:#d8d8e4}
+.slide .foot{position:absolute;bottom:4.5cqw;font-size:3.2cqw;color:var(--muted);letter-spacing:.14em}
+.nav{display:flex;align-items:center;gap:14px}
+.nav button{background:#20202b;color:var(--text);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.words{font-size:12px;color:var(--muted)}.words.over{color:#fbbf24}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Visual handoff</h1>
+  <div class="muted">Edit the text list; the preview shows where each line lands on the finished graphic.</div>
+  <div class="cols">
+    <section class="panel"><h2>TEXT LIST</h2><div id="edit"></div></section>
+    <section class="panel stage"><h2 style="align-self:start">PREVIEW</h2>
+      <div class="slide" id="slide"></div>
+      <div class="nav"><button id="prev" aria-label="Previous slide">&lsaquo;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next slide">&rsaquo;</button></div>
+      <div class="words" id="words"></div>
+    </section>
+  </div>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAXW=40; // words per slide before the graphic gets crowded (a house rule; change per brand)
+const SLIDES=[
+ {head:"The 3 biggest lies about AI",body:"And what to do instead."},
+ {head:"Lie 1: stay up to date with every new tool",body:"Trust your current stack and get better at using it."},
+ {head:"Lie 2: automate your entire job",body:"Pick one or two high-energy tasks and augment those."},
+ {head:"Instead, earn the right to automate",body:"Anyone can use AI to produce a report. Not everyone can produce business impact."}
+];
+const $=s=>document.querySelector(s);
+let cur=0;
+function words(s){return (s.head+" "+s.body).trim().split(/\s+/).filter(Boolean).length}
+function paintEdit(){
+  $("#edit").innerHTML=SLIDES.map((s,i)=>`<div class="slide-edit"><label for="h${i}">Slide ${i+1} headline</label><input id="h${i}" data-i="${i}" data-f="head" value="${esc(s.head)}"><label for="b${i}" style="margin-top:6px">Slide ${i+1} text</label><textarea id="b${i}" data-i="${i}" data-f="body">${esc(s.body)}</textarea></div>`).join("");
+}
+function paintSlide(){
+  const s=SLIDES[cur], parts=esc(s.head).split(/(\bAI\b|\binstead\b|\bimpact\b)/i);
+  $("#slide").innerHTML=`<div class="in"><div class="h">${parts.map((p,i)=>i%2?`<em>${p}</em>`:p).join("")}</div><div class="b">${esc(s.body)}</div></div><div class="foot">${cur+1} / ${SLIDES.length}</div>`;
+  $("#dots").innerHTML=SLIDES.map((_,i)=>`<i class="${i===cur?"on":""}"></i>`).join("");
+  const w=words(s);$("#words").className="words"+(w>MAXW?" over":"");$("#words").textContent=`${w} words on this slide`+(w>MAXW?` (over ${MAXW}, trim it)`:"");
+}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.f){SLIDES[+t.dataset.i][t.dataset.f]=t.value;cur=+t.dataset.i;paintSlide()}});
+$("#prev").onclick=()=>{cur=(cur+SLIDES.length-1)%SLIDES.length;paintSlide()};
+$("#next").onclick=()=>{cur=(cur+1)%SLIDES.length;paintSlide()};
+paintEdit();paintSlide();
+</script>
+</body>
+</html>

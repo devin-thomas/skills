@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature request triage board</title>
+<style>
+:root{--bg:#0e1117;--card:#151a23;--line:#242b38;--text:#e8ebf2;--muted:#8a93a6;--accent:#6b8cff;--bug:#f87171;--feat:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+h1{font-size:24px;margin:0}.muted{color:var(--muted)}.small{font-size:13px}
+.refresh{background:#26325a;color:#dbe4ff;border:1px solid #3a4b85;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{background:none;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:#f4f6fb;color:#0e1117;border-color:#f4f6fb;font-weight:650}
+.tab span{opacity:.7;margin-left:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tag{font:700 10.5px ui-monospace,monospace;border-radius:4px;padding:3px 6px;border:1px solid}
+.tag.bug{color:var(--bug);border-color:var(--bug)}.tag.feature{color:var(--feat);border-color:var(--feat)}
+.size{font:600 11px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:3px 6px;color:var(--muted)}
+.mentions{color:var(--warn);font-size:12.5px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0 0 8px;color:#c4cad8}
+.src{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{background:none;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.actions button.build{border-color:var(--accent);color:#b9c8ff}
+.actions button:hover{background:#1c2331}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+#log{font:12.5px/1.5 ui-monospace,monospace;color:var(--muted);margin:8px 0 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div><h1>Feature request board</h1><div class="muted small" id="stamp">Last refreshed never</div></div>
+    <button class="refresh" id="refresh">Refresh</button>
+  </div>
+  <pre id="log"></pre>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="cards"></div>
+</div>
+<script>
+// Requests below are sample data. In a real build, Claude fills REQUESTS from connectors (chat, call notes) and the
+// Refresh button asks Claude to re-pull them; status changes persist through window.storage.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REQUESTS=[
+ {id:"r1",type:"bug",size:"S",mentions:2,title:"Show intake goals in the customer details box",body:"The box reads the old goals form, so coaches see the wrong goals for executive members.",src:"#feature-requests · from Priya · 2026-10-08"},
+ {id:"r2",type:"bug",size:"S",mentions:2,title:"Keep the call join link visible through the call window",body:"Two members got stuck when the join button disappeared. Also show call time in the member's timezone.",src:"#ecosystem-requests · from Sam, Lee · 2026-10-07"},
+ {id:"r3",type:"feature",size:"M",mentions:3,title:"Let admins edit name and email for any user",body:"Editing only exists for executive members. Three people asked in the last two weeks.",src:"call notes · 3 calls · 2026-10-03"},
+ {id:"r4",type:"feature",size:"S",mentions:1,title:"Export the board as CSV",body:"Wants a weekly export for the planning meeting.",src:"#sales · from Jo · 2026-10-02"},
+ {id:"r5",type:"feature",size:"L",mentions:1,title:"Dark mode for the member app",body:"One member asked on a call.",src:"call notes · 2026-10-01"}
+];
+const STATUS=[["todo","To do"],["later","Later"],["done","Done"],["killed","Killed"]];
+const KEY="triage-board:v1", SHARED=false; // set SHARED=true only if the whole team should see and change one board
+const mem={};
+const store={
+  async get(){try{if(window.storage){const r=await window.storage.get(KEY,SHARED);return JSON.parse(r.value)}}catch(e){}return mem[KEY]?JSON.parse(mem[KEY]):null},
+  async set(v){const s=JSON.stringify(v);mem[KEY]=s;try{if(window.storage)await window.storage.set(KEY,s,SHARED)}catch(e){}}
+};
+const $=s=>document.querySelector(s);
+let status={}, tab="todo", refreshed=null;
+const of=id=>status[id]||"todo";
+function paint(){
+  $("#tabs").innerHTML=STATUS.map(([k,l])=>`<button class="tab ${k===tab?"on":""}" role="tab" data-t="${k}">${l}<span>${REQUESTS.filter(r=>of(r.id)===k).length}</span></button>`).join("");
+  const list=REQUESTS.filter(r=>of(r.id)===tab);
+  $("#cards").innerHTML=list.length?list.map(r=>`
+   <article class="card" data-id="${esc(r.id)}">
+     <div class="meta"><span class="tag ${esc(r.type)}">${esc(r.type.toUpperCase())}</span><span class="size">${esc(r.size)}</span><span class="mentions">&times;${esc(r.mentions)} mentions</span></div>
+     <h3>${esc(r.title)}</h3><p>${esc(r.body)}</p><div class="src">${esc(r.src)}</div>
+     <div class="actions">${tab==="todo"?`<button class="build" data-s="done">Build</button><button data-s="later">Later</button><button data-s="killed">Kill</button><button data-s="done">Done</button>`:`<button data-s="todo">Move back to To do</button>`}</div>
+   </article>`).join(""):`<div class="empty">Nothing in ${esc(STATUS.find(s=>s[0]===tab)[1])}.</div>`;
+  $("#stamp").textContent=refreshed?"Last refreshed "+refreshed:"Last refreshed never";
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".tab");if(t){tab=t.dataset.t;paint();return}
+  const b=e.target.closest(".actions button");if(b){status[b.closest(".card").dataset.id]=b.dataset.s;store.set(status);paint()}
+});
+$("#refresh").addEventListener("click",async()=>{
+  $("#log").textContent="Reading saved statuses...";
+  const v=await store.get();if(v)status=v;
+  refreshed=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  $("#log").textContent=`${REQUESTS.length} requests loaded. New items arrive when Claude re-pulls your sources.`;
+  paint();
+});
+store.get().then(v=>{if(v){status=v;paint()}});
+paint();
+</script>
+</body>
+</html>
