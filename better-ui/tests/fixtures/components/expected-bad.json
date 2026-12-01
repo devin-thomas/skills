@@ -1,0 +1,23 @@
+{
+  "note": "Rules that must come back fail or warn on bad.html when it is checked with --open \"#open-a\" --open \"#open-b\". A rule missing from the run counts as not caught.",
+  "open": ["#open-a", "#open-b"],
+  "rules": [
+    "tabs-count",
+    "icon-only-buttons-named",
+    "button-label-matches-text",
+    "progress-value",
+    "loading-aria-busy",
+    "toast-live-region",
+    "dialog-named",
+    "dialog-focus-trap",
+    "alertdialog-initial-focus",
+    "dialog-escape-closes",
+    "dialog-focus-return",
+    "type-to-confirm-translate",
+    "copy-error-tone",
+    "copy-successfully",
+    "copy-please-validation",
+    "table-unknown-values",
+    "select-combobox-candidate"
+  ]
+}

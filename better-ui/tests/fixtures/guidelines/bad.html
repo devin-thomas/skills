@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Planted failures for guidelines_check.mjs. Every rule listed in expected-bad.json must
+     come back fail or warn on this page; if one passes, that check is broken. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title></title>
+<style>
+  body { margin: 0; font: 14px system-ui; background: #111; color: #eee; }
+  .wide { width: 1600px; height: 10px; }
+  button, input { transition: all 200ms; }
+  button:focus, input:focus, a:focus { outline: none; }
+  .icon { width: 16px; height: 16px; padding: 0; border: 0; background: #444; }
+  input { font-size: 13px; }
+  .spin { animation: spin 1s linear infinite; width: 20px; height: 20px; background: #888; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e33; }
+  .bar { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; background: #222; }
+</style>
+</head>
+<body>
+  <h1>Settings</h1>
+  <h3>Account</h3>
+  <div class="wide"></div>
+  <input id="email" name="email" type="text" onpaste="event.preventDefault()">
+  <button class="icon"><svg width="12" height="12"></svg></button>
+  <p>Loading...</p>
+  <p>Click "Save" to keep it.</p>
+  <span class="dot status"></span>
+  <div class="spin"></div>
+  <form><input aria-label="Code" name="code"><button type="submit" disabled>Send</button></form>
+  <div class="bar"></div>
+  <div style="height: 900px"></div>
+  <a href="#end" style="position: absolute; top: 760px">Covered link</a>
+</body>
+</html>

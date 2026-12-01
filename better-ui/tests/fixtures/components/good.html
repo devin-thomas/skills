@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- The same page done right. component_check.mjs, run with --open "#open-a" --open "#open-b",
+     must report no fail and no warn here; a fail or warn means a check gives false alarms. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project settings</title>
+<style>
+  body { margin: 0; padding: 16px; font: 16px system-ui; background: #fff; color: #111; }
+  .row { margin: 8px 0; }
+  .icon { width: 32px; height: 32px; }
+  .bar { width: 200px; height: 8px; background: #ddd; }
+  .skeleton { width: 120px; height: 12px; background: #ddd; }
+  .dialog { position: fixed; top: 120px; left: 320px; width: 420px; padding: 16px; background: #fff; border: 1px solid #888; }
+  .dialog[hidden] { display: none; }
+  td, th { padding: 4px 12px; text-align: left; }
+  :focus-visible { outline: 2px solid #06c; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Project settings</h1>
+
+    <div class="row" role="tablist" aria-label="Sections">
+      <button role="tab" aria-selected="true">Overview</button><button role="tab">Logs</button><button role="tab">Settings</button>
+    </div>
+
+    <div class="row">
+      <button class="icon" type="button" aria-label="Copy deployment URL"><svg width="12" height="12" aria-hidden="true"></svg></button>
+      <button type="button">Save changes</button>
+    </div>
+
+    <div class="row"><div class="bar" role="progressbar" aria-label="Uploading files" aria-valuemin="0" aria-valuemax="30" aria-valuenow="12"></div></div>
+    <section class="row" aria-busy="true"><div class="skeleton"></div></section>
+    <div class="row toast-region" role="status"><div class="toast">Project deleted</div></div>
+    <p>Couldn’t load the list. Try again.</p>
+
+    <div class="row">
+      <label for="mail">E-mail</label>
+      <input id="mail" type="email" autocomplete="email" spellcheck="false" aria-describedby="mail-error">
+      <p id="mail-error" class="error">E-mail is required.</p>
+    </div>
+
+    <table>
+      <thead><tr><th>Name</th><th>Region</th><th>Requests</th></tr></thead>
+      <tbody><tr><td>alpha</td><td>—</td><td>12</td></tr></tbody>
+    </table>
+
+    <div class="row">
+      <label for="env">Environment</label>
+      <select id="env"><option>Production</option><option>Preview</option><option>Development</option></select>
+      <label for="region">Region</label>
+      <select id="region">
+        <optgroup label="Europe"><option>r1</option><option>r2</option><option>r3</option><option>r4</option><option>r5</option><option>r6</option></optgroup>
+        <optgroup label="Americas"><option>r7</option><option>r8</option><option>r9</option><option>r10</option><option>r11</option><option>r12</option></optgroup>
+      </select>
+    </div>
+
+    <div class="row">
+      <button id="open-a" type="button">Delete project</button>
+      <button id="open-b" type="button">Rename project</button>
+    </div>
+  </main>
+
+  <div id="dialog-a" class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="title-a" hidden>
+    <h2 id="title-a">Delete project</h2>
+    <label for="confirm-a" id="prompt-a">To confirm, type the project name “my-project”</label>
+    <input id="confirm-a" type="text" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <button type="button" class="cancel">Cancel</button>
+    <button type="button" class="danger" disabled>Delete project</button>
+  </div>
+
+  <div id="dialog-b" class="dialog" role="dialog" aria-modal="true" aria-labelledby="title-b" hidden>
+    <h2 id="title-b">Rename project</h2>
+    <input id="name-b" type="text" aria-label="Project name">
+    <button type="button" class="cancel-b">Cancel</button>
+  </div>
+
+  <script>
+    function wire(dialog, trigger, initial) {
+      trigger.addEventListener("click", () => {
+        dialog.hidden = false;
+        initial().focus();
+      });
+      dialog.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        const f = [...dialog.querySelectorAll("button,input")].filter((x) => !x.disabled);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      const close = () => { dialog.hidden = true; trigger.focus(); };
+      dialog.querySelector("button[class^=cancel]").addEventListener("click", close);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dialog.hidden) close(); });
+    }
+    const a = document.getElementById("dialog-a");
+    const b = document.getElementById("dialog-b");
+    wire(a, document.getElementById("open-a"), () => a.querySelector("#confirm-a"));
+    wire(b, document.getElementById("open-b"), () => b.querySelector(".cancel-b"));
+    a.querySelector("#confirm-a").addEventListener("input", (e) => { a.querySelector(".danger").disabled = e.target.value !== "my-project"; });
+  </script>
+</body>
+</html>

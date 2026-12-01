@@ -1,0 +1,4 @@
+interface:
+  display_name: "Better UI"
+  short_description: "Choose UI libraries, build components to contract, check guidelines and polish web UI"
+  default_prompt: "Use $better-ui to make this web UI look and behave like a finished product: choose libraries, build components to their contracts, check the interface guidelines, then run the polish review."

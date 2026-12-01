@@ -1,0 +1,26 @@
+{
+  "note": "Rules that must come back fail or warn on bad.html. A rule missing from the run counts as not caught.",
+  "rules": [
+    "respect-zoom",
+    "accurate-page-titles",
+    "headings-skip-link",
+    "never-transition-all",
+    "labels-everywhere",
+    "icon-only-buttons-are-named",
+    "dont-block-paste",
+    "autocomplete-names",
+    "spellcheck-selectively",
+    "correct-types-input-modes",
+    "dont-pre-disable-submit",
+    "use-the-ellipsis-character",
+    "typographic-quotes",
+    "redundant-status-cues",
+    "match-visual-hit-targets",
+    "clear-focus",
+    "responsive-coverage",
+    "set-the-appropriate-color-scheme",
+    "browser-ui-matches-your-background",
+    "mobile-input-size",
+    "honor-prefers-reduced-motion"
+  ]
+}
