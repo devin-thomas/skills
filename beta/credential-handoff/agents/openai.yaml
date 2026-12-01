@@ -1,0 +1,6 @@
+interface:
+  display_name: "Credential Handoff"
+  short_description: "Finish authenticated setup through a live browser handoff"
+  default_prompt: "Use $credential-handoff to finish this setup: open the dashboard I need to log in to, then capture, route and verify the values without showing them."
+policy:
+  allow_implicit_invocation: true

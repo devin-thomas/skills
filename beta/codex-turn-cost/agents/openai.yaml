@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Turn Cost"
+  short_description: "Measure turn usage and estimate API token costs"
+  default_prompt: "Use $codex-turn-cost to report the previous completed Codex turn usage and estimated API token cost."
