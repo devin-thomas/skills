@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desktop App"
+  short_description: "Build or improve a fast, measured desktop app on macOS, Windows and Linux"
+  default_prompt: "Use $desktop-app to build or improve this desktop app, choosing the branch for its target systems and checking it against the premium bar."

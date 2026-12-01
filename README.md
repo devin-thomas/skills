@@ -24,6 +24,7 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Remove unhelpful UI wording | [no-useless-copy](no-useless-copy/SKILL.md) | Scoped copy improvements with necessary guidance preserved |
 | Reuse a shared package before writing new code | [kits](kits/SKILL.md) | A fit, partial or no-kit verdict per need, with the catalog's install line, from the Uppercut Labs kits |
 | Get a person's verdicts on finished work | [review-page](review-page/SKILL.md) | Phone-friendly review page for videos, renders, apps and files; answers read back and acted on |
+| Build or improve a desktop app | [desktop-app](desktop-app/SKILL.md) | SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on Windows, macOS and Linux; starters, a 112-rule premium bar and per-system verdicts |
 | Build or repair PWA behavior | [pwa-development](pwa-development/SKILL.md) | Install, offline, update, and recovery behavior with platform evidence |
 | Make or inspect an exact Spotify playlist | [perfect-playlist](perfect-playlist/SKILL.md) | Deterministic selected-track workflow; requires its CLI and Spotify access for service operations |
 
