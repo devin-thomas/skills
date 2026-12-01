@@ -4,7 +4,7 @@ Read when planning a sweep and recording its results. Use the repository's exist
 
 ## Matrix
 
-Each case has: ID, surface/route, initial fixture and role, action sequence, expected visible result, browser engine, CSS viewport, device scale, authored theme/OS scheme, Dark Reader mode (`off`, `extension`, or `api`) and effective state/settings, assertions, capture kinds, and disposition. Use stable IDs rather than screenshot filenames as identity. Give native and Dark Reader-on variants distinct case IDs so their coverage and baselines cannot be conflated.
+Each case has: ID, surface/route, initial fixture and role, action sequence, expected visible result, browser engine, CSS viewport, device scale, authored theme/OS scheme, Dark Reader mode (`off`, `extension`, or `api`) and effective state/settings, blocked-resource mode (`off`, `extension`, or `patterns`) with the blocker version or rule set, assertions, capture kinds, and disposition. Use stable IDs rather than screenshot filenames as identity. Give native and Dark Reader-on variants distinct case IDs so their coverage and baselines cannot be conflated, and do the same for blocked-resource variants.
 
 Use `planned`/`not-executed` during preparation; final sweep dispositions must reconcile these to executed results, blockers, or reasoned exclusions. A user-requested planning-only exercise reports zero executions and does not claim a completed sweep. Report parameterized case families separately from expanded case IDs; neither planned families nor retries count as executed unique cases.
 
@@ -18,6 +18,7 @@ Inventory applicable categories:
 | Forms/overlays | Open, focus entry, invalid submit, corrected input, pending, success, error/retry, close/reopen, bottom actions, scroll locking and focus restoration |
 | Account/permissions | Signed out, supported signed-in roles, protected navigation, unavailable/expired session, role-specific controls |
 | Async/provider flows | Slow response, expected rejection, network failure, retry, stale/expired data, duplicate click prevention; label mocked versus live |
+| Blocked resources | Entry pages, landing pages and lead forms with analytics, tag managers, replay, ads and pixels blocked: visible text, headline, primary action and forms against the normal load; see [blocked-resources.md](blocked-resources.md) |
 
 Apply actual product limits: test accepted maxima and one invalid input when validation is in scope. Include real-shaped synthetic fixtures as well as adversarial strings; a showcase-friendly example alone is weak QA. Do not silently replace a requested exact fixture with an approximation.
 
@@ -46,6 +47,7 @@ For each case record:
   "theme": "light",
   "osScheme": "light",
   "darkReader": { "mode": "off", "enabled": false },
+  "blockedResources": { "mode": "off" },
   "providerMode": "mocked",
   "attempt": 1,
   "status": "failed",
@@ -61,8 +63,8 @@ This is an illustrative failed case, not proof of a run. Add diagnostics and rer
 
 ## Findings and report
 
-Each finding records symptom and impact, affected cases, severity, before image, reproduction, root cause, changed source, regression check, after image, and final disposition. Prioritize blocked tasks/data loss, inaccessible actions, overlap/clipping, and then proportions/spacing. If no product fix is needed, state that conclusion with actual review coverage.
+Each finding records symptom and impact, affected cases, severity, before image, reproduction, root cause, changed source, regression check, after image, and final disposition. Prioritize blocked tasks/data loss, pages that break when blocked, inaccessible actions, overlap/clipping, and then proportions/spacing. If no product fix is needed, state that conclusion with actual review coverage.
 
-Report distinct counts: planned cases; unique executed cases; passed/failed/blocked/excluded; captured states; inspected states; product findings fixed/open; harness findings fixed/open. List browser, physical-device, and Dark Reader gaps; distinguish extension results from API simulation. An 80-image run with five reviewed images is five reviewed images.
+Report distinct counts: planned cases; unique executed cases; passed/failed/blocked/excluded; captured states; inspected states; product findings fixed/open; harness findings fixed/open. List browser, physical-device, Dark Reader and blocked-resource gaps; distinguish extension results from API simulation, and extension blocking from the pattern list. An 80-image run with five reviewed images is five reviewed images.
 
 Keep raw captures/logs in ignored or external run directories. Retain minimal approved regression baselines according to repo policy. Curated public assets belong only to the showcase workflow. Do not commit an entire transient corpus just to preserve a screenshot count.
