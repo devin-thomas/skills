@@ -505,6 +505,46 @@
       "relatedSkills": [
         "watch-this-video"
       ]
+    },
+    {
+      "id": "claude-artifact-workflows",
+      "slug": "claude-artifact-workflows",
+      "title": "Claude Artifact Workflows",
+      "summary": "Build a single-file interactive page for planning, review or a one-job tool, prove it in a real browser, and turn the reviewer's decisions into an execution plan.",
+      "order": 13,
+      "sourcePath": "claude-artifact-workflows/SKILL.md",
+      "relatedSkills": [
+        "review-page"
+      ],
+      "category": "build",
+      "sourceRepo": "devin-thomas/skills",
+      "sourceRef": "main",
+      "sourceRevision": "3ae1b6939d1c2670644807203b76bb2f28e96ced",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "prerequisites": [],
+      "recommendationOnly": false
+    },
+    {
+      "id": "subagent-orchestration",
+      "slug": "subagent-orchestration",
+      "title": "Subagent Orchestration",
+      "summary": "Plan and supervise bounded parallel sub-agents for investigation, implementation, review and verification, with model and effort routing.",
+      "order": 14,
+      "sourcePath": "subagent-orchestration/SKILL.md",
+      "relatedSkills": [
+        "agent-cli"
+      ],
+      "category": "build",
+      "sourceRepo": "devin-thomas/skills",
+      "sourceRef": "main",
+      "sourceRevision": "3ae1b6939d1c2670644807203b76bb2f28e96ced",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "prerequisites": [],
+      "recommendationOnly": false
     }
   ]
 }
