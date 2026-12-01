@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sub-Agent Orchestration"
+  short_description: "Plan and run effective parallel sub-agent workflows"
+  default_prompt: "Use $subagent-orchestration to identify useful parallel work, delegate bounded tasks, and integrate the results."
+policy:
+  allow_implicit_invocation: true

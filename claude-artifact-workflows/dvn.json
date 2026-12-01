@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "skillName": "claude-artifact-workflows",
+  "skillBlobSha": "d1bdef56d4d6964d61ccbe032ed64da14277d0aa",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "artifact-lint",
+      "path": "scripts/artifact_lint.py",
+      "gitBlobSha": "e88c08dca21a73db856e29075c06d6aa85d87744",
+      "required": "mandatory"
+    },
+    {
+      "key": "decisions-to-plan",
+      "path": "scripts/decisions_to_plan.py",
+      "gitBlobSha": "1084e677b2e9c47cd66a9649983ae062c3c4fae1",
+      "required": "mandatory"
+    },
+    {
+      "key": "verify-plan",
+      "path": "scripts/verify_plan.py",
+      "gitBlobSha": "7a5bf5574ffa287f85b5e0b87e2c51846e168fbb",
+      "required": "optional"
+    },
+    {
+      "key": "artifact-verify",
+      "path": "scripts/artifact_verify.mjs",
+      "gitBlobSha": "bb1242d71532aedad0c216d935550d71d5013b04",
+      "required": "optional"
+    },
+    {
+      "key": "source-evidence",
+      "path": "references/source-evidence.md",
+      "gitBlobSha": "c914738eddbde3ad7e420e400a6c14c2fb797229",
+      "required": "optional"
+    },
+    {
+      "key": "platform-constraints",
+      "path": "references/platform-constraints.md",
+      "gitBlobSha": "ca42685f6074d49e79d5c0b78541ce718fb4a31d",
+      "required": "optional"
+    },
+    {
+      "key": "prompts",
+      "path": "references/prompts.md",
+      "gitBlobSha": "df4d6a5202956cfc57545534183a489411bb1079",
+      "required": "optional"
+    },
+    {
+      "key": "template-time-map",
+      "path": "assets/time-map.html",
+      "gitBlobSha": "10fc2ad6d0f0896b8cb553136f8fd3d77f841388",
+      "required": "optional"
+    },
+    {
+      "key": "template-review-board",
+      "path": "assets/review-board.html",
+      "gitBlobSha": "3a598814b9091fe49329ea3ffc51cefba724c8b7",
+      "required": "optional"
+    },
+    {
+      "key": "template-micro-tool-finder",
+      "path": "assets/micro-tool-finder.html",
+      "gitBlobSha": "db121ad82f5501a209c9af1f4ba92e7178f79518",
+      "required": "optional"
+    },
+    {
+      "key": "template-triage-board",
+      "path": "assets/triage-board.html",
+      "gitBlobSha": "43fff02ce954a44743a844d4f0d6498e14955205",
+      "required": "optional"
+    },
+    {
+      "key": "template-visual-handoff",
+      "path": "assets/visual-handoff.html",
+      "gitBlobSha": "79a6369cbc2ce25d9242e8a8523da4fdb87b4e20",
+      "required": "optional"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

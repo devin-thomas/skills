@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review board: one decision per item</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e6e8ee;--muted:#8b93a7;--accent:#f97316;--ok:#34d399;--bad:#f87171;--later:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:24px;margin:0}.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:20px}.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.rail{max-height:200px}}
+.rail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;max-height:560px;overflow:auto}
+.rail button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 10px;border-radius:8px;font:inherit;cursor:pointer}
+.rail button:hover{background:#20242e}.rail button.cur{background:#252a36;outline:1px solid var(--accent)}
+.rail .n{color:var(--muted);width:20px;flex:none}
+.pill{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none;margin-top:7px;margin-left:auto}
+.pill.ship{background:var(--ok)}.pill.later{background:var(--later)}.pill.no{background:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.label{font:600 11px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);margin:16px 0 6px}
+.label:first-child{margin-top:0}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12151b}
+.box.found{border-color:#2d4a3e}.box.want{border-color:#4a3b1f}
+h2{margin:0 0 4px;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button.d{background:#20242e;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+button.d.ship.on{background:#0f3d2e;border-color:var(--ok);color:var(--ok)}
+button.d.later.on{background:#3d3210;border-color:var(--later);color:var(--later)}
+button.d.no.on{background:#3d1a1a;border-color:var(--bad);color:var(--bad)}
+textarea{width:100%;min-height:90px;background:#0f1115;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;resize:vertical}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.nav button,.export{background:#20242e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+.export{background:var(--accent);border-color:var(--accent);color:#1a0d00;font-weight:650}
+.warn{color:var(--later);font-size:12.5px;margin-top:6px;min-height:18px}
+#out{width:100%;min-height:200px;margin-top:16px;font:12.5px/1.45 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Review board</h1><div class="muted" id="sub"></div></div>
+    <button class="export" id="export">Export decisions</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Items"></nav>
+    <section class="panel" id="panel"></section>
+  </div>
+  <textarea id="out" hidden readonly aria-label="Decisions to paste back into Claude"></textarea>
+</div>
+<script>
+// One item per line: what was found, what is wanted. Keep each short enough to decide in one comment.
+const ITEMS = [
+  {id:"1", title:"Progress ticks appear without the work", found:"Steps tick off before the build has run.", want:"Tick a step only after its check passes."},
+  {id:"2", title:"Install command disappears once ticked", found:"The copy box vanishes after the step is marked done.", want:"Keep the command visible, greyed out."},
+  {id:"3", title:"Step prompts are too vague", found:"The prompt says 'Step 3 is done. Run step 4?'", want:"Say in a few words what step 3 was and what step 4 is."},
+  {id:"4", title:"Goals form cannot save halfway", found:"Closing the form loses everything typed.", want:"Save a draft on every change."},
+  {id:"5", title:"Recorder button does nothing on first click", found:"Needs two clicks to open the recorder.", want:"Open on the first click."}
+];
+const KEY="review-board:v1", MAXLEN=160;
+// claude.ai artifacts provide window.storage; elsewhere (local preview) fall back to memory. Never use localStorage.
+const mem={};
+const store={
+  async get(){try{if(window.storage){const r=await window.storage.get(KEY,false);return JSON.parse(r.value)}}catch(e){}return mem[KEY]?JSON.parse(mem[KEY]):null},
+  async set(v){const s=JSON.stringify(v);mem[KEY]=s;try{if(window.storage)await window.storage.set(KEY,s,false)}catch(e){}}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+let st={cur:0,dec:{}}; // dec[id] = {d:"ship|later|no", note:""}
+const get=id=>st.dec[id]||(st.dec[id]={d:null,note:""});
+function paintRail(){
+  $("#rail").innerHTML=ITEMS.map((it,i)=>`<button data-i="${i}" class="${i===st.cur?"cur":""}"><span class="n">${i+1}</span><span>${esc(it.title)}</span><span class="pill ${get(it.id).d||""}"></span></button>`).join("");
+  const done=ITEMS.filter(it=>get(it.id).d).length;
+  $("#bar").style.width=(100*done/ITEMS.length)+"%";
+  $("#sub").textContent=`${done} of ${ITEMS.length} reviewed`;
+}
+function paintPanel(){
+  const it=ITEMS[st.cur], d=get(it.id);
+  const long=[it.found,it.want].some(t=>t.length>MAXLEN);
+  $("#panel").innerHTML=`
+   <div class="label">ITEM ${st.cur+1}</div><h2>${esc(it.title)}</h2>
+   <div class="label">WHAT WE FOUND</div><div class="box found">${esc(it.found)}</div>
+   <div class="label">WHAT WE WANT</div><div class="box want">${esc(it.want)}</div>
+   <div class="warn">${long?"This item is long. Split it so it can be decided in one comment.":""}</div>
+   <div class="label">YOUR DECISION</div>
+   <div class="row">
+     ${[["ship","Ship it"],["later","Later"],["no","No"]].map(([k,l])=>`<button class="d ${k} ${d.d===k?"on":""}" data-d="${k}">${l}</button>`).join("")}
+   </div>
+   <textarea id="note" placeholder="Why, or what to change (optional)" aria-label="Notes for this item">${esc(d.note)}</textarea>
+   <div class="nav"><button id="prev" ${st.cur===0?"disabled":""}>Previous</button><button id="next" ${st.cur===ITEMS.length-1?"disabled":""}>Next</button></div>`;
+}
+function paint(){paintRail();paintPanel();}
+document.addEventListener("click",e=>{
+  const r=e.target.closest("#rail button"); if(r){st.cur=+r.dataset.i;paint();return}
+  const b=e.target.closest("button[data-d]"); if(b){const d=get(ITEMS[st.cur].id);d.d=d.d===b.dataset.d?null:b.dataset.d;store.set(st);paint();return}
+  if(e.target.id==="prev"){st.cur--;paint()} if(e.target.id==="next"){st.cur++;paint()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="note"){get(ITEMS[st.cur].id).note=e.target.value;store.set(st);}});
+$("#export").addEventListener("click",()=>{
+  const payload={artifact:"review-board",items:ITEMS.map(it=>({id:it.id,title:it.title,decision:get(it.id).d,note:get(it.id).note}))};
+  const out=$("#out");out.hidden=false;
+  out.value="Follow the direction in this artifact. Do the SHIP items, defer LATER, drop NO, and ask me about anything with a null decision.\n\n"+JSON.stringify(payload,null,2);
+  out.select();
+});
+store.get().then(v=>{if(v&&v.dec)st=v;paint()});
+paint();
+</script>
+</body>
+</html>

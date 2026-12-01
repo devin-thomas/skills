@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocktail finder: a one-job micro-tool</title>
+<style>
+:root{--bg:#14110f;--card:#1e1916;--line:#33291f;--text:#f1e9df;--muted:#a39484;--accent:#e8a24a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}.muted{color:var(--muted)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:18px 0 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;padding:14px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#2a1a05;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}
+.item.sel{border-color:var(--accent)}.item small{color:var(--muted)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.detail h2{margin:0 0 4px;font-size:20px}
+.detail ol{padding-left:20px;margin:10px 0 0}
+.empty{color:var(--muted);padding:14px}
+/* Phone: the open recipe must sit above the list, otherwise it lands below the fold after a tap */
+@media(max-width:620px){.detail{order:-1;position:sticky;top:0;z-index:1}.detail.idle{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cocktail finder</h1>
+  <div class="muted">Search by name or spirit. No login, no app.</div>
+  <label class="search"><span aria-hidden="true">&#128269;</span><input id="q" type="search" placeholder="Search name or spirit" autocomplete="off" aria-label="Search name or spirit"></label>
+  <div class="chips" id="chips"></div>
+  <div class="grid"><div class="list" id="list" role="list"></div><div class="detail" id="detail" aria-live="polite"></div></div>
+</div>
+<script>
+const DRINKS=[
+ {n:"Old Fashioned",s:"Whiskey",steps:["Muddle sugar with 2 dashes bitters","Add 2 oz whiskey and a large ice cube","Stir, then express an orange peel"]},
+ {n:"Negroni",s:"Gin",steps:["Pour equal parts gin, Campari and sweet vermouth","Stir with ice","Garnish with an orange peel"]},
+ {n:"Paloma",s:"Tequila",steps:["Add 2 oz tequila and 0.5 oz lime to a tall glass","Top with grapefruit soda","Salt rim optional"]},
+ {n:"Mojito",s:"Rum",steps:["Muddle mint with 0.75 oz lime and sugar","Add 2 oz rum and crushed ice","Top with soda and stir"]},
+ {n:"Daiquiri",s:"Rum",steps:["Shake 2 oz rum, 1 oz lime, 0.75 oz simple syrup with ice","Double strain into a chilled coupe"]},
+ {n:"Margarita",s:"Tequila",steps:["Shake 2 oz tequila, 1 oz lime, 1 oz orange liqueur","Strain over ice into a salt-rimmed glass"]},
+ {n:"Manhattan",s:"Whiskey",steps:["Stir 2 oz rye, 1 oz sweet vermouth, 2 dashes bitters with ice","Strain into a coupe and add a cherry"]},
+ {n:"Whiskey Sour",s:"Whiskey",steps:["Shake 2 oz whiskey, 0.75 oz lemon, 0.75 oz simple syrup hard","Strain over fresh ice"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+let q="",spirit="All",sel=null;
+const spirits=["All",...new Set(DRINKS.map(d=>d.s))];
+$("#chips").innerHTML=spirits.map(s=>`<button class="chip ${s==="All"?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+function paint(){
+  const m=DRINKS.filter(d=>(spirit==="All"||d.s===spirit)&&(d.n+" "+d.s).toLowerCase().includes(q.toLowerCase()));
+  if(sel&&!m.find(d=>d.n===sel))sel=null;
+  $("#list").innerHTML=m.length?m.map(d=>`<button class="item ${d.n===sel?"sel":""}" data-n="${esc(d.n)}"><span>${esc(d.n)}</span><small>${esc(d.s)}</small></button>`).join(""):`<div class="empty">No drinks match. Try a spirit.</div>`;
+  const d=DRINKS.find(x=>x.n===sel);
+  $("#detail").classList.toggle("idle",!d);
+  $("#detail").innerHTML=d?`<h2>${esc(d.n)}</h2><div class="muted">${esc(d.s)}</div><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:`<div class="empty">Pick a drink to see how to make it.</div>`;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.s===spirit));
+}
+$("#q").addEventListener("input",e=>{q=e.target.value;paint()});
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c){spirit=c.dataset.s;paint();return}
+  const i=e.target.closest(".item");if(i){sel=i.dataset.n;paint()}
+});
+paint();
+</script>
+</body>
+</html>
