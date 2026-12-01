@@ -28,3 +28,6 @@ The standalone `agent-prompt` instructions and optional stylesheet are MIT licen
 The standalone `desktop-app` instructions and starters are MIT licensed under
 [their own license](desktop-app/LICENSE), Copyright (c) 2026 Uppercut Labs. Third-party
 packages the starters install keep their own licenses.
+
+The standalone `watch-this` and `watch-this-video` instructions and helper script are MIT licensed under
+their own licenses ([watch-this](watch-this/LICENSE), [watch-this-video](watch-this-video/LICENSE)), Copyright (c) 2026 Uppercut Labs.

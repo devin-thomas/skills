@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch This Video"
+  short_description: "Analyze a video with local Whisper and visual review, with timestamped evidence"
+  default_prompt: "Use $watch-this-video to analyze this video and write a timestamped evidence report."

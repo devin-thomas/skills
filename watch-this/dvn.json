@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "skillName": "watch-this",
+  "skillBlobSha": "a9ac6c5a26b86ead46034a3f2004b706d46b2ab5",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "skill-quality-gates",
+      "path": "references/skill-quality-gates.md",
+      "gitBlobSha": "7fb9c76dfae047d60c9e65317199b230f74e8c9e",
+      "required": "mandatory"
+    }
+  ],
+  "stages": [],
+  "dependencies": [
+    {
+      "key": "watch-this-video",
+      "canonicalId": "public/watch-this-video",
+      "required": "mandatory"
+    }
+  ]
+}

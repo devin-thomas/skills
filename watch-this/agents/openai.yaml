@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch This"
+  short_description: "Turn a video into a reusable agent skill, using watch-this-video for the evidence"
+  default_prompt: "Use $watch-this to turn this video into a skill, running watch-this-video first."
