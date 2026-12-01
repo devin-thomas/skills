@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "skillName": "watch-this-video",
+  "skillBlobSha": "e098088b1be5b403d07328309affd06881e54929",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "analysis-contract",
+      "path": "references/analysis-contract.md",
+      "gitBlobSha": "ab8dfd717cd04f064b5e1a710f923d940d9b6dd1",
+      "required": "mandatory"
+    },
+    {
+      "key": "hosts-and-workspaces",
+      "path": "references/hosts-and-workspaces.md",
+      "gitBlobSha": "0df49008b18f98160ba893d4747c501df6e9a776",
+      "required": "optional"
+    },
+    {
+      "key": "prepare-video",
+      "path": "scripts/prepare_video.py",
+      "gitBlobSha": "2a7648975b7f5c22a8702fe38c2e7ee635b84a2e",
+      "required": "mandatory"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}
