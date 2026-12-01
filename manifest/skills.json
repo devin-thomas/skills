@@ -465,6 +465,46 @@
       ],
       "prerequisites": [],
       "recommendationOnly": false
+    },
+    {
+      "category": "specialized",
+      "sourceRepo": "devin-thomas/skills",
+      "sourceRef": "main",
+      "sourceRevision": "517a6c803ee5b137c8a10e158ff2e153fadf4f09",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "id": "watch-this-video",
+      "slug": "watch-this-video",
+      "title": "Watch This Video",
+      "summary": "Analyze a video with local Whisper, glossary correction and direct visual review, and write a timestamped evidence report.",
+      "order": 4,
+      "sourcePath": "watch-this-video/SKILL.md",
+      "relatedSkills": [
+        "watch-this"
+      ]
+    },
+    {
+      "category": "specialized",
+      "sourceRepo": "devin-thomas/skills",
+      "sourceRef": "main",
+      "sourceRevision": "517a6c803ee5b137c8a10e158ff2e153fadf4f09",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "prerequisites": [],
+      "recommendationOnly": false,
+      "id": "watch-this",
+      "slug": "watch-this",
+      "title": "Watch This",
+      "summary": "Turn a video into a tested, reusable agent skill, using watch-this-video for the evidence.",
+      "order": 5,
+      "sourcePath": "watch-this/SKILL.md",
+      "relatedSkills": [
+        "watch-this-video"
+      ]
     }
   ]
 }
