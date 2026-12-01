@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Planted failures for component_check.mjs. Every rule listed in expected-bad.json must come
+     back fail or warn when this page is checked with --open "#open-a" --open "#open-b"; if one
+     passes, that check is broken. Dialog A is the broken alertdialog; dialog B closes but drops focus. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project settings</title>
+<style>
+  body { margin: 0; padding: 16px; font: 16px system-ui; background: #fff; color: #111; }
+  .row { margin: 8px 0; }
+  .icon { width: 32px; height: 32px; }
+  .bar { width: 200px; height: 8px; background: #ddd; }
+  .skeleton { width: 120px; height: 12px; background: #ddd; }
+  .dialog { position: fixed; top: 120px; left: 320px; width: 420px; padding: 16px; background: #fff; border: 1px solid #888; }
+  .dialog[hidden] { display: none; }
+  td, th { padding: 4px 12px; text-align: left; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Project settings</h1>
+
+    <div class="row" role="tablist" aria-label="Sections">
+      <button role="tab" aria-selected="true">One</button><button role="tab">Two</button><button role="tab">Three</button>
+      <button role="tab">Four</button><button role="tab">Five</button><button role="tab">Six</button>
+      <button role="tab">Seven</button><button role="tab">Eight</button><button role="tab">Nine</button>
+    </div>
+
+    <div class="row">
+      <button class="icon" type="button"><svg width="12" height="12"></svg></button>
+      <button type="button" aria-label="Open settings">Save</button>
+    </div>
+
+    <div class="row"><div class="bar" role="progressbar" aria-valuenow="12"></div></div>
+    <div class="row"><div class="skeleton"></div></div>
+    <div class="row toast">Saved successfully.</div>
+    <p>Unable to load the list. Oops, something went wrong.</p>
+
+    <div class="row">
+      <label for="mail">E-mail</label>
+      <input id="mail" type="email" aria-describedby="mail-error">
+      <p id="mail-error" class="error">Please enter a valid email.</p>
+    </div>
+
+    <table>
+      <thead><tr><th>Name</th><th>Region</th><th>Requests</th></tr></thead>
+      <tbody><tr><td>alpha</td><td>N/A</td><td>null</td></tr></tbody>
+    </table>
+
+    <div class="row">
+      <label for="region">Region</label>
+      <select id="region">
+        <option>r1</option><option>r2</option><option>r3</option><option>r4</option><option>r5</option>
+        <option>r6</option><option>r7</option><option>r8</option><option>r9</option><option>r10</option>
+        <option>r11</option><option>r12</option><option>r13</option><option>r14</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <button id="open-a" type="button">Delete project</button>
+      <button id="open-b" type="button">Rename project</button>
+    </div>
+  </main>
+
+  <!-- A: no name, destructive button focused, Escape ignored, no focus trap, unprotected confirm field -->
+  <div id="dialog-a" class="dialog" role="alertdialog" aria-modal="true" hidden>
+    <p>To confirm, type the project name “my-project”</p>
+    <input id="confirm-a" type="text">
+    <button type="button" class="cancel">Cancel</button>
+    <button type="button" class="danger">Delete project</button>
+  </div>
+
+  <!-- B: named and trapped, closes on Escape, but never returns focus -->
+  <div id="dialog-b" class="dialog" role="dialog" aria-modal="true" aria-labelledby="title-b" hidden>
+    <h2 id="title-b">Rename project</h2>
+    <input id="name-b" type="text" aria-label="Project name">
+    <button type="button" class="cancel-b">Cancel</button>
+  </div>
+
+  <script>
+    const a = document.getElementById("dialog-a");
+    document.getElementById("open-a").addEventListener("click", () => {
+      a.hidden = false;
+      a.querySelector(".danger").focus();
+    });
+    document.querySelector("#dialog-a .cancel").addEventListener("click", () => { a.hidden = true; });
+
+    const b = document.getElementById("dialog-b");
+    document.getElementById("open-b").addEventListener("click", () => {
+      b.hidden = false;
+      b.querySelector(".cancel-b").focus();
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        const f = [...b.querySelectorAll("button,input")];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !b.hidden) {
+        b.hidden = true;
+        document.activeElement.blur();
+      }
+    });
+  </script>
+</body>
+</html>

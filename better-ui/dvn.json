@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "skillName": "better-ui",
+  "skillBlobSha": "4ff6ff20347857873396946a49c2d62e34cdcd23",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "component-contracts",
+      "path": "references/component-contracts.md",
+      "gitBlobSha": "7d1a688295220b424bd6eae69f2ee6c0830775df",
+      "required": "optional"
+    },
+    {
+      "key": "component-foundations",
+      "path": "references/component-foundations.md",
+      "gitBlobSha": "76be52f26309f22542a6e840d5245e8bd06cee88",
+      "required": "optional"
+    },
+    {
+      "key": "component-patterns",
+      "path": "references/component-patterns.md",
+      "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b",
+      "required": "optional"
+    },
+    {
+      "key": "interface-guidelines",
+      "path": "references/interface-guidelines.md",
+      "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350",
+      "required": "optional"
+    },
+    {
+      "key": "library-selection-evidence",
+      "path": "references/library-selection-evidence.md",
+      "gitBlobSha": "6024e146dbfb9f4f5f67d1b7042a23b06d0c2cce",
+      "required": "optional"
+    },
+    {
+      "key": "library-selection-tooling",
+      "path": "references/library-selection-tooling.md",
+      "gitBlobSha": "1078eb58d090933f3a4597c641dbfe6a90e56df6",
+      "required": "optional"
+    },
+    {
+      "key": "library-selection",
+      "path": "references/library-selection.md",
+      "gitBlobSha": "fd91643523cbd4db726d6a8e143016b96f9994ad",
+      "required": "optional"
+    },
+    {
+      "key": "polish-review-evidence",
+      "path": "references/polish-review-evidence.md",
+      "gitBlobSha": "c0ec4ea7f51b94a97e3ee50411ad8f788981525c",
+      "required": "optional"
+    },
+    {
+      "key": "polish-review-prompts",
+      "path": "references/polish-review-prompts.md",
+      "gitBlobSha": "8b487b9abed7e7f7b52752dea531ea90abb6432d",
+      "required": "optional"
+    },
+    {
+      "key": "polish-review",
+      "path": "references/polish-review.md",
+      "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f",
+      "required": "optional"
+    },
+    {
+      "key": "browser-verify",
+      "path": "scripts/browser_verify.mjs",
+      "gitBlobSha": "a4e65d5a0a889344d792322b1036bc7c6c5dda1d",
+      "required": "optional"
+    },
+    {
+      "key": "browser-verify-plan",
+      "path": "scripts/browser_verify_plan.py",
+      "gitBlobSha": "24d43e583d3d635441b338bdec280e28dce298d3",
+      "required": "optional"
+    },
+    {
+      "key": "component-check",
+      "path": "scripts/component_check.mjs",
+      "gitBlobSha": "548e6f3bd7060e502c4cf3257e2f7524d1d75034",
+      "required": "optional"
+    },
+    {
+      "key": "guidelines-check",
+      "path": "scripts/guidelines_check.mjs",
+      "gitBlobSha": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d",
+      "required": "optional"
+    },
+    {
+      "key": "polish-audit",
+      "path": "scripts/polish_audit.py",
+      "gitBlobSha": "f55a48280c609c2ffe9a9b6a0e4bccca6795ed41",
+      "required": "optional"
+    },
+    {
+      "key": "polish-check",
+      "path": "scripts/polish_check.mjs",
+      "gitBlobSha": "97f6c10566f13273a239bb6ba88dbbeb429d6815",
+      "required": "optional"
+    },
+    {
+      "key": "polish-probe",
+      "path": "scripts/polish_probe.mjs",
+      "gitBlobSha": "27b1e5a45cc5360eaccc0d605eb4e229c3cf13b7",
+      "required": "optional"
+    },
+    {
+      "key": "ui-library-audit",
+      "path": "scripts/ui_library_audit.py",
+      "gitBlobSha": "b9af851efe219a88419483194feba9dd29bfe0ad",
+      "required": "optional"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

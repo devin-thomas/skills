@@ -37,3 +37,7 @@ The standalone `claude-artifact-workflows` instructions, templates and scripts a
 
 The standalone `subagent-orchestration` instructions and configuration are dedicated to the public domain under
 [CC0 1.0](subagent-orchestration/LICENSE.txt).
+
+The standalone `better-ui` instructions and checkers are MIT licensed under
+[their own license](better-ui/LICENSE), Copyright (c) 2026 Uppercut Labs. Its sources and the
+guidance it restates are credited in [better-ui/NOTICE.md](better-ui/NOTICE.md).

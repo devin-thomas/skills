@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The same page done right. guidelines_check.mjs must report no fail and no warn here; a
+     fail or warn means a check gives false alarms. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="dark">
+<title>Settings</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px system-ui; background: #111; color: #eee; }
+  main { max-width: 640px; padding: 24px; }
+  button, input { transition: background-color 150ms, color 150ms; font: inherit; }
+  :focus-visible { outline: 2px solid #6af; outline-offset: 2px; }
+  .icon { min-width: 32px; min-height: 32px; border: 1px solid #555; background: #222; color: #eee; }
+  .spin { width: 20px; height: 20px; background: #888; }
+  @media (prefers-reduced-motion: no-preference) { .spin { animation: spin 1s linear infinite; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 8px; top: 8px; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <h1>Settings</h1>
+    <h2>Account</h2>
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com">
+    <button class="icon" aria-label="Copy e-mail address"><svg width="12" height="12" aria-hidden="true"></svg></button>
+    <p>Loading…</p>
+    <p>Click “Save” to keep it.</p>
+    <span>Offline</span>
+    <div class="spin" aria-hidden="true"></div>
+    <form><label for="code">Code</label><input id="code" name="code" autocomplete="one-time-code" spellcheck="false" inputmode="numeric"><button type="submit">Send</button></form>
+  </main>
+</body>
+</html>
