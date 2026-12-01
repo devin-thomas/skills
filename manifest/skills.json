@@ -444,6 +444,27 @@
       ],
       "prerequisites": [],
       "recommendationOnly": false
+    },
+    {
+      "id": "desktop-app",
+      "slug": "desktop-app",
+      "title": "Desktop App",
+      "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
+      "category": "specialized",
+      "order": 3,
+      "sourceRepo": "devin-thomas/skills",
+      "sourcePath": "desktop-app/SKILL.md",
+      "sourceRef": "main",
+      "sourceRevision": "e67d469c95d3b6af835606342f94975c39526f6b",
+      "sourceVersion": "1.0.0",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "style",
+        "branded-sign-in"
+      ],
+      "prerequisites": [],
+      "recommendationOnly": false
     }
   ]
 }

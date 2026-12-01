@@ -133,9 +133,9 @@ expected_ids = {
     'starter-pack', 'computer-setup', 'grill-to-build', 'task-execution-prompt', 'long-horizon-dashboard',
     'quick-build', 'execute-task', 'execute-task-cycles',
     'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style',
-    'pwa-development', 'vidchopper-cli', 'perfect-playlist', 'branded-sign-in', 'agent-cli', 'immutable-reports', 'agent-prompt', 'kits', 'review-page'
+    'pwa-development', 'vidchopper-cli', 'perfect-playlist', 'branded-sign-in', 'agent-cli', 'immutable-reports', 'agent-prompt', 'kits', 'review-page', 'desktop-app'
 }
-check('all 21 skills present', all_ids == expected_ids,
+check('all 22 skills present', all_ids == expected_ids,
       f'missing={expected_ids - all_ids}, extra={all_ids - expected_ids}')
 check('categories match spec', manifest['categories'] == ['plan', 'build', 'specialized', 'fun'])
 
@@ -146,7 +146,7 @@ build_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'build']
 check('build has correct skills', set(build_skills) == {'quick-build', 'execute-task', 'execute-task-cycles', 'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style', 'branded-sign-in', 'agent-cli', 'agent-prompt', 'kits', 'review-page'})
 
 specialized_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'specialized']
-check('specialized has correct skills', set(specialized_skills) == {'pwa-development', 'vidchopper-cli'})
+check('specialized has correct skills', set(specialized_skills) == {'pwa-development', 'vidchopper-cli', 'desktop-app'})
 
 fun_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'fun']
 check('fun has correct skills', set(fun_skills) == {'perfect-playlist'})

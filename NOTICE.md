@@ -24,3 +24,7 @@ The standalone `branded-sign-in` guidance is also MIT licensed under
 
 The standalone `agent-prompt` instructions and optional stylesheet are MIT licensed under
 [their own license](agent-prompt/LICENSE). Referenced product artwork retains its owners’ terms.
+
+The standalone `desktop-app` instructions and starters are MIT licensed under
+[their own license](desktop-app/LICENSE), Copyright (c) 2026 Uppercut Labs. Third-party
+packages the starters install keep their own licenses.

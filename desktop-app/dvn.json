@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "skillName": "desktop-app",
+  "skillBlobSha": "698ca581c71479e293c54f755d8ba7edfa32d11d",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "macos",
+      "path": "references/macos.md",
+      "gitBlobSha": "0596c60d1f31450ff8aff43daa25154f884e9599",
+      "required": "stage",
+      "stages": [
+        "macos"
+      ]
+    },
+    {
+      "key": "macos-readme",
+      "path": "starters/macos/README.md",
+      "gitBlobSha": "175c2f56e4b3e8d6aced7149f2b8d85337a89fa0",
+      "required": "stage",
+      "stages": [
+        "macos"
+      ]
+    },
+    {
+      "key": "windows",
+      "path": "references/windows.md",
+      "gitBlobSha": "490d194903c07652351422feac4d476673c3ca90",
+      "required": "stage",
+      "stages": [
+        "windows"
+      ]
+    },
+    {
+      "key": "readme",
+      "path": "starters/README.md",
+      "gitBlobSha": "968816f24a1b12d1cb0520ec945abb61a2ef1faa",
+      "required": "stage",
+      "stages": [
+        "windows"
+      ]
+    },
+    {
+      "key": "content-app",
+      "path": "references/content-app.md",
+      "gitBlobSha": "7802cc615812d6f7649fc1ab403b3ea65604954d",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "premium-bar",
+      "path": "references/premium-bar.md",
+      "gitBlobSha": "b7e5f69f3cccbd2dc5f81682ebb52704ad625792",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "measurement",
+      "path": "references/measurement.md",
+      "gitBlobSha": "d3265a99534abc610790ad95f73e641683a12dca",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "tool-contract",
+      "path": "references/tool-contract.md",
+      "gitBlobSha": "1228f5aa48715be09509a289ef413b398e982fde",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "packaging",
+      "path": "references/packaging.md",
+      "gitBlobSha": "f326b4a2f3295a35ba048367996ab235961b5a01",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "three-systems-readme",
+      "path": "starters/web-three-systems/README.md",
+      "gitBlobSha": "8e4d7be6b4ae1d8f85e43292af86f8656e57b8f5",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ]
+    },
+    {
+      "key": "windows-web-readme",
+      "path": "starters/windows-web/README.md",
+      "gitBlobSha": "23f18dd733bc01d5622eb676d5f1653aaa655052",
+      "required": "stage",
+      "stages": [
+        "windows-content"
+      ]
+    },
+    {
+      "key": "verification",
+      "path": "references/verification.md",
+      "gitBlobSha": "0a77ab2a52deac9668b455ca7df0b92364e912e2",
+      "required": "stage",
+      "stages": [
+        "macos",
+        "windows",
+        "content-app",
+        "windows-content"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "key": "macos",
+      "resources": [
+        "macos",
+        "macos-readme",
+        "verification"
+      ],
+      "dependencies": [
+        "style-swift-swiftui"
+      ]
+    },
+    {
+      "key": "windows",
+      "resources": [
+        "windows",
+        "readme",
+        "verification"
+      ],
+      "dependencies": [
+        "style-rust"
+      ]
+    },
+    {
+      "key": "content-app",
+      "resources": [
+        "content-app",
+        "premium-bar",
+        "measurement",
+        "tool-contract",
+        "packaging",
+        "three-systems-readme",
+        "verification"
+      ],
+      "dependencies": [
+        "style-react-typescript"
+      ]
+    },
+    {
+      "key": "windows-content",
+      "resources": [
+        "content-app",
+        "premium-bar",
+        "measurement",
+        "tool-contract",
+        "packaging",
+        "three-systems-readme",
+        "windows-web-readme",
+        "verification"
+      ],
+      "dependencies": [
+        "style-react-typescript"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "key": "style-swift-swiftui",
+      "canonicalId": "public/style",
+      "required": "stage",
+      "stages": [
+        "macos"
+      ],
+      "childStages": [
+        "swift-swiftui"
+      ]
+    },
+    {
+      "key": "style-rust",
+      "canonicalId": "public/style",
+      "required": "stage",
+      "stages": [
+        "windows"
+      ],
+      "childStages": [
+        "rust"
+      ]
+    },
+    {
+      "key": "style-react-typescript",
+      "canonicalId": "public/style",
+      "required": "stage",
+      "stages": [
+        "content-app",
+        "windows-content"
+      ],
+      "childStages": [
+        "react-typescript"
+      ]
+    }
+  ]
+}
