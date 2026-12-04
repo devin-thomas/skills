@@ -78,7 +78,7 @@ class ParentOnlyPermissionTests(unittest.TestCase):
 
     def test_permissions_are_not_widened_as_a_repair(self):
         self.assertIn("bypass, force, trust, and auto-approve options are never a repair", flat(read("SKILL.md")))
-        self.assertIn("do not weaken permissions to repair authentication or quota", flat(read("references/cursor.md")))
+        self.assertIn("do not weaken permissions to repair authentication or quota", flat(read("references/grok-build.md")))
         self.assertIn("claude.ai connectors stay with the parent", flat(read("references/claude.md")))
         self.assertIn("a parent-only deployment connector stays with the parent", flat(read("references/coding-artifacts.md")))
 
@@ -107,7 +107,7 @@ class NoUnauthorizedPaidFallbackTests(unittest.TestCase):
         self.assertIn("in print mode an api key present in the environment is always used", claude)
         self.assertIn("remove from the child's copy any higher-ranked variable", claude)
         self.assertIn("not authorization to move the run to api billing", flat(read("references/antigravity.md")))
-        self.assertIn("enabling extra spending needs its own authorization", flat(read("references/cursor.md")))
+        self.assertIn("enabling extra spending needs its own authorization", flat(read("references/grok-build.md")))
 
 
 class PortabilityTests(unittest.TestCase):

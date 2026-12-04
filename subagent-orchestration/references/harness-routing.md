@@ -28,16 +28,26 @@ Version and organization restrictions can affect the actual result.
 
 Docs: https://code.claude.com/docs/en/sub-agents
 
-## Cursor
+## Grok Build (formerly Cursor)
 
-Custom `.cursor/agents/*.md` agents support a `model` value, defaulting to
-`inherit`. A compatible model ID may include bracketed options such as
-`[effort=high]`; there is no guarantee that every model supports this option.
-Use a supported native agent/spawn model argument or an existing custom agent.
-A separate `effort` preference is **advisory** until mapped to a documented
-model variant. Do not create host agent definitions without consent.
+Grok Build has two surfaces with separate subagent folders. The Agents Window
+(the desktop app) reads custom `.cursor/agents/*.md` and `~/.cursor/agents/*.md`
+agents, plus `.grok/agents/` and `.claude/agents/` for compatibility, with
+`.cursor/` taking precedence. The Terminal UI (`grok`) reads `.grok/agents/` and
+`~/.grok/agents/`.
 
-Docs: https://cursor.com/docs/subagents
+An Agents Window agent supports a `model` value, defaulting to `inherit`. A
+compatible model ID may include bracketed options such as `[effort=high]`; there
+is no guarantee that every model supports this option. In the Terminal UI, the
+root `--model` and `--effort` flags do **not** by themselves prove per-subagent
+model/effort control: inspect the installed agent tools and definition format
+before applying overrides. Use a supported native agent/spawn model argument or
+an existing custom agent. A separate `effort` preference is **advisory** until
+mapped to a documented model variant. Do not create host agent definitions
+without consent.
+
+Docs: https://docs.grok.com/build/agents-window/subagents
+https://docs.grok.com/build/features/subagents
 
 ## Gemini CLI
 
@@ -61,22 +71,12 @@ parameters first.
 
 Docs: https://antigravity.google/docs/subagents
 
-## Grok CLI
-
-Native subagents are available, with custom types under `.grok/agents/`.
-The CLI's root `--model` and `--effort` flags do **not** by themselves
-prove per-subagent model/effort control. Inspect the installed agent tools
-and definition format before applying overrides. Otherwise inherit and
-report the limitation.
-
-Docs: https://docs.x.ai/build/features/subagents
-
 ## Grok Bot and other managed/chat hosts
 
 Grok Bot does not expose a model picker; do not promise a specific subagent
 model or effort from skill configuration. Other hosted chat agents likewise
 may not expose worker routing even when they support delegation. Treat the
-preferences as nonbinding there. Never confuse Codex/Claude/Cursor/Grok CLI
+preferences as nonbinding there. Never confuse Codex/Claude/Grok Build
 configuration with their separate hosted products.
 
 Docs: https://docs.x.ai/grok-bot/faq

@@ -2,7 +2,7 @@
 
 `config.json` is shipped **inside** the skill for a discoverable, valid default.
 It is a skill-owned policy file, **not a native configuration format** understood
-or auto-loaded by Codex, Claude, Gemini, Cursor, Antigravity, or Grok. The active
+or auto-loaded by Codex, Claude, Gemini, Grok Build, Antigravity, or Grok Bot. The active
 agent reads it when the skill is invoked and applies only supported native
 controls. On hosts that expose only the skill's instruction packet, ask for or
 retrieve the declared config reference if available; otherwise inherit.
@@ -49,7 +49,7 @@ Save this as `.subagent-orchestration/config.json` in your project:
     "codex": { "model": "YOUR_CODEX_MODEL_ID", "effort": "medium" },
     "claude-code": { "model": "sonnet", "effort": "medium" },
     "gemini-cli": { "model": "YOUR_GEMINI_MODEL_ID", "thinkingBudget": 1024 },
-    "cursor": { "model": null, "effort": null }
+    "grok-build": { "model": null, "effort": null }
   },
   "roles": {
     "verify": {
@@ -64,7 +64,9 @@ These are illustrative overrides: replace the uppercase model placeholders with\
 access. Replace them with model identifiers supported by your harness and
 account; different models may reject a particular effort level. The
 `gemini-cli` numeric thinking budget is not equivalent to Codex/Claude effort.
-For Cursor, a supported model-variant string may embed its own effort option.
+For Grok Build, a supported model-variant string may embed its own effort option.
+Older overrides that use the `cursor` or `grok-cli` key still validate and are
+read as `grok-build`; `grok-build` wins when both are present.
 
 ## Applying preferences safely
 

@@ -11,10 +11,9 @@
   "harnesses": {
     "codex": { "model": null, "effort": null },
     "claude-code": { "model": null, "effort": null },
-    "cursor": { "model": null, "effort": null },
     "gemini-cli": { "model": null, "thinkingBudget": null },
     "antigravity": { "model": null },
-    "grok-cli": { "model": null, "effort": null },
+    "grok-build": { "model": null, "effort": null },
     "grok-bot": {}
   },
   "roles": {}

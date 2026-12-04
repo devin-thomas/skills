@@ -17,7 +17,9 @@ import { resultEnvelope, type SkillsResult } from './output.js';
 type BundleModule = { readonly catalogBundle: CatalogBundle };
 type RuntimeResult = { readonly result: SkillsResult; readonly exitCode: number };
 
-const supportedHosts: readonly HostId[] = ['codex', 'claude', 'cursor', 'antigravity', 'grokbot', 'grokcli'];
+const supportedHosts: readonly HostId[] = ['codex', 'claude', 'grok-build', 'antigravity', 'grokbot', 'cursor', 'grokcli'];
+/** Accepted for existing installs; not offered when choosing a host. */
+const legacyHosts: readonly HostId[] = ['cursor', 'grokcli'];
 const processLocks = new Map<string, Promise<void>>();
 
 export async function runCli(invocation: CliInvocation, bundleModule: BundleModule, cwd = process.cwd(), homeDir = homedir()): Promise<RuntimeResult> {
@@ -82,7 +84,7 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
     return failed(invocation, 'invalid-scope', error instanceof Error ? error.message : String(error), 2);
   }
   const host = await selectHost(invocation.options.host, invocation.options.json, scope, projectRoot, physicalHomeDir);
-  if (!host) return failed(invocation, 'host-required', 'Select a host with --host. Supported hosts: codex, claude, cursor, antigravity, grokbot, grokcli.', 2, { candidates: supportedHosts });
+  if (!host) return failed(invocation, 'host-required', 'Select a host with --host. Supported hosts: codex, claude, grok-build, antigravity, grokbot (legacy: cursor, grokcli).', 2, { candidates: supportedHosts });
   const targetOptions: ResolveHostTargetOptions = {
     scope, projectRoot, homeDir: physicalHomeDir,
     ...(invocation.options.surface ? { surface: invocation.options.surface } : {}),
@@ -306,12 +308,13 @@ async function selectHost(
   }
   if (json || !process.stdin.isTTY || !process.stdout.isTTY) return undefined;
   process.stdout.write('Choose a host for this target:\n');
-  supportedHosts.forEach((candidate, index) => process.stdout.write(`  ${index + 1}. ${candidate}\n`));
+  const choices = supportedHosts.filter((candidate) => !legacyHosts.includes(candidate));
+  choices.forEach((candidate, index) => process.stdout.write(`  ${index + 1}. ${candidate}\n`));
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   let answer: string;
-  try { answer = await terminal.question('Host [1-6]: '); }
+  try { answer = await terminal.question(`Host [1-${choices.length}]: `); }
   finally { terminal.close(); }
-  const selected = supportedHosts[Number(answer) - 1];
+  const selected = choices[Number(answer) - 1];
   if (!selected) return undefined;
   await mkdir(dirname(selectionPath), { recursive: true });
   await assertNoSymlinkComponents(dirname(selectionPath));

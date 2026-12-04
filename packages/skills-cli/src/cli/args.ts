@@ -1,6 +1,6 @@
 export type CliCommand = 'list' | 'show' | 'add' | 'update' | 'remove' | 'doctor' | 'serve-mcp';
 export type CliOptions = {
-  readonly host?: 'codex' | 'claude' | 'cursor' | 'antigravity' | 'grokbot' | 'grokcli';
+  readonly host?: 'codex' | 'claude' | 'grok-build' | 'cursor' | 'antigravity' | 'grokbot' | 'grokcli';
   readonly project?: string;
   readonly global: boolean;
   readonly latest: boolean;
@@ -72,7 +72,7 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
       if (value === undefined || value.startsWith('-')) throw new CliUsageError(`${arg} requires a value`);
       index += 1;
       if (arg === '--host') {
-        if (!['codex', 'claude', 'cursor', 'antigravity', 'grokbot', 'grokcli'].includes(value)) {
+        if (!['codex', 'claude', 'grok-build', 'cursor', 'antigravity', 'grokbot', 'grokcli'].includes(value)) {
           throw new CliUsageError(`Unsupported host "${value}"`);
         }
         options.host = value as NonNullable<CliOptions['host']>;

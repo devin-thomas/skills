@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "agent-cli",
-  "skillBlobSha": "eb4dd9233b5a95c14fbd66c0db6de374053fe5c6",
+  "skillBlobSha": "8dcb7f1e0426151a9f97625aa6e965fcf18f8022",
   "auditComplete": true,
   "resources": [
     {
@@ -29,9 +29,9 @@
       "required": "optional"
     },
     {
-      "key": "cursor",
-      "path": "references/cursor.md",
-      "gitBlobSha": "53d15d717832ab5a1b51affc3f0499c7821ed4ea",
+      "key": "grok-build",
+      "path": "references/grok-build.md",
+      "gitBlobSha": "a3ab23f26059fd0781075650b0ad76d3890af81e",
       "required": "optional"
     },
     {
@@ -83,9 +83,9 @@
       "dependencies": []
     },
     {
-      "key": "cursor",
+      "key": "grok-build",
       "resources": [
-        "cursor"
+        "grok-build"
       ],
       "dependencies": []
     },

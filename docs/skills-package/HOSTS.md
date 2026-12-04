@@ -6,10 +6,11 @@ These are researched routing contracts, not a claim that the new installer has r
 |---|---|---|---|
 | `codex` | `.agents/skills/<id>/` | `~/.agents/skills/<id>/` | Current local Codex paths are documented; preserve optional `agents/openai.yaml`. [H1] |
 | `claude` | `.claude/skills/<id>/` | `~/.claude/skills/<id>/` | Claude Code filesystem skills; cloud/Cowork are different surfaces. [H2] |
-| `cursor` | `.cursor/skills/<id>/`, or reuse an already-managed shared `.agents/skills/<id>/` | `~/.cursor/skills/<id>/` | Cursor also discovers shared and compatibility directories; local globals do not imply cloud sync. [H3] |
+| `grok-build` | `.agents/skills/<id>/` | `~/.agents/skills/<id>/` | Grok Build (formerly Cursor), from 1.5.0. Its desktop app reads `.agents/skills` and `.cursor/skills`; its `grok` CLI 2.0.9 also read `.grok/skills` and `.claude/skills` in a live test on 2026-12-04. `~/.agents/skills` is the one user root both surfaces read. Local globals do not imply cloud sync. [H3, H10] |
+| `cursor` | `.cursor/skills/<id>/`, or reuse an already-managed shared `.agents/skills/<id>/` | `~/.cursor/skills/<id>/` | Legacy route kept so installs made before 1.5.0 can update or be removed; new installs use `grok-build`. [H3] |
 | `antigravity` | Current shared `.agents/skills/<id>/`; legacy `.agent/skills` is documented as compatible | IDE/2.0: `~/.gemini/config/skills/<id>/`; CLI: `~/.gemini/antigravity-cli/skills/<id>/` | Current docs distinguish surfaces; qualify the installed version before global writes. [H4, H5] |
 | `grokbot` | `.agents/skills/<id>/` when the Bot works in a repository, per direct Bot report | `/home/box/agent-data/workflows/<id>/` on the Bot's own qualified Linux runtime | The reported `agent-data` parent is a symlink to `sand-data`; the owned `workflows` leaf is resolved before writes. Global npm postinstall also needs script permission. Native discovery still needs a real Bot session. See [GROKBOT](GROKBOT.md). [H6, H7, H11-H13] |
-| `grokcli` | `.grok/skills/<id>/` | `~/.grok/skills/<id>/` | xAI documents both CLI locations and Claude/user `.agents` compatibility. Use the explicit Grok CLI route by default. See [GROK-CLI](GROK-CLI.md). [H10] |
+| `grokcli` | `.grok/skills/<id>/` | `~/.grok/skills/<id>/` | Legacy route kept so installs made before 1.5.0 can update or be removed; Grok CLI is now part of Grok Build, so new installs use `grok-build`. See [GROK-CLI](GROK-CLI.md). [H10] |
 
 `~` means the execution machine's home, not a hard-coded Devin machine path. Never infer that a remote Bot or
 cloud agent reads skills installed on the user's desktop.
@@ -30,7 +31,7 @@ Do not claim every host works on every OS solely because the Node installer pass
 
 Prefer explicit or previously saved selection. Use only documented, non-secret host signals; inspect version/help
 commands only when needed and safe. A directory name is a routing hint, not definitive proof an application is installed.
-Shared `.agents/skills` cannot distinguish Codex, Cursor, and Antigravity. A generic `agent` binary is ambiguous.
+Shared `.agents/skills` cannot distinguish Codex, Grok Build, and Antigravity. A generic `agent` binary is ambiguous.
 Do not guess undocumented environment variable names for any host.
 
 Native application policies and security prompts remain in force. The package adds no dependency-specific confirmation.

@@ -15,20 +15,18 @@ assuming every host discovers that filename automatically. Preserve instruction 
 |---|---|---|
 | Codex | `.agents/skills/` | User-global `.agents/skills` in the execution machine's home. |
 | Claude Code | `.claude/skills/` | User-global `.claude/skills`; this does not establish Cowork/cloud installation. |
-| Cursor | `.cursor/skills/` or shared `.agents/skills/` | Cursor can discover several compatibility locations; avoid duplicate copies. |
+| Grok Build (formerly Cursor) | Shared `.agents/skills/` | User-global `~/.agents/skills/`, the one root both the desktop app and the `grok` CLI read. The CLI also reads `.grok/skills`, `.cursor/skills` and `.claude/skills`; avoid duplicate copies. |
 | Antigravity | Current `.agents/skills/`; legacy `.agent/skills/` compatible | Verify the actual IDE/CLI/2.0 surface and its global route. |
 | Grok Bot | `.agents/skills/` for repository work, based on a direct Bot report | Chat-wide private skills use the account library; a project copy does not install into that library. Verify both surfaces natively. |
-| Grok CLI | `.grok/skills/` | User-global `~/.grok/skills/`; the CLI also reads Claude and user `.agents` skills. Do not substitute this route for Grok Bot's account library. |
 
 Sources: [Codex](https://developers.openai.com/codex/skills/),
-[Claude Code](https://code.claude.com/docs/en/skills), [Cursor](https://cursor.com/docs/skills),
+[Claude Code](https://code.claude.com/docs/en/skills), [Grok Build](https://docs.grok.com/build/agents-window/skills),
 [Antigravity](https://antigravity.google/docs/skills),
-[Grok Bot](https://docs.x.ai/grok-bot/skills-routines-and-automations), and
-[Grok CLI](https://docs.x.ai/build/features/skills-plugins-marketplaces).
+and [Grok Bot](https://docs.x.ai/grok-bot/skills-routines-and-automations).
 
 The Grok Bot project route is a direct report from the user's Bot working in a repository; its public account-library
 documentation does not establish that route. Keep real project discovery and invocation as an acceptance gate.
-The Grok CLI `.grok/skills` route is documented by xAI and is a separate host contract.
+Grok Build's `grok` CLI routes were confirmed in a live run of version 2.0.9 on 2026-12-04.
 
 ## Portable authoring subset
 

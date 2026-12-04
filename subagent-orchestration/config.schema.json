@@ -60,10 +60,11 @@
       "properties": {
         "codex": { "$ref": "#/$defs/modelEffort" },
         "claude-code": { "$ref": "#/$defs/modelEffort" },
-        "cursor": { "$ref": "#/$defs/modelEffort" },
+        "cursor": { "$ref": "#/$defs/modelEffort", "deprecated": true, "description": "Legacy key, read as grok-build." },
         "gemini-cli": { "$ref": "#/$defs/gemini" },
         "antigravity": { "$ref": "#/$defs/antigravity" },
-        "grok-cli": { "$ref": "#/$defs/modelEffort" },
+        "grok-build": { "$ref": "#/$defs/modelEffort" },
+        "grok-cli": { "$ref": "#/$defs/modelEffort", "deprecated": true, "description": "Legacy key, read as grok-build." },
         "grok-bot": { "type": "object", "maxProperties": 0 }
       }
     }

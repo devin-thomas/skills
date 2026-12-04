@@ -14,10 +14,11 @@ const project = 'repo';
 const home = 'user-home';
 const options = (scope) => ({ scope, projectRoot: project, homeDir: home });
 
-test('all six host adapters resolve project and user-global skill roots', () => {
+test('all seven host adapters resolve project and user-global skill roots', () => {
   const roots = {
     codex: { project: '.agents/skills', global: '.agents/skills' },
     claude: { project: '.claude/skills', global: '.claude/skills' },
+    'grok-build': { project: '.agents/skills', global: '.agents/skills' },
     cursor: { project: '.cursor/skills', global: '.cursor/skills' },
     antigravity: { project: '.agents/skills', global: '.gemini/config/skills' },
     grokbot: { project: '.agents/skills', global: '' },
@@ -115,4 +116,18 @@ test('Grok CLI compatibility paths are reported without creating duplicate desti
     path.join(home, '.agents/skills'),
   ]);
   assert.deepEqual(getCompatibleDiscoveryPaths('grokbot', options('project')), []);
+});
+
+test('Grok Build installs to the shared .agents/skills root and reports the other roots it reads', () => {
+  assert.equal(resolveHostTarget('grok-build', options('project')).installDir, path.join(project, '.agents/skills'));
+  assert.equal(resolveHostTarget('grok-build', options('global')).installDir, path.join(home, '.agents/skills'));
+  assert.deepEqual(getCompatibleDiscoveryPaths('grok-build', options('project')), [
+    path.join(project, '.grok/skills'),
+    path.join(project, '.cursor/skills'),
+    path.join(project, '.claude/skills'),
+  ]);
+  assert.deepEqual(getCompatibleDiscoveryPaths('grok-build', options('global')), [
+    path.join(home, '.grok/skills'),
+    path.join(home, '.cursor/skills'),
+  ]);
 });
