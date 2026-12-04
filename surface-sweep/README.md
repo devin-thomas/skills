@@ -12,7 +12,7 @@ Read [SKILL.md](SKILL.md) for the execution contract.
 
 ## For site owners
 
-You don't need to be a developer. If you have an AI agent that can run a browser (Claude Code, Codex, Cursor or similar), point it at this skill and ask it to sweep your site:
+You don't need to be a developer. If you have an AI agent that can run a browser (Claude Code, Codex, Grok Build or similar), point it at this skill and ask it to sweep your site:
 
 ```text
 Read the Surface Sweep skill at https://github.com/devin-thomas/skills/tree/main/surface-sweep and sweep https://your-site.example for visual problems, including what visitors with an ad blocker see. Don't change anything; give me the findings with screenshots.

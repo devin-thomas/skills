@@ -37,7 +37,7 @@ contracts were checked against primary documentation. Native applications were n
   Local project and user `.agents/skills` routes; native discovery is distinct from copied files.
 - **H2 — Claude Code skills:** https://code.claude.com/docs/en/skills.
   `.claude/skills` routes, support files, scoping, and separate cloud/Cowork behavior.
-- **H3 — Cursor skills:** https://cursor.com/docs/skills.
+- **H3 — Grok Build (formerly Cursor) skills:** https://docs.grok.com/build/agents-window/skills, checked 2026-12-04.
   Shared and `.cursor` directories, compatibility discovery, and explicit user-global cloud-sync boundary.
 - **H4 — Antigravity skills:** https://antigravity.google/docs/skills.
   Current `.agents/skills` default and legacy `.agent/skills` compatibility; multiple surfaces are distinguished.

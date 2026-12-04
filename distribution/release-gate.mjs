@@ -46,7 +46,7 @@ function runGate({ out, sourceRepos }) {
     checks: [],
     artifact: null,
     unverified: [
-      'Native host registration and discovery in Codex, Claude Code, Cursor, Antigravity, Grok Bot and Grok CLI (record separately).',
+      'Native host registration and discovery in Codex, Claude Code, Grok Build (Agents Window and grok CLI), Antigravity and Grok Bot (record separately).',
       'Windows and Linux runtime behavior unless this gate was also run on those systems.',
       'Registry and GitHub release bytes until compare mode is run against the published artifacts.',
     ],

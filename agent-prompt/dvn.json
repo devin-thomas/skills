@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "skillName": "agent-prompt",
-  "skillBlobSha": "e78f18c3a6fa37b672de864665b97278ca1e76fb",
+  "skillBlobSha": "effc1cfa2cf123d599f47afe67263b4d273da3b1",
   "auditComplete": true,
   "resources": [
     {
       "key": "formats",
       "path": "references/formats.md",
-      "gitBlobSha": "a515f712dc1ad89d8da8acfa5e8a39b2b211601c",
+      "gitBlobSha": "36046e41e48faf19e5997f0639d208f353a06d37",
       "required": "optional"
     },
     {
       "key": "contract",
       "path": "references/contract.md",
-      "gitBlobSha": "dbc08105685ad03b23057bcd9247b275ab95dbce",
+      "gitBlobSha": "868dee5d93d606b095962a8cf03e20d4cf836904",
       "required": "stage",
       "stages": [
         "implementation",
@@ -23,7 +23,7 @@
     {
       "key": "observed-patterns",
       "path": "references/observed-patterns.md",
-      "gitBlobSha": "4bdbf193163d09bd05d1d57fe9f480d5273adbd7",
+      "gitBlobSha": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc",
       "required": "optional"
     },
     {

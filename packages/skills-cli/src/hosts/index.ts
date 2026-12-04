@@ -85,6 +85,11 @@ const adapters: Record<HostId, HostAdapter> = {
     id: "claude",
     resolveTarget: (options) => target("claude", options, ".claude/skills"),
   },
+  "grok-build": {
+    id: "grok-build",
+    resolveTarget: (options) => target("grok-build", options, ".agents/skills"),
+  },
+  /** Legacy Cursor route, kept so existing installs under .cursor/skills can still update. */
   cursor: {
     id: "cursor",
     resolveTarget: (options) =>
@@ -137,6 +142,7 @@ const adapters: Record<HostId, HostAdapter> = {
       return target("grokbot", options, ".agents/skills");
     },
   },
+  /** Legacy Grok CLI route, kept so existing installs under .grok/skills can still update. */
   grokcli: {
     id: "grokcli",
     resolveTarget: (options) => target("grokcli", options, ".grok/skills"),
@@ -179,11 +185,18 @@ export function resolveHostTargetResult(
   }
 }
 
-/** Grok CLI's documented Claude and shared-agent paths are compatibility routes, not duplicate targets. */
+/** Other roots each host also reads; they are compatibility routes, not duplicate targets. */
 export function getCompatibleDiscoveryPaths(
   host: HostId,
   options: ResolveHostTargetOptions,
 ): readonly string[] {
+  if (host === "grok-build") {
+    const root = options.scope === "project" ? options.projectRoot : options.homeDir;
+    const extra = options.scope === "project"
+      ? [".grok", ".cursor", ".claude"]
+      : [".grok", ".cursor"];
+    return extra.map((dir) => path.join(root, dir, "skills"));
+  }
   if (host === "grokcli") {
     return [
       path.join(options.scope === "project" ? options.projectRoot : options.homeDir, ".claude", "skills"),

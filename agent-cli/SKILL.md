@@ -88,7 +88,7 @@ installed help for the chosen mode:
 | --- | --- | --- |
 | Codex | `codex exec` | [Codex](references/codex.md) |
 | Claude Code | `claude -p` | [Claude Code](references/claude.md) |
-| Cursor Agent | Verified `agent -p`, `cursor-agent -p`, or installed launcher | [Cursor](references/cursor.md) |
+| Grok Build (formerly Cursor) | `grok -p` | [Grok Build](references/grok-build.md) |
 | Antigravity | `agy --print` | [Antigravity](references/antigravity.md) |
 
 For another CLI, establish the same command, permissions, lifecycle, and output

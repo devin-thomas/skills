@@ -3,6 +3,7 @@ import type { InstallTarget } from "../engine/types.js";
 export type HostId =
   | "codex"
   | "claude"
+  | "grok-build"
   | "cursor"
   | "antigravity"
   | "grokbot"

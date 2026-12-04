@@ -33,7 +33,7 @@ Pair authentic product marks with readable names. Distinguish Codex from ChatGPT
 
 For a page whose purpose is the handoff, keep a usable branded action visible at scroll position zero at **320 × 667** and **390 × 844** CSS pixels. For an embedded feature action, place it beside that feature and check the component at the same widths. Keep marks, names, and action together without clipping or horizontal overflow; let logo groups wrap independently.
 
-Name the task and action directly: `Agent picker`, `Copy build prompt`, `Copy for Codex`, `Open in Cursor`. Remove slogans, decorative labels, repeated explanations, and implementation details that do not help the visitor decide. Preserve necessary prerequisites, consequences, and recovery instructions. The public [No Useless Copy](https://github.com/devin-thomas/skills/tree/main/no-useless-copy) skill can extend a requested copy review; it is optional.
+Name the task and action directly: `Agent picker`, `Copy build prompt`, `Copy for Codex`, `Open in Grok Build`. Remove slogans, decorative labels, repeated explanations, and implementation details that do not help the visitor decide. Preserve necessary prerequisites, consequences, and recovery instructions. The public [No Useless Copy](https://github.com/devin-thomas/skills/tree/main/no-useless-copy) skill can extend a requested copy review; it is optional.
 
 ## Make the handoff honest
 

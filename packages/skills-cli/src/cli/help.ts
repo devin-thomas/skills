@@ -10,7 +10,8 @@ Usage:
   uppercut-skills serve-mcp [--port <0-65535>] [--json]
 
 Options:
-  --host <id>            Select codex, claude, cursor, antigravity, grokbot, or grokcli
+  --host <id>            Select codex, claude, grok-build, antigravity, or grokbot
+                         (cursor and grokcli remain for existing installs)
   --surface <ide|cli>    Select Antigravity's global IDE or CLI installation surface
   --project <directory>  Install in this project directory
   --global               Install for the current user

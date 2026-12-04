@@ -51,7 +51,7 @@ Three different things carry versions:
 
 So `--latest` (newest skill content) and `@latest` (newest installer) are independent. Bundled skills derived from other repositories, such as Starter Pack, can lag their maintained source until a new installer is released; the release record names each pinned source version.
 
-Use `--host codex|claude|cursor|antigravity|grokbot|grokcli` to select one host. Without `--host`, a noninteractive `add` refuses and writes nothing. `--global` selects user scope. Antigravity global installs also require `--surface ide|cli`. Grok Bot's project route writes `.agents/skills`. Grok CLI is a separate host with a `.grok/skills` route.
+Use `--host codex|claude|grok-build|antigravity|grokbot` to select one host. Without `--host`, a noninteractive `add` refuses and writes nothing. `--global` selects user scope. Antigravity global installs also require `--surface ide|cli`. Grok Bot's project route writes `.agents/skills`. Grok Build (formerly Cursor) writes `.agents/skills` in the project or `~/.agents/skills` for the user, the roots both its desktop app and its `grok` CLI read. The older `cursor` (`.cursor/skills`) and `grokcli` (`.grok/skills`) hosts still work so existing installs can update or be removed.
 
 ## Install-time script (Grok Bot only)
 
