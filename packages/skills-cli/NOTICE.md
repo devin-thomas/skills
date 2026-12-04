@@ -11,7 +11,7 @@ The bundle includes these separately authored source locations:
 | Bundled skills | Original source | Rights in this package |
 | --- | --- | --- |
 | Twenty-six skills, including the Starter Pack adaptation `quick-build` | [devin-thomas/skills](https://github.com/devin-thomas/skills) | MIT for the approved package bundle |
-| `starter-pack` and `computer-setup` | [devin-thomas/starter-pack](https://github.com/devin-thomas/starter-pack) at commit `eafca0fa3ca54874c5767143f24ab473424809d5` (Starter Pack 0.2.8, Computer Setup 0.2.3) | Devin Thomas expressly authorized the original bundled skill snapshots for MIT distribution in `@uppercut-labs/skills` on October 3, 2026, and these refreshed snapshots on November 8, 2026 |
+| `starter-pack` and `computer-setup` | [devin-thomas/starter-pack](https://github.com/devin-thomas/starter-pack) at commit `7c602ca223db04c3c8ff5a8e41daf02dbdaa3cbb` (Starter Pack 1.1.1, Computer Setup 1.1.1) | Devin Thomas expressly authorized the original bundled skill snapshots for MIT distribution in `@uppercut-labs/skills` on October 3, 2026, and these refreshed snapshots on November 8, 2026 |
 | `vidchopper-cli` | [devin-thomas/vid-chopper](https://github.com/devin-thomas/vid-chopper) at commit `428963b6db87e47f98209c92bc59aca41b5f997a` | Upstream MIT; copyright Devin Thomas |
 
 Bundled skills that carry their own license file keep it. `desktop-app`, `watch-this`,

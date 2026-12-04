@@ -2,11 +2,17 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.5.0 Grok Build host, Grok Build skill references
+
+Cursor is now Grok Build, so the installer adds a `grok-build` host. It writes `.agents/skills` in a project or `~/.agents/skills` for the user, the roots both the Grok Build desktop app and its `grok` CLI read. The `cursor` and `grokcli` hosts still work so installs made with them can update or be removed, but they are no longer offered when choosing a host. `agent-cli` (1.2.0) replaces its Cursor reference with a Grok Build reference built from a live run of `grok` 2.0.9 on December 4, 2026; it checks the result envelope rather than the exit code, because a headless write blocked for approval exits 0. `agent-prompt` (1.1.1) and `subagent-orchestration` (1.0.1) use the Grok Build name and the `grok-build` ID; subagent-orchestration still accepts the old `cursor` and `grok-cli` config keys. `surface-sweep` (1.3.0) adds the blocked-resource pass. These four are pinned to `bd74162`. Starter Pack and Computer Setup move to `devin-thomas/starter-pack` `7c602ca` (1.1.1, Grok Build copy). The other snapshots keep their pins.
+
+The npm publish and the GitHub release are pending.
+
 ## 1.4.0 material-design and prerender-for-agents, kits and better-ui refreshed
 
 Adds two skills that graduated to public on `main`; the bundle has twenty-nine skills. `material-design` gives web and Android interfaces the Material 3 look with official Material Symbols vendored into the repository. `prerender-for-agents` prerenders a client-rendered site at build time so readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards. `kits` now checks the kit repositories' `packages/` folders before calling a catalog miss "no kit". `better-ui`'s component check no longer reads shadcn/ui's invalid-state classes (`aria-invalid:border-destructive` and the like) as a destructive action. `material-design` and `prerender-for-agents` are pinned to `4ee766c`, `kits` and `better-ui` to `a0ee8c2`. The other snapshots keep their pins.
 
-The npm publish and the GitHub release are pending.
+Published to [npm as 1.4.0](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.4.0) and attached to the [GitHub release](https://github.com/devin-thomas/skills/releases/tag/v1.4.0).
 
 ## 1.3.0 seven graduated skills, authorization screens in branded-sign-in
 
