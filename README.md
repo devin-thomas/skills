@@ -21,7 +21,7 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Follow my coding conventions | [style](style/SKILL.md) | Report of guide deviations (starter.uppercut-labs.com/style); `refactor` applies them |
 | Build or refine account interfaces | [branded-sign-in](branded-sign-in/SKILL.md) | Branded auth methods, authorization screens that show the requesting app, original logo geometry and browser acceptance |
 | Build branded agent handoffs | [agent-prompt](agent-prompt/SKILL.md) | Short guide-backed prompts, authentic product marks, host styling with optional defaults |
-| Make a web UI look and behave finished | [better-ui](better-ui/SKILL.md) | Library choices, components built to their behaviour contracts, interface-guideline and polish checks, each with a browser checker |
+| Make a web UI look and behave finished | [better-ui](better-ui/SKILL.md) | The full run before and after building any web UI: a component foundation, library choices, components built to their behaviour contracts, interface-guideline and polish checks, closed by a gate script |
 | Give an interface the Material 3 look | [material-design](material-design/SKILL.md) | Official Material Symbols vendored into the repository, Material 3 shapes and surfaces, icon-only controls that keep their accessible names; web and Android, including TV |
 | Make a single-page app readable without JavaScript | [prerender-for-agents](prerender-for-agents/SKILL.md) | Build-time HTML snapshots of every route, sitemap.xml, robots.txt and llms.txt, with before and after reader measurements and regression guards |
 | Remove unhelpful UI wording | [no-useless-copy](no-useless-copy/SKILL.md) | Scoped copy improvements with necessary guidance preserved |

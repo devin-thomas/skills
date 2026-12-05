@@ -6,7 +6,13 @@ Evidence from the original library research and a later comparison against earli
 
 ## Prerequisites
 
-- A React project with a `package.json`. Tailwind is assumed by the shadcn-based installs; for another stack, apply only steps 1 to 3 and 6, and say the install commands were not validated for it.
+- A project with a `package.json` and a component foundation. A new UI, or a page written as plain HTML and script, gets one before any screen is written:
+  ```sh
+  npm create vite@latest app -- --template react-ts
+  cd app && npm i && npm i tailwindcss @tailwindcss/vite
+  npx shadcn@latest init -t vite -b radix -p nova --no-monorepo
+  ```
+  Add Tailwind's Vite plugin and the `@/` path alias (`compilerOptions.paths`) first; the init fails without them. When the page must ship as one file (a server that serves a single `index.html`), add `vite-plugin-singlefile` and set `base: "./"`. An existing non-React stack keeps its stack and uses that stack's established libraries for the same jobs; the install commands below were validated for React.
 - Network access to npm and the library registries. If offline, stop at the plan and mark installs untested.
 - Read-only audit helper: `scripts/ui_library_audit.py` (Python 3.11+, standard library).
 - Optional browser click-through helper: `scripts/browser_verify.mjs` (Node, Playwright). Validate a plan with `python scripts/browser_verify_plan.py --check-plan PLAN.json` without launching a browser.

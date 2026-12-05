@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "better-ui",
-  "skillBlobSha": "4ff6ff20347857873396946a49c2d62e34cdcd23",
+  "skillBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1",
   "auditComplete": true,
   "resources": [
     {
@@ -20,13 +20,13 @@
       "key": "component-patterns",
       "path": "references/component-patterns.md",
       "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b",
-      "required": "optional"
+      "required": "mandatory"
     },
     {
       "key": "interface-guidelines",
       "path": "references/interface-guidelines.md",
       "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350",
-      "required": "optional"
+      "required": "mandatory"
     },
     {
       "key": "library-selection-evidence",
@@ -37,14 +37,14 @@
     {
       "key": "library-selection-tooling",
       "path": "references/library-selection-tooling.md",
-      "gitBlobSha": "1078eb58d090933f3a4597c641dbfe6a90e56df6",
+      "gitBlobSha": "3a5d236272be34413a0ab37001e875e0813b1e86",
       "required": "optional"
     },
     {
       "key": "library-selection",
       "path": "references/library-selection.md",
-      "gitBlobSha": "fd91643523cbd4db726d6a8e143016b96f9994ad",
-      "required": "optional"
+      "gitBlobSha": "8a39b6184246cb83ed68345c57f5871c01298b69",
+      "required": "mandatory"
     },
     {
       "key": "polish-review-evidence",
@@ -62,7 +62,7 @@
       "key": "polish-review",
       "path": "references/polish-review.md",
       "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f",
-      "required": "optional"
+      "required": "mandatory"
     },
     {
       "key": "browser-verify",
@@ -109,8 +109,14 @@
     {
       "key": "ui-library-audit",
       "path": "scripts/ui_library_audit.py",
-      "gitBlobSha": "b9af851efe219a88419483194feba9dd29bfe0ad",
-      "required": "optional"
+      "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0",
+      "required": "mandatory"
+    },
+    {
+      "key": "better-ui-gate",
+      "path": "scripts/better_ui_gate.py",
+      "gitBlobSha": "abf8ee61ec5874fa1b2768500df506fd722a71dd",
+      "required": "mandatory"
     }
   ],
   "stages": [],
