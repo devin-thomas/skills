@@ -2,6 +2,12 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.7.0 Grill to Build scouts prerequisites after tickets
+
+`grill-to-build` (1.2.0) adds a prerequisite scout once the tickets exist and before any starts. It reads every ticket in build order, probes read-only for what each needs from outside the repository, and separates what the agent can supply from human actions only the user can take (sign-ins, access grants, keys, payments, terms, DNS, approvals, device checks). It writes `PREREQUISITES.md`, gives every ticket a `## Human actions` section, and ends with a handoff naming where the tickets are and which tickets will need the user. During the build, open actions are raised before their ticket starts, the scout reruns when tickets change, and anything still open is repeated at the end. Repinned to `995f716`.
+
+The npm publish and the GitHub release are pending.
+
 ## 1.6.0 better-ui runs in full and closes with a gate
 
 `better-ui` (1.1.0) now treats naming the skill as a request for the full run: library selection, components built to their contracts, the interface guidelines and the polish review, in order. Before any screen is written it starts a run record, sets a bar of named finished products and installs a component foundation; a plain HTML page gets a Vite, React, Tailwind and shadcn scaffold. The new `better_ui_gate.py` stays red until the record holds that evidence and `ui_library_audit.py`, which now reports a page with no foundation as an install finding and exits 1 on open findings, is clean. `better-ui` is pinned to `fab09f9`. The other snapshots keep their pins.
