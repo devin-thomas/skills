@@ -16,11 +16,12 @@ Maintain these artifacts in new projects:
 - `ADR.md`: append-only record of consequential accepted, rejected, proposed, or superseded decisions.
 - `Ideas.md`: valuable work deliberately deferred from the current scope.
 - `SPEC.md`: implementation contract created only after discovery stabilizes.
-- `tickets/*.md`: ordered work units created only after the specification stabilizes.
+- `tickets/*.md`: ordered work units created only after the specification stabilizes, each with a `## Human actions` section.
+- `PREREQUISITES.md`: the prerequisite ledger, written by the prerequisite scout after the tickets: what each ticket needs from outside the repository, and every **human action** the user must take, named against its ticket.
 
 `GLOSSARY.md` must **not** become a spec, project brief, transcript, general context file, or store of decisions. Preserve compatible existing ADR/ticket layouts. Read [artifact-contracts.md](references/artifact-contracts.md) and [migration-from-context.md](references/migration-from-context.md) before creating or materially restructuring artifacts. An existing `Context.md` / `CONTEXT.md` is a *migration input*, not the new canonical output: never blindly rename a broad document or silently discard or duplicate its contents.
 
-Authority is purpose-specific: an explicit current user decision wins; `PROJECT.md` holds current approved boundaries and state, `GLOSSARY.md` defines terminology only, ADR records reasoning and history, SPEC binds implementation behavior, and tickets bind scoped acceptance criteria. Reconcile conflicts immediately. `Ideas.md` is non-binding.
+Authority is purpose-specific: an explicit current user decision wins; `PROJECT.md` holds current approved boundaries and state, `GLOSSARY.md` defines terminology only, ADR records reasoning and history, SPEC binds implementation behavior, tickets bind scoped acceptance criteria, and `PREREQUISITES.md` tracks what the build needs from outside the repository. Reconcile conflicts immediately. `Ideas.md` is non-binding.
 
 ## Run the pipeline
 
@@ -77,9 +78,15 @@ Make important behavior observable and testable. Prefer explicit rules over phra
 
 After the specification is stable, create ordered `tickets/PRJ-###-slug.md` work units using a stable, project-specific prefix. Each ticket must have a goal, concrete scope, observable acceptance criteria, and dependencies. Prefer coherent vertical increments over file-level chores or entire-project tickets.
 
-### 6. Build and feed discoveries back
+### 6. Scout prerequisites
 
-When implementation is part of the request, start from the first incomplete ticket and continue through the scoped pack. Treat SPEC as required behavior, `GLOSSARY.md` as shared terminology, `PROJECT.md` as current scope and discovery state, ADR as decision rationale, and Ideas as out of scope.
+Once the tickets exist, run the prerequisite scout before any ticket starts, including when the request ends at the build pack. Read [prerequisite-scout.md](references/prerequisite-scout.md) first. It reads every ticket in build order, probes read-only for what each one needs from outside the repository, and separates what the agent can supply from **human actions**: steps only the user can take, such as signing in, granting access, paying, approving, providing a file or testing on a device.
+
+Write `PREREQUISITES.md`, give every ticket a `## Human actions` section (`None.` when it has none), and end the stage with the handoff: where the tickets are, then each human action named against the ticket that needs it. The user may do the up-front actions now; the rest wait for their ticket.
+
+### 7. Build and feed discoveries back
+
+When implementation is part of the request, start from the first incomplete ticket and continue through the scoped pack. Before each ticket starts, raise its open human actions as [prerequisite-scout.md](references/prerequisite-scout.md) describes, and continue with tickets that do not depend on them. Treat SPEC as required behavior, `GLOSSARY.md` as shared terminology, `PROJECT.md` as current scope and discovery state, ADR as decision rationale, and Ideas as out of scope.
 
 Route new information deliberately:
 
@@ -88,8 +95,9 @@ Route new information deliberately:
 - New canonical terminology: update the applicable `GLOSSARY.md` and reconcile dependent contracts.
 - Future idea: update Ideas only unless explicitly promoted.
 - Implementation detail: leave product artifacts alone unless shared understanding changes.
+- New or changed ticket: rerun the prerequisite scout for it.
 
-Verify ticket acceptance criteria and repository-standard tests before marking work complete.
+Verify ticket acceptance criteria and repository-standard tests before marking work complete. When the build ends, repeat every human action still open.
 
 ## Operating rules
 
@@ -103,3 +111,4 @@ Verify ticket acceptance criteria and repository-standard tests before marking w
 8. Update the pack when implementation invalidates an assumption.
 9. Stop grilling when remaining decisions are inexpensive and reversible.
 10. Finish with a synchronized, executable pack rather than a discussion transcript.
+11. Name every human action against its ticket before the build reaches it.

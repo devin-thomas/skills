@@ -61,6 +61,22 @@ class GlossaryContractTests(unittest.TestCase):
             self.assertIn("in-chat", body.lower())
         self.assertIn("no diagrams anywhere", preferences.lower())
 
+    def test_prerequisite_scout_names_human_actions_per_ticket(self):
+        skill = read("grill-to-build/SKILL.md")
+        scout = read("grill-to-build/references/prerequisite-scout.md")
+        contracts = read("grill-to-build/references/artifact-contracts.md")
+        build = read("grill-to-build/references/specification-tickets-and-build.md")
+        self.assertIn("prerequisite-scout.md", skill)
+        self.assertIn("prerequisite-scout.md", build)
+        self.assertLess(skill.index("### 5. Decompose tickets"), skill.index("### 6. Scout prerequisites"))
+        self.assertLess(skill.index("### 6. Scout prerequisites"), skill.index("### 7. Build"))
+        for body in (skill, scout, contracts):
+            self.assertIn("`PREREQUISITES.md`", body)
+            self.assertIn("## Human actions", body)
+        for item in ("read-only", "ready", "missing", "unclear", "Before work starts", "At the end", "Before starting a ticket"):
+            with self.subTest(item=item):
+                self.assertIn(item.lower(), scout.lower())
+
     def test_no_active_context_as_glossary_claims(self):
         files = (
             "grill-to-build/SKILL.md",
