@@ -69,5 +69,3 @@ Diagram format: Graphviz DOT.
 ## Consumer and version notes
 
 Update `task-execution-prompt` and other tools to read `GLOSSARY-MAP.md` / `GLOSSARY.md` for vocabulary and `PROJECT.md` where available for project state. Legacy context names are **migration detection only**, not permanent secondary write targets. Existing projects are not automatically migrated by installing updated skills.
-
-Because `@uppercut-labs/skills@0.1.0` has already been published, communicate this before the next release as a pre-1.0 breaking change (normally `0.2.0`). This branch does not itself publish or merge.

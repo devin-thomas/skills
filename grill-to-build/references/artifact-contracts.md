@@ -8,6 +8,7 @@
 - Ideas
 - Specification
 - Tickets
+- Prerequisites
 - Recommended pack
 
 ## Glossary
@@ -76,9 +77,19 @@ The outcome this ticket creates.
 ## Dependencies
 
 PRJ-000 or None.
+
+## Human actions
+
+- HA-1 - Create a Stripe account in test mode (at this ticket)
+
+Or: None.
 ```
 
-Add Notes, Out of Scope, Test Cases, or Migration Requirements only when useful.
+The prerequisite scout fills `## Human actions` once all tickets exist. Add Notes, Out of Scope, Test Cases, or Migration Requirements only when useful.
+
+## Prerequisites
+
+`PREREQUISITES.md` is the prerequisite ledger, created by the prerequisite scout once the tickets exist. It lists what each ticket needs from outside the repository with a probe-backed status, and every human action with its ticket, timing, location and status. Read [prerequisite-scout.md](prerequisite-scout.md) for its format and upkeep. It records needs, not product decisions: an unresolved choice goes back to discovery.
 
 ## Recommended pack
 
@@ -89,6 +100,7 @@ project/
 |-- ADR.md
 |-- SPEC.md
 |-- Ideas.md
+|-- PREREQUISITES.md  # created by the prerequisite scout after tickets
 `-- tickets/
     |-- PRJ-001-*.md
     `-- PRJ-002-*.md

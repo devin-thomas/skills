@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "grill-to-build",
-  "skillBlobSha": "005c34318364728238e2f23b5e4d31cdefd4168d",
+  "skillBlobSha": "22f392f6865137acc2a6223f946172c345f56695",
   "auditComplete": true,
   "resources": [
     {
       "key": "artifact-contracts",
       "path": "references/artifact-contracts.md",
-      "gitBlobSha": "bb6770a27b248a81cc3bf2d71a073cc1b272b476",
+      "gitBlobSha": "4911c37aedf364dfc327c7ff4cea78c8bd3f7d51",
       "required": "stage",
       "stages": [
         "discovery",
@@ -21,7 +21,7 @@
     {
       "key": "migration-from-context",
       "path": "references/migration-from-context.md",
-      "gitBlobSha": "8762aec61e6d310455b283a50a30fd6c1b00dcbc",
+      "gitBlobSha": "0f4da34e4bb13554af299a329eeffc345b395f7c",
       "required": "stage",
       "stages": [
         "discovery",
@@ -75,7 +75,16 @@
     {
       "key": "specification-tickets-and-build",
       "path": "references/specification-tickets-and-build.md",
-      "gitBlobSha": "cd9593e826ab60ebdec4f313be2682b1a9b933cd",
+      "gitBlobSha": "f98de8912f491009784c7a67578b543c81b1168e",
+      "required": "stage",
+      "stages": [
+        "specification"
+      ]
+    },
+    {
+      "key": "prerequisite-scout",
+      "path": "references/prerequisite-scout.md",
+      "gitBlobSha": "82d14432c0d8f0d23b1a94af4596de9e7b25fa26",
       "required": "stage",
       "stages": [
         "specification"
@@ -93,7 +102,7 @@
     {
       "key": "readme",
       "path": "README.md",
-      "gitBlobSha": "bb6bcbfc4c22669bd579866b9606f2150956bd29",
+      "gitBlobSha": "c88d288c4b8b13d25e494bf13bfceb9b90cf50c2",
       "required": "optional"
     },
     {
@@ -123,7 +132,8 @@
         "presentation-and-interaction",
         "preferences-and-diagrams",
         "grilling-and-modeling",
-        "specification-tickets-and-build"
+        "specification-tickets-and-build",
+        "prerequisite-scout"
       ],
       "dependencies": []
     },

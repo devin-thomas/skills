@@ -1,6 +1,6 @@
 # Grill to Build
 
-Turn an idea into shared terminology, explicit decisions, testable behavior, and ordered work. Discovery updates `PROJECT.md`, applicable `GLOSSARY.md`, ADR, and Ideas; a stable understanding becomes SPEC and tickets. Implementation runs when requested.
+Turn an idea into shared terminology, explicit decisions, testable behavior, and ordered work. Discovery updates `PROJECT.md`, applicable `GLOSSARY.md`, ADR, and Ideas; a stable understanding becomes SPEC and tickets. A prerequisite scout then reads every ticket, writes `PREREQUISITES.md`, and names each human action (a sign-in, an approval, a payment, a device check) against the ticket that needs it, so you know before the build starts where you will be needed. Implementation runs when requested.
 
 ## Install and use
 
@@ -75,10 +75,15 @@ Before changing the workflow, review these cases against the entry point and ref
 | Current instruction overrides saved preference | Current instruction wins |
 | Five rounds end with material uncertainty | Block affected sections; do not invent acceptance rules |
 | Existing ADR directory | Preserve it; no duplicate ADR.md |
-| Build-pack-only request | Produce pack; do not begin implementation |
+| Build-pack-only request | Produce pack, including the prerequisite scout; do not begin implementation |
+| Tickets need an account, approval or device step | `PREREQUISITES.md` lists each human action; every affected ticket names it; the handoff gives the tickets folder and the actions by ticket |
+| No ticket needs anything from the user | Every ticket says `None.` under Human actions; the handoff says so in one line |
+| Build reaches a ticket with an open human action | The action is raised before that ticket starts; independent tickets continue |
+| A ticket is added or its scope changes | The scout reruns for that ticket and updates the ledger in place |
+| A "human action" is really an open product choice | Back to discovery; not recorded as an action |
 
 These are review scenarios, not claims of automated agent execution tests.
 
 ## Breaking: compatibility with Matt Pocock skills v1.3
 
-New projects write **`GLOSSARY.md`** (terms only) and **`PROJECT.md`** (scope, constraints, discovery state, models, preferences) instead of the old mixed-use `Context.md`. Mapped domain glossaries use `GLOSSARY-MAP.md`. Do not rename mixed project documentation straight into a glossary. Read the [migration guide](references/migration-from-context.md) before resuming older projects. This is a breaking pre-1.0 artifact contract change; it is not yet published.
+New projects write **`GLOSSARY.md`** (terms only) and **`PROJECT.md`** (scope, constraints, discovery state, models, preferences) instead of the old mixed-use `Context.md`. Mapped domain glossaries use `GLOSSARY-MAP.md`. Do not rename mixed project documentation straight into a glossary. Read the [migration guide](references/migration-from-context.md) before resuming older projects. This is a breaking artifact contract change.
