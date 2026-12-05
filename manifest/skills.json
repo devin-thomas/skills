@@ -282,19 +282,22 @@
       "sourceRef": "main"
     },
     {
-      "id": "vidchopper-cli",
-      "slug": "vidchopper-cli",
-      "title": "VidChopper CLI",
-      "summary": "Plan, review, export, and verify local video chapter clips with VidChopperCLI and ChapterFiles on Windows and Apple Silicon macOS.",
+      "id": "vidchopper",
+      "slug": "vidchopper",
+      "title": "VidChopper",
+      "summary": "Connect an agent to the VidChopper installed on this computer and choose the command line or MCP server to cut a local video into chapter clips.",
       "category": "specialized",
       "order": 2,
       "sourceRepo": "devin-thomas/vid-chopper",
-      "sourcePath": ".agents/skills/vidchopper-cli/SKILL.md",
-      "sourceVersion": "1.2.0",
-      "sourceRevision": "428963b6db87e47f98209c92bc59aca41b5f997a",
+      "sourcePath": ".agents/skills/vidchopper/SKILL.md",
+      "sourceVersion": "1.4.0",
+      "sourceRevision": "4e64fdf66a3cb4c866aa537d062e1d280b71a8b3",
       "public": true,
       "ownedBy": "devin-thomas",
-      "relatedSkills": [],
+      "relatedSkills": [
+        "vidchopper-cli",
+        "vidchopper-mcp"
+      ],
       "prerequisites": [
         {
           "platform": "windows",
@@ -305,8 +308,84 @@
           "reason": "Supported on macOS 15+ Apple Silicon"
         },
         {
-          "application": "VidChopperCLI 1.2.0",
-          "reason": "Verified against VidChopperCLI 1.2.0 / schema 1 / skill-contract 1"
+          "application": "VidChopper 1.4.0",
+          "reason": "Verified against VidChopper 1.4.0 / skill-contract 2"
+        }
+      ],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "vidchopper-cli",
+      "slug": "vidchopper-cli",
+      "title": "VidChopper CLI",
+      "summary": "Cut a local video into chapter clips with VidChopperCLI in create-only safe mode, then verify the clips, on Windows and Apple Silicon macOS.",
+      "category": "specialized",
+      "order": 3,
+      "sourceRepo": "devin-thomas/vid-chopper",
+      "sourcePath": ".agents/skills/vidchopper-cli/SKILL.md",
+      "sourceVersion": "1.4.0",
+      "sourceRevision": "4e64fdf66a3cb4c866aa537d062e1d280b71a8b3",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "vidchopper",
+        "vidchopper-mcp"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "vidchopper",
+          "reason": "Its Connect steps find and register the local VidChopper install"
+        },
+        {
+          "platform": "windows",
+          "reason": "Supported on Windows 10/11 x64"
+        },
+        {
+          "platform": "macos",
+          "reason": "Supported on macOS 15+ Apple Silicon"
+        },
+        {
+          "application": "VidChopperCLI 1.4.0",
+          "reason": "Verified against VidChopperCLI 1.4.0 / schema 1 / skill-contract 2"
+        }
+      ],
+      "recommendationOnly": false,
+      "sourceRef": "main"
+    },
+    {
+      "id": "vidchopper-mcp",
+      "slug": "vidchopper-mcp",
+      "title": "VidChopper MCP",
+      "summary": "Use the VidChopper MCP server tools to probe videos, run chapter exports in the background, follow progress and verify the clips.",
+      "category": "specialized",
+      "order": 4,
+      "sourceRepo": "devin-thomas/vid-chopper",
+      "sourcePath": ".agents/skills/vidchopper-mcp/SKILL.md",
+      "sourceVersion": "1.4.0",
+      "sourceRevision": "4e64fdf66a3cb4c866aa537d062e1d280b71a8b3",
+      "public": true,
+      "ownedBy": "devin-thomas",
+      "relatedSkills": [
+        "vidchopper",
+        "vidchopper-cli"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "vidchopper",
+          "reason": "Its Connect steps find and register the local VidChopper install"
+        },
+        {
+          "platform": "windows",
+          "reason": "Supported on Windows 10/11 x64"
+        },
+        {
+          "platform": "macos",
+          "reason": "Supported on macOS 15+ Apple Silicon"
+        },
+        {
+          "application": "VidChopper MCP server 1.4.0",
+          "reason": "Verified against VidChopperMCP 1.4.0 / tool-contract 1 / skill-contract 2"
         }
       ],
       "recommendationOnly": false,
@@ -451,7 +530,7 @@
       "title": "Desktop App",
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
       "category": "specialized",
-      "order": 3,
+      "order": 5,
       "sourceRepo": "devin-thomas/skills",
       "sourcePath": "desktop-app/SKILL.md",
       "sourceRef": "main",
@@ -480,7 +559,7 @@
       "slug": "watch-this-video",
       "title": "Watch This Video",
       "summary": "Analyze a video with local Whisper, glossary correction and direct visual review, and write a timestamped evidence report.",
-      "order": 4,
+      "order": 6,
       "sourcePath": "watch-this-video/SKILL.md",
       "relatedSkills": [
         "watch-this"
@@ -505,7 +584,7 @@
       "slug": "watch-this",
       "title": "Watch This",
       "summary": "Turn a video into a tested, reusable agent skill, using watch-this-video for the evidence.",
-      "order": 5,
+      "order": 7,
       "sourcePath": "watch-this/SKILL.md",
       "relatedSkills": [
         "watch-this-video"

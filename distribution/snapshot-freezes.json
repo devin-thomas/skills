@@ -1,12 +1,5 @@
 {
   "schemaVersion": "1.0.0",
   "description": "Bundled snapshots intentionally pinned behind their maintained source. The release gate fails when a pinned skill root differs from its source branch unless the skill is listed here with a reason.",
-  "freezes": {
-    "vidchopper-cli": {
-      "pinned": "428963b6db87e47f98209c92bc59aca41b5f997a",
-      "upstream": "4e64fdf66a3cb4c866aa537d062e1d280b71a8b3",
-      "reason": "VidChopper 1.4.0 splits the skill into vidchopper, vidchopper-mcp and vidchopper-cli, and the new vidchopper-cli sends agents to the other two. They join the collection together in a separate catalog change; until then the 1.2.0 vidchopper-cli stays pinned.",
-      "recordedOn": "2026-12-05"
-    }
-  }
+  "freezes": {}
 }

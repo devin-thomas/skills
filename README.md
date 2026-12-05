@@ -32,6 +32,9 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Build or improve a desktop app | [desktop-app](desktop-app/SKILL.md) | SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on Windows, macOS and Linux; starters, a 112-rule premium bar and per-system verdicts |
 | Analyze a video with evidence | [watch-this-video](watch-this-video/SKILL.md) | Local Whisper transcript, glossary correction, direct visual review and a timestamped evidence report |
 | Turn a video into a skill | [watch-this](watch-this/SKILL.md) | A tested, reusable skill built from a video's evidence; requires watch-this-video |
+| Cut a local video into chapter clips | [vidchopper](https://github.com/devin-thomas/vid-chopper/blob/main/.agents/skills/vidchopper/SKILL.md) | Connects the agent to the installed VidChopper 1.4.0 and picks the command line or the MCP server; bundled in the npm installer |
+| Cut a video from the command line | [vidchopper-cli](https://github.com/devin-thomas/vid-chopper/blob/main/.agents/skills/vidchopper-cli/SKILL.md) | One create-only `--non-destructive` export with every clip verified; requires vidchopper |
+| Cut videos with the VidChopper MCP tools | [vidchopper-mcp](https://github.com/devin-thomas/vid-chopper/blob/main/.agents/skills/vidchopper-mcp/SKILL.md) | Probe, plan, export in the background, follow progress and verify clips; requires vidchopper |
 | Build or repair PWA behavior | [pwa-development](pwa-development/SKILL.md) | Install, offline, update, and recovery behavior with platform evidence |
 | Make or inspect an exact Spotify playlist | [perfect-playlist](perfect-playlist/SKILL.md) | Deterministic selected-track workflow; requires its CLI and Spotify access for service operations |
 
@@ -50,7 +53,7 @@ Use the host's supported installation mechanism; for Codex, skill-installer is o
 
 The portable skill content targets **Codex, Claude Code, Grok Build (formerly Cursor), Google Antigravity, and Grok Bot**. Grok Bot can load project skills while working in a repository; its chat-wide private library is a separate account surface. Grok Build's desktop app and `grok` CLI both read `.agents/skills`. See [host compatibility](docs/host-compatibility.md) for researched paths and the native acceptance boundary.
 
-The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's manifest as its catalog, installs required skill dependencies automatically, and bundles reviewed skill snapshots. Run `npx @uppercut-labs/skills@1.7.0 list` to browse the collection. By default each skill installs from the snapshot bundled in that installer version; the explicit `--latest` channel instead retrieves current allowed GitHub source revisions. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
+The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's manifest as its catalog, installs required skill dependencies automatically, and bundles reviewed skill snapshots. Run `npx @uppercut-labs/skills@1.8.0 list` to browse the collection. By default each skill installs from the snapshot bundled in that installer version; the explicit `--latest` channel instead retrieves current allowed GitHub source revisions. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
 
 Agent Prompt is included in [@uppercut-labs/skills 1.0.2](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.0.2). Its [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) provides the npm installation command.
 

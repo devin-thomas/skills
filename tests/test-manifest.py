@@ -133,9 +133,9 @@ expected_ids = {
     'starter-pack', 'computer-setup', 'grill-to-build', 'task-execution-prompt', 'long-horizon-dashboard',
     'quick-build', 'execute-task', 'execute-task-cycles',
     'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style',
-    'pwa-development', 'vidchopper-cli', 'perfect-playlist', 'branded-sign-in', 'agent-cli', 'immutable-reports', 'agent-prompt', 'kits', 'review-page', 'desktop-app', 'watch-this-video', 'watch-this', 'claude-artifact-workflows', 'subagent-orchestration', 'better-ui', 'material-design', 'prerender-for-agents'
+    'pwa-development', 'vidchopper', 'vidchopper-cli', 'vidchopper-mcp', 'perfect-playlist', 'branded-sign-in', 'agent-cli', 'immutable-reports', 'agent-prompt', 'kits', 'review-page', 'desktop-app', 'watch-this-video', 'watch-this', 'claude-artifact-workflows', 'subagent-orchestration', 'better-ui', 'material-design', 'prerender-for-agents'
 }
-check('all 29 skills present', all_ids == expected_ids,
+check('all 31 skills present', all_ids == expected_ids,
       f'missing={expected_ids - all_ids}, extra={all_ids - expected_ids}')
 check('categories match spec', manifest['categories'] == ['plan', 'build', 'specialized', 'fun'])
 
@@ -146,12 +146,22 @@ build_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'build']
 check('build has correct skills', set(build_skills) == {'quick-build', 'execute-task', 'execute-task-cycles', 'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style', 'branded-sign-in', 'agent-cli', 'agent-prompt', 'kits', 'review-page', 'claude-artifact-workflows', 'subagent-orchestration', 'better-ui', 'material-design', 'prerender-for-agents'})
 
 specialized_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'specialized']
-check('specialized has correct skills', set(specialized_skills) == {'pwa-development', 'vidchopper-cli', 'desktop-app', 'watch-this-video', 'watch-this'})
+check('specialized has correct skills', set(specialized_skills) == {'pwa-development', 'vidchopper', 'vidchopper-cli', 'vidchopper-mcp', 'desktop-app', 'watch-this-video', 'watch-this'})
 
 fun_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'fun']
 check('fun has correct skills', set(fun_skills) == {'perfect-playlist'})
 
 check('vidchopper-cli source is vid-chopper repo', skills_by_id['vidchopper-cli']['sourceRepo'] == 'devin-thomas/vid-chopper')
+for vid_id in ('vidchopper', 'vidchopper-cli', 'vidchopper-mcp'):
+    check(f'{vid_id} source is vid-chopper repo', skills_by_id[vid_id]['sourceRepo'] == 'devin-thomas/vid-chopper')
+    check(f'{vid_id} is pinned to one VidChopper 1.4.0 revision',
+          skills_by_id[vid_id]['sourceRevision'] == skills_by_id['vidchopper']['sourceRevision']
+          and skills_by_id[vid_id]['sourceVersion'] == '1.4.0')
+for vid_id in ('vidchopper-cli', 'vidchopper-mcp'):
+    required = [p['skillId'] for p in skills_by_id[vid_id]['prerequisites'] if 'skillId' in p]
+    check(f'{vid_id} requires the vidchopper skill', required == ['vidchopper'], str(required))
+check('vidchopper requires no skill (choosing CLI or MCP is routing, not a dependency)',
+      not any('skillId' in p for p in skills_by_id['vidchopper']['prerequisites']))
 check('starter-pack source is starter-pack repo', skills_by_id['starter-pack']['sourceRepo'] == 'devin-thomas/starter-pack')
 check('grill-to-build source is skills repo', skills_by_id['grill-to-build']['sourceRepo'] == 'devin-thomas/skills')
 check('no external implementations copied locally',

@@ -1,12 +1,12 @@
 # Source and attribution
 
-Copyright (c) 2026 Devin Thomas. The approved installer and 29 bundled skill
+Copyright (c) 2026 Devin Thomas. The approved installer and 31 bundled skill
 snapshots in `@uppercut-labs/skills` are released under the package's
 [MIT license](packages/skills-cli/LICENSE).
 
 `quick-build` adapts material from Devin Thomas's Starter Pack. The npm bundle
 also contains the `starter-pack` and `computer-setup` skills copied from pinned
-revisions of `devin-thomas/starter-pack`, plus `vidchopper-cli` copied from
+revisions of `devin-thomas/starter-pack`, plus `vidchopper`, `vidchopper-cli` and `vidchopper-mcp` copied from
 `devin-thomas/vid-chopper`. Their authorship and source revisions are preserved
 in the catalog. See the [package notice](packages/skills-cli/NOTICE.md) for the
 exact sources and scope of the release permission.

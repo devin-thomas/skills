@@ -2,6 +2,12 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.8.0 VidChopper 1.4.0 skills
+
+Adds `vidchopper` and `vidchopper-mcp` and moves `vidchopper-cli` to VidChopper 1.4.0; the bundle has thirty-one skills. `vidchopper` is the entry point: it connects the agent to the VidChopper installed on the computer and chooses the command line or the MCP server for the job. `vidchopper-cli` runs one create-only export in safe mode (`--non-destructive`) and checks the clips. `vidchopper-mcp` probes videos, runs exports in the background through the VidChopper tools, follows progress and verifies the clips. All three need VidChopper 1.4.0 or newer. `vidchopper-cli` and `vidchopper-mcp` declare `vidchopper` as a required skill, because both send the agent to its Connect steps; installing either also installs `vidchopper`, and `vidchopper` alone works without them. The three are pinned to `devin-thomas/vid-chopper` `4e64fdf`, the commit the freeze recorded, so the `vidchopper-cli` freeze recorded for 1.7.0 is lifted and `snapshot-freezes.json` is empty again. In the `specialized` category the VidChopper skills now sit in positions 2 to 4 and `desktop-app`, `watch-this-video` and `watch-this` move to 5 to 7.
+
+The npm publish and the GitHub release are pending.
+
 ## 1.7.0 Grill to Build scouts prerequisites after tickets
 
 `grill-to-build` (1.2.0) adds a prerequisite scout once the tickets exist and before any starts. It reads every ticket in build order, probes read-only for what each needs from outside the repository, and separates what the agent can supply from human actions only the user can take (sign-ins, access grants, keys, payments, terms, DNS, approvals, device checks). It writes `PREREQUISITES.md`, gives every ticket a `## Human actions` section, and ends with a handoff naming where the tickets are and which tickets will need the user. During the build, open actions are raised before their ticket starts, the scout reruns when tickets change, and anything still open is repeated at the end. Repinned to `995f716`.

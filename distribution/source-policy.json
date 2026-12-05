@@ -35,7 +35,9 @@
       "public/skills/computer-setup/"
     ],
     "devin-thomas/vid-chopper": [
-      ".agents/skills/vidchopper-cli/"
+      ".agents/skills/vidchopper/",
+      ".agents/skills/vidchopper-cli/",
+      ".agents/skills/vidchopper-mcp/"
     ]
   }
 }
