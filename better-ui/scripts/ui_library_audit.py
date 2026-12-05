@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit a React project for hand-built UI components that an established library covers.
+"""Audit a web UI project for a missing component foundation and for hand-built UI an established library covers.
 
 Read-only. Standard library only. Reads package.json, optional components.json and
 source files under src/, app/, components/ and pages/; it never installs or runs
@@ -7,7 +7,12 @@ project code. Prints one JSON document.
 
     python ui_library_audit.py PROJECT_DIR [--max-files 2000]
 
-Exit codes: 0 audit produced (findings may be empty), 2 not a usable project.
+A folder with no package.json (a page written as plain HTML and script) and a project
+with no foundation library both get a `foundation` finding with action `install`:
+the UI needs a foundation before any screen is written (SKILL.md, step 3).
+
+Exit codes: 0 no `install` or `use-installed` finding, 1 at least one such finding,
+2 the folder can't be read.
 """
 
 from __future__ import annotations
@@ -94,6 +99,19 @@ def is_vendored(rel: Path, installed_ui_dir: str | None) -> bool:
     return tuple(rel.parts[-3:-1]) == VENDORED_DIR_HINT or tuple(rel.parts[-2:-1]) == ("ui",)
 
 
+def uses_library(text: str, task: dict, ui_dir: str | None) -> bool:
+    """A file that imports the task's library, or the project's ui folder, wraps it rather than hand-building it."""
+    sources = re.findall(r"""(?:from|import)\s+["']([^"']+)["']""", text)
+    ui_alias = "@/components/ui/"
+    ui_path = (ui_dir or "").rstrip("/") + "/"
+    for source in sources:
+        if source.startswith(ui_alias) or (ui_dir and ui_path in source):
+            return True
+        if source in task["preferred"] or any(source.startswith(pre) for pre in task.get("preferred_prefixes", [])):
+            return True
+    return False
+
+
 def installed_matches(deps: set[str], task: dict) -> list[str]:
     hits = [name for name in task["preferred"] if name in deps]
     for prefix in task.get("preferred_prefixes", []):
@@ -101,10 +119,43 @@ def installed_matches(deps: set[str], task: dict) -> list[str]:
     return hits
 
 
+# Any of these gives a project its behaviour and accessibility foundation for everyday controls.
+FOUNDATION_PACKAGES = {"radix-ui", "@base-ui/react", "@base-ui-components/react", "react-aria-components",
+                       "@headlessui/react", "@headlessui/vue", "bits-ui", "@kobalte/core", "reka-ui"}
+FOUNDATION_PREFIXES = ("@radix-ui/react-", "@ark-ui/", "@react-aria/", "@angular/cdk", "@melt-ui/")
+
+FOUNDATION_FINDING = {
+    "task": "foundation",
+    "tier": "foundation",
+    "action": "install",
+    "recommend": "shadcn on Radix (or Base UI) in a Vite + React + TypeScript + Tailwind project",
+    "installed": [],
+    "competitor_installed": [],
+    "hand_rolled_evidence": [],
+}
+
+
+def has_foundation(deps: set[str], components: dict | None) -> bool:
+    return bool(components) or bool(FOUNDATION_PACKAGES & deps) or any(d.startswith(FOUNDATION_PREFIXES) for d in deps)
+
+
 def audit(root: Path, max_files: int = 2000) -> dict:
+    if not root.is_dir():
+        raise ValueError(f"{root} is not a readable folder")
     package = load_json(root / "package.json")
     if package is None:
-        raise ValueError(f"{root} has no readable package.json")
+        pages = sorted(p.relative_to(root).as_posix() for p in root.glob("*.html"))[:10]
+        return {
+            "project": str(root),
+            "react": False,
+            "shadcn_components_json": False,
+            "ui_dir": None,
+            "files_scanned": 0,
+            "findings": [{**FOUNDATION_FINDING, "hand_rolled_evidence": pages,
+                          "note": "No package.json: this UI is hand-built with no component foundation. Scaffold one "
+                                  "before writing screens (library-selection.md, Prerequisites)."}],
+            "limits": "Name and role patterns only. A clean result does not prove no component is hand-built.",
+        }
     deps = set(package.get("dependencies", {})) | set(package.get("devDependencies", {}))
     components = load_json(root / "components.json")
     ui_dir = None
@@ -121,9 +172,12 @@ def audit(root: Path, max_files: int = 2000) -> dict:
             if is_vendored(rel, ui_dir):
                 continue
             try:
-                lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+                text = path.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
+            if uses_library(text, task, ui_dir):
+                continue
+            lines = text.splitlines()
             for number, line in enumerate(lines, 1):
                 if pattern.search(line):
                     evidence.append(f"{rel.as_posix()}:{number}")
@@ -153,6 +207,9 @@ def audit(root: Path, max_files: int = 2000) -> dict:
                 }[action],
             }
         )
+    if not has_foundation(deps, components):
+        findings.insert(0, {**FOUNDATION_FINDING, "note": "No foundation library in package.json: install one "
+                                                          "(library-selection.md, step 2) before building controls."})
     return {
         "project": str(root),
         "react": "react" in deps,
@@ -176,7 +233,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"error": str(error)}), file=sys.stdout)
         return 2
     print(json.dumps(report, indent=2))
-    return 0
+    open_findings = [f for f in report["findings"] if f["action"] in ("install", "use-installed")]
+    return 1 if open_findings else 0
 
 
 if __name__ == "__main__":

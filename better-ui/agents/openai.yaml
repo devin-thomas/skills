@@ -1,4 +1,4 @@
 interface:
   display_name: "Better UI"
-  short_description: "Choose UI libraries, build components to contract, check guidelines and polish web UI"
-  default_prompt: "Use $better-ui to make this web UI look and behave like a finished product: choose libraries, build components to their contracts, check the interface guidelines, then run the polish review."
+  short_description: "The full run for web UI: libraries, component contracts, guidelines, polish, then a gate"
+  default_prompt: "Use $better-ui for the full run on this web UI: set the bar, install a component foundation, then library selection, component contracts, interface guidelines and the polish review, and finish only when better_ui_gate.py is green."
