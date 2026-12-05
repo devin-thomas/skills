@@ -2,11 +2,17 @@
 
 Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
 
+## 1.6.0 better-ui runs in full and closes with a gate
+
+`better-ui` (1.1.0) now treats naming the skill as a request for the full run: library selection, components built to their contracts, the interface guidelines and the polish review, in order. Before any screen is written it starts a run record, sets a bar of named finished products and installs a component foundation; a plain HTML page gets a Vite, React, Tailwind and shadcn scaffold. The new `better_ui_gate.py` stays red until the record holds that evidence and `ui_library_audit.py`, which now reports a page with no foundation as an install finding and exits 1 on open findings, is clean. `better-ui` is pinned to `fab09f9`. The other snapshots keep their pins.
+
+1.5.0 was prepared but never published, so 1.6.0 is the first published release with its changes: the `grok-build` host and the Grok Build references in `agent-cli`, `agent-prompt` and `subagent-orchestration`, the blocked-resource pass in `surface-sweep`, and Starter Pack and Computer Setup at `devin-thomas/starter-pack` `7c602ca`.
+
 ## 1.5.0 Grok Build host, Grok Build skill references
 
 Cursor is now Grok Build, so the installer adds a `grok-build` host. It writes `.agents/skills` in a project or `~/.agents/skills` for the user, the roots both the Grok Build desktop app and its `grok` CLI read. The `cursor` and `grokcli` hosts still work so installs made with them can update or be removed, but they are no longer offered when choosing a host. `agent-cli` (1.2.0) replaces its Cursor reference with a Grok Build reference built from a live run of `grok` 2.0.9 on December 4, 2026; it checks the result envelope rather than the exit code, because a headless write blocked for approval exits 0. `agent-prompt` (1.1.1) and `subagent-orchestration` (1.0.1) use the Grok Build name and the `grok-build` ID; subagent-orchestration still accepts the old `cursor` and `grok-cli` config keys. `surface-sweep` (1.3.0) adds the blocked-resource pass. These four are pinned to `bd74162`. Starter Pack and Computer Setup move to `devin-thomas/starter-pack` `7c602ca` (1.1.1, Grok Build copy). The other snapshots keep their pins.
 
-The npm publish and the GitHub release are pending.
+Not published on its own; its changes first shipped in 1.6.0.
 
 ## 1.4.0 material-design and prerender-for-agents, kits and better-ui refreshed
 
