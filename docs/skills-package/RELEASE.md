@@ -6,6 +6,8 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 `grill-to-build` (1.2.0) adds a prerequisite scout once the tickets exist and before any starts. It reads every ticket in build order, probes read-only for what each needs from outside the repository, and separates what the agent can supply from human actions only the user can take (sign-ins, access grants, keys, payments, terms, DNS, approvals, device checks). It writes `PREREQUISITES.md`, gives every ticket a `## Human actions` section, and ends with a handoff naming where the tickets are and which tickets will need the user. During the build, open actions are raised before their ticket starts, the scout reruns when tickets change, and anything still open is repeated at the end. Repinned to `995f716`.
 
+`vidchopper-cli` stays at `428963b` under a recorded freeze: VidChopper 1.4.0 splits it into three skills that join the collection together later.
+
 The npm publish and the GitHub release are pending.
 
 ## 1.6.0 better-ui runs in full and closes with a gate
