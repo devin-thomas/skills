@@ -8,7 +8,7 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 `vidchopper-cli` stays at `428963b` under a recorded freeze: VidChopper 1.4.0 splits it into three skills that join the collection together later.
 
-The npm publish and the GitHub release are pending.
+Published to [npm as 1.7.0](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.7.0), with `latest` pointing to 1.7.0, from the gate-accepted tarball of `6408ab7` (27 of 27 checks, on macOS with Node 24.22.3 and npm 11.19.1). The registry and [GitHub release](https://github.com/devin-thomas/skills/releases/tag/v1.7.0) archives are byte-identical to it: 1304554 bytes, 74 files, SHA-256 `8ca97953dcaa1e604dba830877be0a0f77b9cc7f79efde8caec6e5f9fd8eb8d4` (release gate `--compare` against both). A clean `npx @uppercut-labs/skills@1.7.0 add grill-to-build --host codex` installs `references/prerequisite-scout.md` and the stage 6 entry point. The `starterpack` Claude Code plugin ships the same Grill to Build in 1.7.0, pinned to `995f716`.
 
 ## 1.6.0 better-ui runs in full and closes with a gate
 
