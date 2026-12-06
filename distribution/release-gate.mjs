@@ -7,9 +7,9 @@
 // checkout. It regenerates the lock, the bundle and the version module from git objects and
 // requires them byte for byte, re-applies the release rules against the last release tag, packs
 // exactly one npm tarball and builds the distribution artifact, and runs every check against
-// those files. Skills that did not change since the last release are not compared with other
-// repositories, so upstream changes there never block a release. It writes release-record.json
-// and RELEASE-RECORD.md beside the files and exits nonzero on any failure.
+// those files. Skills that did not change since the last release are compared with other
+// repositories for drift only: a changed file is reported and never blocks a release. It
+// writes release-record.json and RELEASE-RECORD.md beside the files and exits nonzero on any failure.
 // Compare mode checks a downloaded registry or GitHub file against a recorded candidate without
 // rebuilding anything.
 import { spawnSync } from 'node:child_process';
@@ -190,7 +190,7 @@ function runGate({ out, sourceRepos }) {
       return `${bundle.skillCount} skills, ${bundle.bytes} bytes; bundle ${sha256(Buffer.from(bundle.text))}`;
     });
 
-    check('declarations match their files (other repositories: changed skills only)', () => verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }));
+    check('declarations match their files (other repositories: changed skills fail, unchanged skills report drift)', () => verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }));
 
     check('NOTICE names external pins and has no pending grant', () => {
       const notice = readFileSync(join(packageRoot, 'NOTICE.md'), 'utf8');
@@ -398,14 +398,17 @@ function compareArtifact({ compare, artifact, npmVersion }) {
 
 /**
  * Every catalog skill's dvn.json names its own folder's files by their git blob ids. Files it
- * names in other repositories are compared with that repository's default branch only for
- * skills this release adds or changes; for the others, an upstream change is reported, not failed.
+ * names in other repositories are compared with that repository's default branch for skills this
+ * release adds or changes, and a difference fails the release. For the other skills the same
+ * comparison runs and a difference is reported as drift, which never fails a release: it says a
+ * file the skill names (for example a Starter Pack page) changed after the skill's last release.
  */
 function verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }) {
   const bundled = new Set(catalog.skills.map(({ id }) => id));
   const problems = [];
   const external = new Set();
   const skipped = [];
+  const drift = [];
   let resources = 0;
   for (const entry of catalog.skills) {
     const skill = skills.get(entry.id);
@@ -426,8 +429,21 @@ function verifyDeclarations({ catalog, policy, skills, changedIds, provide, reco
     const others = externalResources(bytes);
     if (!others.length) {
       // nothing in other repositories
-    } else if (!changedIds.has(entry.id) || skill.source.commit) {
+    } else if (skill.source.commit) {
       skipped.push(entry.id);
+    } else if (!changedIds.has(entry.id)) {
+      skipped.push(entry.id);
+      for (const resource of others) {
+        if (!policy.resourceRepositories.includes(resource.repository)) continue;
+        try {
+          const root = provide(resource.repository);
+          const ref = record.sources[resource.repository].compareRef;
+          const current = spawnSync('git', ['rev-parse', `${ref}:${resource.path}`], { cwd: root, encoding: 'utf8' }).stdout.trim();
+          if (current !== resource.blob) drift.push(`${entry.id}: ${resource.repository}/${resource.path} is ${current || 'missing'} on ${ref}, declared ${resource.blob}`);
+        } catch (error) {
+          drift.push(`${entry.id}: ${resource.repository}/${resource.path} could not be compared (${error.message.split('\n')[0]})`);
+        }
+      }
     } else {
       for (const resource of others) {
         if (!policy.resourceRepositories.includes(resource.repository)) { problems.push(`${entry.id}: resource repository ${resource.repository} is not listed in distribution/source-policy.json`); continue; }
@@ -446,7 +462,10 @@ function verifyDeclarations({ catalog, policy, skills, changedIds, provide, reco
     }
   }
   if (problems.length) throw new Error(problems.join('\n'));
-  return `${resources} resources; unchanged skills not compared with other repositories: ${skipped.join(', ') || 'none'}; external stage references: ${[...external].sort().join(', ') || 'none'}`;
+  const driftLine = drift.length
+    ? `; drift in unchanged skills, not blocking (${drift.length}): ${drift.join(' | ')}`
+    : '; drift in unchanged skills: none';
+  return `${resources} resources; unchanged skills compared with other repositories for drift only: ${skipped.join(', ') || 'none'}${driftLine}; external stage references: ${[...external].sort().join(', ') || 'none'}`;
 }
 
 function verifyInstalledBundle(bundle, catalog, lock, skills) {
