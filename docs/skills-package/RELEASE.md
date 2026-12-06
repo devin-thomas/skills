@@ -1,6 +1,8 @@
 # Skills package releases
 
-Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time.
+Each release below is accepted by the local [release gate](../../distribution/README.md#release-gate) unless its entry says otherwise. Earlier entries record the checks that were run at the time. From 2.0.0 on, `npm run release` writes each section: its list of added, changed and retired skills comes from `manifest/catalog.lock.json`, and the marked place at its top holds the prose (`--notes FILE`, or written in the release pull request).
+
+<!-- releases start below; `npm run release` adds each section here -->
 
 ## 1.7.0 Grill to Build scouts prerequisites after tickets
 

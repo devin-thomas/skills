@@ -129,27 +129,17 @@ check('recommendation-only + public rejected', rc != 0 and 'recommendation-only'
 print('\n=== Manifest content checks ===')
 skills_by_id = {s['id']: s for s in manifest['skills']}
 all_ids = set(skills_by_id.keys())
-expected_ids = {
-    'starter-pack', 'computer-setup', 'grill-to-build', 'task-execution-prompt', 'long-horizon-dashboard',
-    'quick-build', 'execute-task', 'execute-task-cycles',
-    'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style',
-    'pwa-development', 'vidchopper-cli', 'perfect-playlist', 'branded-sign-in', 'agent-cli', 'immutable-reports', 'agent-prompt', 'kits', 'review-page', 'desktop-app', 'watch-this-video', 'watch-this', 'claude-artifact-workflows', 'subagent-orchestration', 'better-ui', 'material-design', 'prerender-for-agents'
-}
-check('all 29 skills present', all_ids == expected_ids,
-      f'missing={expected_ids - all_ids}, extra={all_ids - expected_ids}')
+# The frozen 1.x catalog keeps its own size; every skill it lists must still have a home in the
+# schema 2 catalog, as a catalog skill or as a retired id with a pointer entry.
+catalog = json.loads((root / 'manifest' / 'catalog.json').read_text(encoding='utf-8'))
+catalog_by_id = {s['id']: s for s in catalog['skills']}
+retired_ids = {r['id'] for r in catalog['retired']}
+check('every frozen 1.x skill is a catalog skill or retired', all_ids <= set(catalog_by_id) | retired_ids,
+      f'missing={all_ids - set(catalog_by_id) - retired_ids}')
 check('categories match spec', manifest['categories'] == ['plan', 'build', 'specialized', 'fun'])
-
-plan_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'plan']
-check('plan has correct skills', set(plan_skills) == {'starter-pack', 'computer-setup', 'grill-to-build', 'task-execution-prompt', 'long-horizon-dashboard', 'immutable-reports'})
-
-build_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'build']
-check('build has correct skills', set(build_skills) == {'quick-build', 'execute-task', 'execute-task-cycles', 'surface-sweep', 'surface-sweep-showcase', 'no-useless-copy', 'style', 'branded-sign-in', 'agent-cli', 'agent-prompt', 'kits', 'review-page', 'claude-artifact-workflows', 'subagent-orchestration', 'better-ui', 'material-design', 'prerender-for-agents'})
-
-specialized_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'specialized']
-check('specialized has correct skills', set(specialized_skills) == {'pwa-development', 'vidchopper-cli', 'desktop-app', 'watch-this-video', 'watch-this'})
-
-fun_skills = [s['id'] for s in manifest['skills'] if s['category'] == 'fun']
-check('fun has correct skills', set(fun_skills) == {'perfect-playlist'})
+moved = sorted(i for i in all_ids & set(catalog_by_id)
+               if skills_by_id[i]['category'] != 'fun' and skills_by_id[i]['category'] != catalog_by_id[i]['category'])
+check('frozen categories agree with the catalog (fun was dropped)', not moved, f'differ: {moved}')
 
 check('vidchopper-cli source is vid-chopper repo', skills_by_id['vidchopper-cli']['sourceRepo'] == 'devin-thomas/vid-chopper')
 check('starter-pack source is starter-pack repo', skills_by_id['starter-pack']['sourceRepo'] == 'devin-thomas/starter-pack')

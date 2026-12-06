@@ -1,0 +1,211 @@
+// Tests for the release command (scripts/release.mjs) and its library (distribution/release-lib.mjs).
+//
+// The unit tests need nothing. The refusal tests clone this repository into a temporary folder,
+// copy the working-tree release code into the clone, and run `npm run release` there; every
+// refusal happens before anything is fetched or written, so they run offline.
+//
+// Run: node --test tests/release-command.test.mjs
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  checkReleaseRules, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, NOTES_INTRO_END,
+  readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, versionMentions, writeVersionMentions,
+} from '../distribution/release-lib.mjs';
+
+const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
+const files = (entries) => new Map(Object.entries(entries).map(([path, blob]) => [path, { blob, mode: '100644' }]));
+const skill = (id, version, extra = {}) => ({ id, version, title: id, summary: id, category: 'build', order: 1, relatedSkills: [], prerequisites: [], ...extra });
+
+test('semantic versions compare by precedence, prereleases below their release', () => {
+  assert.ok(compareVersions('2.0.0', '1.7.0') > 0);
+  assert.ok(compareVersions('2.0.0-rc', '1.7.0') > 0);
+  assert.ok(compareVersions('2.0.0-rc', '2.0.0') < 0);
+  assert.ok(compareVersions('2.0.0-rc.2', '2.0.0-rc.10') < 0);
+  assert.ok(compareVersions('1.10.0', '1.9.9') > 0);
+  assert.equal(compareVersions('1.2.3', '1.2.3'), 0);
+});
+
+test('release rules refuse each case the specification names, and only those', () => {
+  const previous = {
+    tag: 'v1.7.0', packageVersion: '1.7.0',
+    skills: new Map([
+      ['kept', { version: '1.1.0', files: files({ 'SKILL.md': 'a'.repeat(40) }) }],
+      ['edited', { version: '1.1.0', files: files({ 'SKILL.md': 'b'.repeat(40) }) }],
+      ['gone', { version: '1.0.0', files: files({ 'SKILL.md': 'c'.repeat(40) }) }],
+    ]),
+  };
+  const current = new Map([
+    ['kept', { files: files({ 'SKILL.md': 'a'.repeat(40) }) }],
+    ['edited', { files: files({ 'SKILL.md': 'd'.repeat(40) }) }],
+    ['new', { files: files({ 'SKILL.md': 'e'.repeat(40) }) }],
+  ]);
+  const catalog = (editedVersion, keptVersion = '1.1.0') => ({
+    skills: [skill('kept', keptVersion), skill('edited', editedVersion), skill('new', '1.0.0')],
+    retired: [{ id: 'gone', retiredIn: '2.0.0', pointer: 'product' }],
+  });
+
+  const accepted = checkReleaseRules({ version: '2.0.0', previous, catalog: catalog('1.2.0'), current });
+  assert.deepEqual(accepted.problems, []);
+  assert.deepEqual(accepted.changes.added, [{ id: 'new', version: '1.0.0' }]);
+  assert.deepEqual(accepted.changes.changed.map(({ id, from, version }) => [id, from, version]), [['edited', '1.1.0', '1.2.0']]);
+  assert.deepEqual(accepted.changes.unchanged.map(({ id }) => id), ['kept']);
+  assert.deepEqual(accepted.changes.retired, [{ id: 'gone', version: '1.0.0', pointer: 'product' }]);
+
+  const below = checkReleaseRules({ version: '0.9.0', previous: null, catalog: catalog('1.2.0'), current });
+  assert.match(below.problems.join('\n'), /below 1\.0\.0/);
+  const notGreater = checkReleaseRules({ version: '1.7.0', previous, catalog: catalog('1.2.0'), current });
+  assert.match(notGreater.problems.join('\n'), /not greater than the last release 1\.7\.0/);
+  const lower = checkReleaseRules({ version: '1.6.0', previous, catalog: catalog('1.2.0'), current });
+  assert.match(lower.problems.join('\n'), /not greater than the last release/);
+  const noBump = checkReleaseRules({ version: '2.0.0', previous, catalog: catalog('1.1.0'), current });
+  assert.match(noBump.problems.join('\n'), /edited: its folder changed since v1\.7\.0 but its version is still 1\.1\.0/);
+  const lowered = checkReleaseRules({ version: '2.0.0', previous, catalog: catalog('1.2.0', '1.0.9'), current });
+  assert.match(lowered.problems.join('\n'), /kept: version went down from 1\.1\.0 to 1\.0\.9/);
+  const bumpOnly = checkReleaseRules({ version: '2.0.0', previous, catalog: catalog('1.2.0', '1.1.1'), current });
+  assert.deepEqual(bumpOnly.problems, []);
+  assert.deepEqual(bumpOnly.changes.changed.map(({ id, contentChanged }) => [id, contentChanged]), [['kept', false], ['edited', true]]);
+});
+
+test('dvn.json regeneration rewrites only hashes of its own folder unless told otherwise', () => {
+  const declaration = {
+    schemaVersion: 1, skillName: 's', skillBlobSha: 'old', auditComplete: true,
+    resources: [
+      { key: 'local', path: 'references/a.md', gitBlobSha: 'old' },
+      { key: 'rooted', path: 'b.md', root: 'references', gitBlobSha: 'old' },
+      { key: 'other', path: 'c.md', root: 'content', repository: 'owner/site', gitBlobSha: 'keep' },
+    ],
+  };
+  const bytes = Buffer.from(`${JSON.stringify(declaration, null, 2)}\n`);
+  const tree = files({ 'SKILL.md': '1'.repeat(40), 'references/a.md': '2'.repeat(40), 'references/b.md': '3'.repeat(40) });
+  const regenerated = JSON.parse(regenerateDeclaration(bytes, tree).toString());
+  assert.equal(regenerated.skillBlobSha, '1'.repeat(40));
+  assert.deepEqual(regenerated.resources.map(({ gitBlobSha }) => gitBlobSha), ['2'.repeat(40), '3'.repeat(40), 'keep']);
+  const again = regenerateDeclaration(Buffer.from(`${JSON.stringify(regenerated, null, 2)}\n`), tree);
+  assert.equal(again.toString(), `${JSON.stringify(regenerated, null, 2)}\n`, 'a second regeneration changes nothing');
+  const heads = new Map([['owner/site', (path) => (path === 'content/c.md' ? '4'.repeat(40) : null)]]);
+  assert.equal(JSON.parse(regenerateDeclaration(bytes, tree, { externalHeads: heads }).toString()).resources[2].gitBlobSha, '4'.repeat(40));
+  assert.throws(() => regenerateDeclaration(bytes, files({ 'SKILL.md': '1'.repeat(40) })), /references\/a\.md is declared but not in the skill folder/);
+});
+
+test('the artifact archive is reproducible and readable, including long paths', () => {
+  const long = `hosted/desktop-app/1.0.0/${'starters/web-three-systems/scripts/linux-container/'}Dockerfile.dockerignore`;
+  const entries = [['a.txt', { bytes: Buffer.from('a\n'), mode: '100644' }], [long, { bytes: Buffer.from('#!/bin/sh\n'), mode: '100755' }]];
+  const first = tarGzip(entries);
+  assert.ok(first.equals(tarGzip(entries)), 'same input, same bytes');
+  assert.equal(first[9], 0xff, 'gzip operating-system byte is fixed');
+  const read = readTarGzip(first);
+  assert.deepEqual([...read.keys()], ['a.txt', long]);
+  assert.equal(gitBlobId(read.get(long)), gitBlobId(Buffer.from('#!/bin/sh\n')));
+});
+
+test('package version mentions are found and rewritten only in their install forms', () => {
+  const text = 'npx @uppercut-labs/skills@1.7.0 list\ncurl -o uppercut-labs-skills-1.7.0.tgz https://github.com/devin-thomas/skills/releases/download/v1.7.0/x\nOther 1.7.0 stays.\n';
+  assert.deepEqual(versionMentions(text), ['1.7.0', '1.7.0', '1.7.0']);
+  const written = writeVersionMentions(text, '2.0.0-rc');
+  assert.deepEqual(versionMentions(written), ['2.0.0-rc', '2.0.0-rc', '2.0.0-rc']);
+  assert.match(written, /Other 1\.7\.0 stays\./);
+});
+
+test('release notes are written from the lock diff under the marker, with a place for prose', () => {
+  const changes = { added: [{ id: 'n', version: '1.0.0' }], changed: [{ id: 'g', from: '1.2.0', version: '1.3.0' }], unchanged: [{ id: 'k' }], retired: [] };
+  const section = releaseNotesSection({ version: '2.0.0', previous: { tag: 'v1.7.0' }, changes, prose: '' });
+  const document = `# Releases\n\n${NOTES_INTRO_END}\n\n## 1.7.0 earlier\n\nText.\n`;
+  const written = insertReleaseNotes(document, section);
+  assert.equal(written, insertReleaseNotes(document, section));
+  assert.match(written, /## 2\.0\.0\n\n<!-- prose for 2\.0\.0/);
+  assert.match(written, /Skills changed: `g` 1\.2\.0 to 1\.3\.0/);
+  assert.ok(written.indexOf('## 2.0.0') < written.indexOf('## 1.7.0'));
+  assert.match(extractReleaseNotes(written, '2.0.0'), /Skills added: `n` 1\.0\.0/);
+});
+
+// ---------------------------------------------------------------------------
+// The command itself, in a temporary clone.
+
+const RELEASE_CODE = ['scripts/release.mjs', 'distribution/release-lib.mjs', 'distribution/source-policy.json', 'manifest/catalog.json'];
+
+function cloneFixture(t) {
+  const parent = mkdtempSync(join(tmpdir(), 'uppercut-skills-release-test-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const clone = join(parent, 'skills');
+  const run = (args, cwd = clone) => {
+    const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+    assert.equal(result.status, 0, `git ${args.join(' ')}: ${result.stderr}`);
+    return result.stdout.trim();
+  };
+  run(['-c', 'core.autocrlf=false', 'clone', '--quiet', '--no-hardlinks', root, clone], parent);
+  run(['config', 'user.name', 'Release Test']);
+  run(['config', 'user.email', 'release-test@example.invalid']);
+  run(['switch', '--quiet', '-c', 'release-test']);
+  // Test the working-tree release code, not the committed copy.
+  for (const path of RELEASE_CODE) {
+    mkdirSync(dirname(join(clone, path)), { recursive: true });
+    copyFileSync(join(root, path), join(clone, path));
+  }
+  const tags = run(['tag', '--list', 'v*']);
+  run(['add', '--', ...RELEASE_CODE]);
+  run(['commit', '--quiet', '--allow-empty', '-m', 'fixture']);
+  if (!tags) run(['tag', 'v1.7.0', 'HEAD']);
+  const release = (...args) => spawnSync(process.execPath, [join(clone, 'scripts', 'release.mjs'), ...args], { cwd: clone, encoding: 'utf8' });
+  const head = () => run(['rev-parse', 'HEAD']);
+  const status = () => run(['status', '--porcelain']);
+  const edit = (path, change, message) => {
+    writeFileSync(join(clone, path), change(readFileSync(join(clone, path), 'utf8')));
+    run(['add', '--', path]);
+    run(['commit', '--quiet', '-m', message]);
+  };
+  return { clone, release, head, status, edit, run };
+}
+
+function assertRefused(fixture, result, pattern) {
+  assert.equal(result.status, 1, `expected a refusal, got ${result.status}: ${result.stdout}${result.stderr}`);
+  assert.match(`${result.stdout}${result.stderr}`, pattern);
+}
+
+test('the command refuses a version below 1.0.0 and one not greater than the last release, writing nothing', (t) => {
+  const fixture = cloneFixture(t);
+  const before = fixture.head();
+  assertRefused(fixture, fixture.release('0.9.0'), /below 1\.0\.0/);
+  const last = fixture.run(['describe', '--tags', '--abbrev=0', '--match', 'v*']).slice(1);
+  assertRefused(fixture, fixture.release(last), /not greater than the last release/);
+  assert.equal(fixture.head(), before);
+  assert.equal(fixture.status(), '');
+});
+
+test('the command refuses a changed skill folder without a higher version, and a lowered version', (t) => {
+  const fixture = cloneFixture(t);
+  fixture.edit('style/SKILL.md', (text) => `${text}\nOne more line.\n`, 'edit style');
+  const before = fixture.head();
+  assertRefused(fixture, fixture.release('9.0.0'), /style: its folder changed since v[\d.]+ but its version is still/);
+  assert.equal(fixture.head(), before);
+  assert.equal(fixture.status(), '', 'a refusal writes no file');
+
+  fixture.run(['reset', '--quiet', '--hard', 'HEAD~1']);
+  fixture.edit('manifest/catalog.json', (text) => text.replace(/("id": "style",[\s\S]*?"version": ")[^"]+(")/, '$11.0.0$2'), 'lower style');
+  assertRefused(fixture, fixture.release('9.0.0'), /style: version went down from [\d.]+ to 1\.0\.0/);
+  assert.equal(fixture.status(), '');
+});
+
+test('the command refuses a dirty tree and a run on main', (t) => {
+  const fixture = cloneFixture(t);
+  writeFileSync(join(fixture.clone, 'style', 'SKILL.md'), 'dirty\n');
+  assertRefused(fixture, fixture.release('9.0.0'), /working tree is not clean/);
+  fixture.run(['checkout', '--quiet', '--', 'style/SKILL.md']);
+  fixture.run(['switch', '--quiet', '-C', 'main']);
+  assertRefused(fixture, fixture.release('9.0.0'), /release branch, not main/);
+});
+
+test('the command stops before reading anything when a required tool is missing, naming how to install it', (t) => {
+  const empty = mkdtempSync(join(tmpdir(), 'uppercut-skills-release-test-path-'));
+  t.after(() => rmSync(empty, { recursive: true, force: true }));
+  const env = { ...process.env, PATH: empty, Path: empty };
+  const result = spawnSync(process.execPath, [join(root, 'scripts', 'release.mjs'), '9.0.0'], { cwd: root, encoding: 'utf8', env });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Missing before the release can start/);
+  assert.match(result.stderr, /Python 3\.9 or newer/);
+  assert.match(result.stderr, /git: https:\/\/git-scm\.com/);
+});

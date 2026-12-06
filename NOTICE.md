@@ -1,15 +1,20 @@
 # Source and attribution
 
-Copyright (c) 2026 Devin Thomas. The approved installer and 29 bundled skill
-snapshots in `@uppercut-labs/skills` are released under the package's
-[MIT license](packages/skills-cli/LICENSE).
+Copyright (c) 2026 Devin Thomas. The approved installer and the bundled skill
+snapshots listed in its catalog (`manifest/catalog.json`) are released in
+`@uppercut-labs/skills` under the package's [MIT license](packages/skills-cli/LICENSE).
 
-`quick-build` adapts material from Devin Thomas's Starter Pack. The npm bundle
-also contains the `starter-pack` and `computer-setup` skills copied from pinned
-revisions of `devin-thomas/starter-pack`, plus `vidchopper-cli` copied from
+`quick-build` adapts material from Devin Thomas's Starter Pack. The `starter-pack`
+and `computer-setup` skills were written by Devin Thomas for the Starter Pack
+course (`devin-thomas/starter-pack`). They were copied here unchanged from the
+course's published copy and are maintained in this repository from then on. Like
+the other bundled skills, they are released in `@uppercut-labs/skills` under the
+package's MIT license, with the owner's permission recorded in the package
+notice; that permission covers these two skills only, not the rest of the course.
+The npm bundle also contains `vidchopper-cli` copied from a pinned revision of
 `devin-thomas/vid-chopper`. Their authorship and source revisions are preserved
-in the catalog. See the [package notice](packages/skills-cli/NOTICE.md) for the
-exact sources and scope of the release permission.
+in `manifest/catalog.lock.json`. See the [package notice](packages/skills-cli/NOTICE.md)
+for the exact sources and scope of the release permission.
 
 The MIT grant in the package license covers the approved npm bundle. The
 skills in the `beta/` folder are MIT licensed under

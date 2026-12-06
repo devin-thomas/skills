@@ -14,7 +14,7 @@ test('catalog list and show are host-free and return the versioned result envelo
   assert.equal(list.exitCode, 0);
   assert.ok(list.result.data.some(({ id }) => id === 'quick-build'));
   assert.equal(list.result.schema, 'uppercut.skills.result/v1');
-  assert.equal(list.result.data.length, 27);
+  assert.equal(list.result.data.length, catalogBundle.manifest.skills.length);
   assert.ok(!list.result.data.some(({ id }) => id === 'perfect-playlist' || id === 'vidchopper-cli'));
   assert.ok(list.result.data.some(({ id }) => id === 'branded-sign-in'));
 
