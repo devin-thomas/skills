@@ -1,0 +1,45 @@
+{
+  "$schema": "../manifest/pointer.schema.json",
+  "id": "vidchopper",
+  "title": "VidChopper",
+  "summary": "A desktop app that cuts one source video into chapter clips with ffmpeg, with a command-line mode and an MCP server for local agents. It ships three agent skills: vidchopper connects an agent and chooses a route, vidchopper-cli runs the command line, vidchopper-mcp uses the MCP tools.",
+  "homepage": "https://vidchopper.app",
+  "skills": [
+    {
+      "id": "vidchopper",
+      "repository": "devin-thomas/vid-chopper",
+      "path": ".agents/skills/vidchopper/SKILL.md",
+      "dvnSelector": "public/vidchopper",
+      "hostedUrl": "https://vidchopper.app/agents/vidchopper/SKILL.md"
+    },
+    {
+      "id": "vidchopper-mcp",
+      "repository": "devin-thomas/vid-chopper",
+      "path": ".agents/skills/vidchopper-mcp/SKILL.md",
+      "dvnSelector": "public/vidchopper-mcp",
+      "hostedUrl": "https://vidchopper.app/agents/vidchopper-mcp/SKILL.md"
+    },
+    {
+      "id": "vidchopper-cli",
+      "repository": "devin-thomas/vid-chopper",
+      "path": ".agents/skills/vidchopper-cli/SKILL.md",
+      "dvnSelector": "public/vidchopper-cli",
+      "hostedUrl": "https://vidchopper.app/agents/vidchopper-cli/SKILL.md"
+    }
+  ],
+  "install": [
+    {
+      "kind": "app-download",
+      "text": "Download the latest release for Windows 10/11 x64 or Apple silicon macOS; the app includes the three skills",
+      "url": "https://github.com/devin-thomas/vid-chopper/releases/latest"
+    },
+    {
+      "kind": "repository",
+      "text": "Copy the three vidchopper skill folders into your agent's skills folder",
+      "url": "https://github.com/devin-thomas/vid-chopper/blob/main/packaging/agent-skills/README.md"
+    }
+  ],
+  "replaces": [
+    "vidchopper-cli"
+  ]
+}

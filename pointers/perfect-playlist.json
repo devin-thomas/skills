@@ -1,0 +1,26 @@
+{
+  "$schema": "../manifest/pointer.schema.json",
+  "id": "perfect-playlist",
+  "title": "Perfect Playlist",
+  "summary": "A command-line tool and Python package that builds the Spotify playlist you chose from an ordered list of exact track references, keeps order and duplicates, and checks what Spotify stored. Its agent skill drives the tool.",
+  "homepage": "https://perfectplaylist.dev",
+  "skills": [
+    {
+      "id": "perfect-playlist",
+      "repository": "devin-thomas/perfect-playlist",
+      "path": "SKILL.md",
+      "dvnSelector": "public/perfect-playlist",
+      "hostedUrl": "https://perfectplaylist.dev/SKILL.md"
+    }
+  ],
+  "install": [
+    {
+      "kind": "pypi",
+      "text": "python -m pip install perfect-playlist",
+      "url": "https://pypi.org/project/perfect-playlist/"
+    }
+  ],
+  "replaces": [
+    "perfect-playlist"
+  ]
+}

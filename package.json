@@ -1,0 +1,11 @@
+{
+  "name": "skills-repository-checks",
+  "private": true,
+  "description": "Repository-level checks for devin-thomas/skills. The installer package lives in packages/skills-cli.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  }
+}

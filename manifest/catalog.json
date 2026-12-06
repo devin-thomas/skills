@@ -1,0 +1,397 @@
+{
+  "$schema": "./catalog.schema.json",
+  "schemaVersion": 2,
+  "categories": [
+    "plan",
+    "build",
+    "specialized"
+  ],
+  "skills": [
+    {
+      "id": "starter-pack",
+      "title": "Starter Pack",
+      "summary": "Start, resume, or inspect Starter Pack learner progress and route the current phase to its focused resources.",
+      "category": "plan",
+      "order": 1,
+      "version": "1.1.1",
+      "relatedSkills": [
+        "computer-setup",
+        "quick-build"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "computer-setup",
+      "title": "Computer Setup",
+      "summary": "Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, and device control.",
+      "category": "plan",
+      "order": 2,
+      "version": "1.1.1",
+      "relatedSkills": [
+        "starter-pack"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "grill-to-build",
+      "title": "Grill to Build",
+      "summary": "Turn a rough idea into an implementation-ready build pack through structured design grilling and specification.",
+      "category": "plan",
+      "order": 3,
+      "version": "1.2.0",
+      "relatedSkills": [
+        "quick-build",
+        "task-execution-prompt"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "task-execution-prompt",
+      "title": "Task Execution Prompt",
+      "summary": "Create a repository-specific TASK-EXECUTION-PROMPT.md that defines how future work is executed.",
+      "category": "plan",
+      "order": 4,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "execute-task-cycles"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "long-horizon-dashboard",
+      "title": "Long Horizon Dashboard",
+      "summary": "Keep long-running agent work visible with a task dashboard, evidence, checkpoints, and resumable repository state.",
+      "category": "plan",
+      "order": 5,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "execute-task-cycles",
+        "task-execution-prompt"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "immutable-reports",
+      "title": "Immutable Reports",
+      "summary": "Preserve plans and verification evidence as immutable snapshots with a synchronized project index.",
+      "category": "plan",
+      "order": 6,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "quick-build",
+      "title": "Quick Build",
+      "summary": "Scope and build one meaningful small app with a design interview, approved plan, durable build, and live deployment.",
+      "category": "build",
+      "order": 1,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "grill-to-build",
+        "surface-sweep"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "execute-task",
+      "title": "Execute Task",
+      "summary": "Complete exactly one next executable repository task with full evidence and validation.",
+      "category": "build",
+      "order": 2,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task-cycles",
+        "task-execution-prompt",
+        "long-horizon-dashboard"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "execute-task-cycles",
+      "title": "Execute Task Cycles",
+      "summary": "Run execute-task sequentially across a multi-task backlog until the cycle limit or backlog is exhausted.",
+      "category": "build",
+      "order": 3,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "execute-task",
+        "long-horizon-dashboard"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "execute-task",
+          "reason": "Runs execute-task as its inner loop"
+        }
+      ]
+    },
+    {
+      "id": "surface-sweep",
+      "title": "Surface Sweep",
+      "summary": "Broad visual QA and correction for existing web apps using automated browser probes and manual inspection.",
+      "category": "build",
+      "order": 4,
+      "version": "1.3.0",
+      "relatedSkills": [
+        "surface-sweep-showcase"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "surface-sweep-showcase",
+      "title": "Surface Sweep Showcase",
+      "summary": "Visual QA plus screenshot-led product showcase combining Surface Sweep quality checks with deliverable captures.",
+      "category": "build",
+      "order": 5,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "surface-sweep",
+          "reason": "Extends Surface Sweep with showcase delivery"
+        }
+      ]
+    },
+    {
+      "id": "no-useless-copy",
+      "title": "No Useless Copy",
+      "summary": "Remove filler and redundant interface copy to keep UI text purposeful and direct.",
+      "category": "build",
+      "order": 6,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "style",
+      "title": "Style",
+      "summary": "Scan code against the matching Starter Pack style guide and report changes, or apply them with refactor.",
+      "category": "build",
+      "order": 7,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "branded-sign-in",
+      "title": "Branded Sign-In",
+      "summary": "Branded authentication and authorization surfaces, provider, method and requesting-client artwork, original logo geometry and browser acceptance.",
+      "category": "build",
+      "order": 8,
+      "version": "1.2.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "agent-cli",
+      "title": "Agent CLI",
+      "summary": "Delegate bounded work or establish a verified persistent agent chat or handoff through a supported CLI.",
+      "category": "build",
+      "order": 9,
+      "version": "1.2.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "agent-prompt",
+      "title": "Agent Prompt",
+      "summary": "Build branded agent handoffs with short guide-backed prompts, host styling, and optional visual defaults.",
+      "category": "build",
+      "order": 10,
+      "version": "1.1.1",
+      "relatedSkills": [
+        "no-useless-copy",
+        "branded-sign-in"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "kits",
+      "title": "Kits",
+      "summary": "Check the Uppercut Labs kits for a released package that covers a need before writing new code, and use it when it fits.",
+      "category": "build",
+      "order": 11,
+      "version": "1.0.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "review-page",
+      "title": "Review Page",
+      "summary": "Put finished work on a phone-friendly review page, send the link, and read the reviewer's verdicts and answers back.",
+      "category": "build",
+      "order": 12,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "kits"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "claude-artifact-workflows",
+      "title": "Claude Artifact Workflows",
+      "summary": "Build a single-file interactive page for planning, review or a one-job tool, prove it in a real browser, and turn the reviewer's decisions into an execution plan.",
+      "category": "build",
+      "order": 13,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "review-page"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "subagent-orchestration",
+      "title": "Subagent Orchestration",
+      "summary": "Plan and supervise bounded parallel sub-agents for investigation, implementation, review and verification, with model and effort routing.",
+      "category": "build",
+      "order": 14,
+      "version": "1.0.1",
+      "relatedSkills": [
+        "agent-cli"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "better-ui",
+      "title": "Better UI",
+      "summary": "Make a web UI look and behave finished: choose libraries over hand-built parts, build components to their behaviour contracts, check interface guidelines and polish, each with a browser checker.",
+      "category": "build",
+      "order": 15,
+      "version": "1.1.0",
+      "relatedSkills": [
+        "no-useless-copy",
+        "surface-sweep"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "material-design",
+      "title": "Material Design",
+      "summary": "Make web and Android interfaces follow Material 3 with official Material Symbols: one icon family, state shown in the glyph, rounded tonal surfaces and icon-only controls that keep their accessible names.",
+      "category": "build",
+      "order": 16,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "better-ui",
+        "no-useless-copy"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "prerender-for-agents",
+      "title": "Prerender for Agents",
+      "summary": "Prerender a client-rendered site into static HTML at build time so agents, crawlers and readers without JavaScript get its content, with a sitemap, robots.txt, llms.txt and regression guards.",
+      "category": "build",
+      "order": 17,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "pwa-development",
+        "better-ui"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "pwa-development",
+      "title": "PWA Development",
+      "summary": "Design, implement, audit, debug, validate, or release progressive web apps with platform-aware guidance.",
+      "category": "specialized",
+      "order": 1,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
+      "id": "vidchopper-cli",
+      "title": "VidChopper CLI",
+      "summary": "Plan, review, export, and verify local video chapter clips with VidChopperCLI and ChapterFiles on Windows and Apple Silicon macOS.",
+      "category": "specialized",
+      "order": 2,
+      "version": "1.2.0",
+      "relatedSkills": [],
+      "prerequisites": [
+        {
+          "platform": "windows",
+          "reason": "Supported on Windows 10/11 x64"
+        },
+        {
+          "platform": "macos",
+          "reason": "Supported on macOS 15+ Apple Silicon"
+        },
+        {
+          "application": "VidChopperCLI 1.2.0",
+          "reason": "Verified against VidChopperCLI 1.2.0 / schema 1 / skill-contract 1"
+        }
+      ]
+    },
+    {
+      "id": "desktop-app",
+      "title": "Desktop App",
+      "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
+      "category": "specialized",
+      "order": 3,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "style",
+        "branded-sign-in"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "watch-this-video",
+      "title": "Watch This Video",
+      "summary": "Analyze a video with local Whisper, glossary correction and direct visual review, and write a timestamped evidence report.",
+      "category": "specialized",
+      "order": 4,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "watch-this"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "watch-this",
+      "title": "Watch This",
+      "summary": "Turn a video into a tested, reusable agent skill, using watch-this-video for the evidence.",
+      "category": "specialized",
+      "order": 5,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "watch-this-video"
+      ],
+      "prerequisites": [
+        {
+          "skillId": "watch-this-video",
+          "reason": "Uses watch-this-video for the video evidence"
+        }
+      ]
+    },
+    {
+      "id": "perfect-playlist",
+      "title": "Perfect Playlist",
+      "summary": "Build exact Spotify playlists using the Perfect Playlist CLI with structured music selection.",
+      "category": "specialized",
+      "order": 6,
+      "version": "1.1.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    }
+  ],
+  "retired": [
+    {
+      "id": "perfect-playlist",
+      "retiredIn": "2.0.0",
+      "pointer": "perfect-playlist"
+    },
+    {
+      "id": "vidchopper-cli",
+      "retiredIn": "2.0.0",
+      "pointer": "vidchopper"
+    }
+  ]
+}

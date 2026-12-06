@@ -72,6 +72,7 @@ Use this table as a routing index, then read the selected entry point and only r
 python3 scripts/validate-skills.py
 python3 -m unittest discover -s tests -p 'test_grill_artifact_contract.py'
 python3 -m unittest discover -s tests -p 'test_dvn_declarations.py'
+npm run check
 node --test tests/pwa-helpers.test.mjs
 node --test tests/invocability.test.mjs
 git diff --check

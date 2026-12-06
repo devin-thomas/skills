@@ -1,0 +1,29 @@
+{
+  "$schema": "../manifest/pointer.schema.json",
+  "id": "agent-native",
+  "title": "Agent Native",
+  "summary": "A TypeScript library that exposes an application's real functions as typed, permission-checked capabilities on HTTP, MCP, command-line and browser surfaces. Its agent skill guides a coding agent through adding it to an existing site or Node application.",
+  "homepage": "https://github.com/uppercut-labs/agent-native#readme",
+  "skills": [
+    {
+      "id": "agent-native",
+      "repository": "uppercut-labs/agent-native",
+      "path": "skill/agent-native/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": "https://docs.uppercut-labs.com/agent-native/skill/agent-native/SKILL.md"
+    }
+  ],
+  "install": [
+    {
+      "kind": "npm",
+      "text": "npm install @uppercut-labs/agent-native",
+      "url": "https://github.com/uppercut-labs/agent-native/blob/main/docs/installation.md"
+    },
+    {
+      "kind": "repository",
+      "text": "Copy the skill/agent-native folder (SKILL.md and references/) into your agent's skills folder; the npm package carries it under node_modules/@uppercut-labs/agent-native/skill/agent-native/",
+      "url": "https://github.com/uppercut-labs/agent-native/blob/main/docs/for-agents.md"
+    }
+  ],
+  "replaces": []
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "../manifest/pointer.schema.json",
+  "id": "editbay",
+  "title": "EditBay",
+  "summary": "Video-editing skills and local tools for coding agents: turn a brief into a timed edit, verify the delivered file and keep the evidence beside the work. It is a Claude Code plugin, and a read-only hosted MCP serves the same skills as text.",
+  "homepage": "https://editbay.uppercut-labs.com",
+  "skills": [
+    {
+      "id": "app-capture",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/app-capture/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "beat-sheet",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/beat-sheet/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "broll-sourcing",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/broll-sourcing/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "cinematic-grammar",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/cinematic-grammar/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "delivery-pack",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/delivery-pack/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "film-critic",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/film-critic/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "footage-intake",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/footage-intake/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "motion-build",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/motion-build/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "reference-to-style",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/reference-to-style/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "render-verify",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/render-verify/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "rough-cut",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/rough-cut/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "short-form-clip-pipeline",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/short-form-clip-pipeline/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "skill-retro",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/skill-retro/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "sound-bed",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/sound-bed/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "style-craft-reel",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/style-craft-reel/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "style-edit-talks-back",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/style-edit-talks-back/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "style-music-promo",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/style-music-promo/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "transcript-reconcile",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/transcript-reconcile/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "video-director",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/video-director/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    },
+    {
+      "id": "voiceover",
+      "repository": "devin-thomas/editbay",
+      "path": "skills/voiceover/SKILL.md",
+      "dvnSelector": null,
+      "hostedUrl": null
+    }
+  ],
+  "install": [
+    {
+      "kind": "plugin-marketplace",
+      "text": "claude plugin marketplace add devin-thomas/editbay, then claude plugin install editbay@editbay",
+      "url": "https://github.com/devin-thomas/editbay#start-with-your-agent"
+    },
+    {
+      "kind": "repository",
+      "text": "Link the skills folders of the repository into your Codex skills installation",
+      "url": "https://github.com/devin-thomas/editbay#start-with-your-agent"
+    }
+  ],
+  "replaces": []
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill catalog (schema 2)",
+  "description": "The hand-edited list of catalog skills and retired skills. Pointer entries live in pointers/ and are described by pointer.schema.json. Pins, hashes and the package version are written by the release command, not here.",
+  "type": "object",
+  "required": ["schemaVersion", "categories", "skills", "retired"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 2 },
+    "categories": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["plan", "build", "specialized"] },
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skill" },
+      "minItems": 1
+    },
+    "retired": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/retired" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Semantic version. Nothing ships below 1.0.0."
+    },
+    "skill": {
+      "type": "object",
+      "required": ["id", "title", "summary", "category", "order", "version", "relatedSkills", "prerequisites"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Stable skill identity; equals the folder name <id>/SKILL.md and the route slug." },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "enum": ["plan", "build", "specialized"] },
+        "order": { "type": "integer", "minimum": 1, "description": "Unique within the category; ascending order is display order." },
+        "version": { "$ref": "#/$defs/version", "description": "The single source of the skill's version." },
+        "relatedSkills": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/$defs/prerequisite" } }
+      }
+    },
+    "prerequisite": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "skillId": { "$ref": "#/$defs/id" },
+        "platform": { "type": "string", "minLength": 1 },
+        "application": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "retired": {
+      "type": "object",
+      "required": ["id", "retiredIn", "pointer"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "The retired skill id." },
+        "retiredIn": { "$ref": "#/$defs/version", "description": "The package version in which the id left the catalog." },
+        "pointer": { "$ref": "#/$defs/id", "description": "Id of the pointer entry that stands for the retired skill." }
+      }
+    }
+  }
+}

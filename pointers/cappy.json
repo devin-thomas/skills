@@ -1,0 +1,29 @@
+{
+  "$schema": "../manifest/pointer.schema.json",
+  "id": "cappy",
+  "title": "Cappy",
+  "summary": "A reproducible game capture tool: it connects a Godot game to OBS and FFmpeg so a command line can record, replay and compare builds. Its agent skill sets Cappy up and runs it.",
+  "homepage": "https://cappy.uppercut-labs.com",
+  "skills": [
+    {
+      "id": "cappy",
+      "repository": "uppercut-labs/cappy",
+      "path": ".agents/skills/cappy/SKILL.md",
+      "dvnSelector": "public/cappy",
+      "hostedUrl": "https://docs.uppercut-labs.com/cappy/skill/SKILL.md"
+    }
+  ],
+  "install": [
+    {
+      "kind": "npm",
+      "text": "npm install --global @uppercut-labs/cappy",
+      "url": "https://github.com/uppercut-labs/cappy#using-the-cli"
+    },
+    {
+      "kind": "repository",
+      "text": "Copy .agents/skills/cappy into your agent's skills folder, or point your agent at node_modules/@uppercut-labs/cappy/.agents/skills/cappy/SKILL.md after installing the package",
+      "url": "https://github.com/uppercut-labs/cappy/blob/main/.agents/skills/cappy/README.md"
+    }
+  ],
+  "replaces": []
+}
