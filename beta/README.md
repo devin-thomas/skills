@@ -4,15 +4,21 @@ Skills that work but are not released on `main` yet. They are not in the manifes
 
 | Skill | What it does |
 | --- | --- |
-| [request-trace](request-trace/SKILL.md) | Quotes every statement of a long request as a numbered row with a reading, owner, status and evidence, kept in a file and checked against the work. |
-| [rescue](rescue/SKILL.md) | Takes over a failed AI chat, stalled build or ordered list of prompts: recovers the intent, diagnoses what went wrong and finishes the work. |
-| [credential-handoff](credential-handoff/SKILL.md) | Drives setup that needs values from a third-party dashboard: the person signs in, the agent finds, captures, routes and verifies the values. |
 | [codex-turn-cost](codex-turn-cost/SKILL.md) | Reports a Codex turn's model, reasoning level, tokens, time, file additions and estimated API cost from local rollout logs. |
-| [browser-verification](browser-verification/SKILL.md) | Reuses existing browser tooling for exploration and keeps durable checks in the project's test suite. |
 
-To install one, point your agent at this folder on the `beta` branch:
+To install it, point your agent at this folder on the `beta` branch:
 
 ```text
-Install request-trace from https://github.com/devin-thomas/skills/tree/beta/beta/request-trace for this host.
+Install codex-turn-cost from https://github.com/devin-thomas/skills/tree/beta/beta/codex-turn-cost for this host.
 ```
 
+## Moved to main
+
+These four skills left this branch and are catalog skills on `main`. Install them from there:
+
+| Skill | Location on `main` |
+| --- | --- |
+| browser-verification | [browser-verification](https://github.com/devin-thomas/skills/tree/main/browser-verification) |
+| request-trace | [request-trace](https://github.com/devin-thomas/skills/tree/main/request-trace) |
+| rescue | [rescue](https://github.com/devin-thomas/skills/tree/main/rescue) |
+| credential-handoff | [credential-handoff](https://github.com/devin-thomas/skills/tree/main/credential-handoff) |

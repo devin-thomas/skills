@@ -1,4 +1,0 @@
-interface:
-  display_name: "Rescue"
-  short_description: "Recover the intent of a failed attempt and finish the job"
-  default_prompt: "Use $rescue to recover what I wanted from this failed attempt, diagnose what went wrong, and finish the work."
