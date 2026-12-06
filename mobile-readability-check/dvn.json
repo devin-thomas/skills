@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "mobile-readability-check",
+  "skillBlobSha": "b61e72bff721a68f40b6a79d5f1a360173f9ed1f",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

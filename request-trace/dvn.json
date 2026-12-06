@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "request-trace",
+  "skillBlobSha": "60e1a721b0bb28cb006e46f55eb16d3fb90ef74a",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "browser-verification",
+  "skillBlobSha": "f4a607dd1a89a3828a6f928efb84aedb9bf0d2a8",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

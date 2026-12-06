@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "skillName": "claude-api-features",
+  "skillBlobSha": "a847d1a9bc64f0db2c4f1c850e4f9e7951714b23",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "index",
+      "path": "references/INDEX.md",
+      "gitBlobSha": "b7152376665dbf81cfa9f741f6d42e5ff80467f3",
+      "required": "optional"
+    },
+    {
+      "key": "caching-and-context",
+      "path": "references/caching-and-context.md",
+      "gitBlobSha": "61646441c3ac2e9ad9a92c10a9925c234402c4f9",
+      "required": "optional"
+    },
+    {
+      "key": "inputs-and-outputs",
+      "path": "references/inputs-and-outputs.md",
+      "gitBlobSha": "241edf73c72f0d6bec0b59298661b0a09c6556b7",
+      "required": "optional"
+    },
+    {
+      "key": "managed-agents-core",
+      "path": "references/managed-agents-core.md",
+      "gitBlobSha": "f004947537a0c4e0687007403f29ac4fe0d3d1e6",
+      "required": "optional"
+    },
+    {
+      "key": "managed-agents-orchestration",
+      "path": "references/managed-agents-orchestration.md",
+      "gitBlobSha": "2f7bafdb98cc340f11828be92eacf736f5dea6d3",
+      "required": "optional"
+    },
+    {
+      "key": "reliability-skills-sdk",
+      "path": "references/reliability-skills-sdk.md",
+      "gitBlobSha": "0f13f85ef37c00359deb5998e778ea8a16406339",
+      "required": "optional"
+    },
+    {
+      "key": "thinking-effort-cost",
+      "path": "references/thinking-effort-cost.md",
+      "gitBlobSha": "16d5606524c1790b9e021ff1faf6501493417c91",
+      "required": "optional"
+    },
+    {
+      "key": "tools-client",
+      "path": "references/tools-client.md",
+      "gitBlobSha": "ce7ba90dbee881ee62e0a5185c58976218b55729",
+      "required": "optional"
+    },
+    {
+      "key": "tools-server-and-mcp",
+      "path": "references/tools-server-and-mcp.md",
+      "gitBlobSha": "299dc963de06d849367a29cd61bd8891f6a06359",
+      "required": "optional"
+    },
+    {
+      "key": "check-doc",
+      "path": "scripts/check_doc.py",
+      "gitBlobSha": "3b38e6d0f727493acf56f8fabd0a59322f46a2db",
+      "required": "optional"
+    },
+    {
+      "key": "feature-lookup",
+      "path": "scripts/feature_lookup.py",
+      "gitBlobSha": "e2bf98122a320468f710cd6d22730a55dfec8144",
+      "required": "optional",
+      "requires": [
+        "caching-and-context",
+        "inputs-and-outputs",
+        "managed-agents-core",
+        "managed-agents-orchestration",
+        "reliability-skills-sdk",
+        "thinking-effort-cost",
+        "tools-client",
+        "tools-server-and-mcp"
+      ]
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

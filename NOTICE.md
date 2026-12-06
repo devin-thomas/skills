@@ -19,6 +19,15 @@ repository or changes the separate Starter Pack repository's rights notice,
 application, course, curriculum, or other unbundled material. Third-party
 software and services referenced by a skill keep their own terms.
 
+The standalone `browser-verification` instructions are MIT licensed under
+[their own license](browser-verification/LICENSE), Copyright (c) 2026 Uppercut Labs. The standalone
+`request-trace`, `rescue` and `credential-handoff` instructions are MIT licensed under their own licenses
+([request-trace](request-trace/LICENSE), [rescue](rescue/LICENSE), [credential-handoff](credential-handoff/LICENSE)),
+Copyright (c) 2026 Devin Thomas.
+
+The `claude-api-features` and `claude-api-usage` references summarize Anthropic's public documentation as of
+2026-11-17 and link each page they draw on. That documentation keeps its owner's terms.
+
 The standalone `branded-sign-in` guidance is also MIT licensed under
 [its own license](branded-sign-in/LICENSE). No provider artwork is distributed by it.
 

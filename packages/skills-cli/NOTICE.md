@@ -19,7 +19,10 @@ Bundled skills that carry their own license file keep it. `desktop-app`, `watch-
 `material-design` and `prerender-for-agents` are MIT licensed, Copyright (c) 2026 Devin Thomas,
 and the Material Symbols that `material-design` fetches stay under Google's Apache License 2.0;
 `better-ui` credits its sources in its bundled `NOTICE.md`. `subagent-orchestration` is
-dedicated to the public domain under CC0 1.0.
+dedicated to the public domain under CC0 1.0. `browser-verification` is MIT licensed, Copyright (c) 2026
+Uppercut Labs; `request-trace`, `rescue` and `credential-handoff` are MIT licensed, Copyright (c) 2026
+Devin Thomas. `claude-api-features` and `claude-api-usage` summarize Anthropic's public documentation as of
+2026-11-17; that documentation keeps its owner's terms.
 
 The original Starter Pack repository retains its own restrictive rights notice.
 The package permission above applies to the two included skill snapshots; it
