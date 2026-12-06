@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "credential-handoff",
+  "skillBlobSha": "ee969473a47ea391c0557c276e44203bb8c516b3",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

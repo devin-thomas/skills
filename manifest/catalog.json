@@ -83,6 +83,18 @@
       "prerequisites": []
     },
     {
+      "id": "request-trace",
+      "title": "Request Trace",
+      "summary": "Keep every statement of a long request as a numbered row with a reading, an owner, a status and evidence, and check the work against the rows before reporting.",
+      "category": "plan",
+      "order": 7,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "rescue"
+      ],
+      "prerequisites": []
+    },
+    {
       "id": "quick-build",
       "title": "Quick Build",
       "summary": "Scope and build one meaningful small app with a design interview, approved plan, durable build, and live deployment.",
@@ -297,6 +309,40 @@
       "prerequisites": []
     },
     {
+      "id": "browser-verification",
+      "title": "Browser Verification",
+      "summary": "Reuse a project's browser tooling to exercise a web flow or reproduce a browser bug, and keep the check that should last in the project's own test suite.",
+      "category": "build",
+      "order": 18,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "surface-sweep"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "rescue",
+      "title": "Rescue",
+      "summary": "Take over a failed AI chat, stalled build or ordered list of prompts: recover the intent, diagnose what went wrong and finish the work, with proof for each requirement.",
+      "category": "build",
+      "order": 19,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "request-trace"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "credential-handoff",
+      "title": "Credential Handoff",
+      "summary": "Finish setup that needs values from a third-party dashboard: the person signs in, and the agent finds, captures, routes and verifies the values without showing them.",
+      "category": "build",
+      "order": 20,
+      "version": "1.0.0",
+      "relatedSkills": [],
+      "prerequisites": []
+    },
+    {
       "id": "pwa-development",
       "title": "PWA Development",
       "summary": "Design, implement, audit, debug, validate, or release progressive web apps with platform-aware guidance.",
@@ -380,6 +426,55 @@
       "version": "1.1.0",
       "relatedSkills": [],
       "prerequisites": []
+    },
+    {
+      "id": "claude-api-features",
+      "title": "Claude API Features",
+      "summary": "Find which Claude API and Managed Agents features replace hand-written code, with status, exact enable syntax, supported models, limits and incompatibilities, from the docs as of 2026-11-17.",
+      "category": "specialized",
+      "order": 7,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "claude-api-usage"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled helper scripts"
+        }
+      ]
+    },
+    {
+      "id": "claude-api-usage",
+      "title": "Claude API Usage",
+      "summary": "Audit code that calls the Claude API for wasted usage and pick the fixes: prompt caching, Batch, effort, model choice and context management, with prices as of 2026-11-17.",
+      "category": "specialized",
+      "order": 8,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "claude-api-features"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled helper scripts"
+        }
+      ]
+    },
+    {
+      "id": "mobile-readability-check",
+      "title": "Mobile Readability Check",
+      "summary": "Find desktop screen footage in a video cut that will not read on a phone, and write recapture requests for a phone recording.",
+      "category": "specialized",
+      "order": 9,
+      "version": "1.0.0",
+      "relatedSkills": [],
+      "prerequisites": [
+        {
+          "application": "ffmpeg",
+          "reason": "Extracts phone-size frames from a render or screen capture"
+        }
+      ]
     }
   ],
   "retired": [

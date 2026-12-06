@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "skillName": "rescue",
+  "skillBlobSha": "9e82896cbc6c0769aa5a20a6ae0a9b31d3c9f6ae",
+  "auditComplete": true,
+  "resources": [],
+  "stages": [],
+  "dependencies": []
+}

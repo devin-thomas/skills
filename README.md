@@ -12,12 +12,16 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Resolve uncertainty in a larger idea | [grill-to-build](grill-to-build/SKILL.md) | GLOSSARY.md terminology, PROJECT.md brief, decisions, specification and tickets; implementation when requested |
 | Complete the next scoped task | [execute-task](execute-task/SKILL.md) | One verified task pass from local Markdown, GitHub, or Linear |
 | Establish a repeatable project workflow | [task-execution-prompt](task-execution-prompt/SKILL.md) | Repository execution contract and read-only rehearsal |
+| Keep every statement of a long request | [request-trace](request-trace/SKILL.md) | The request quoted as numbered rows with a reading, owner, status and evidence, checked against the work before anything is reported finished |
+| Take over a failed attempt | [rescue](rescue/SKILL.md) | Recovered intent, a diagnosis of what went wrong, and the finished work with proof for each requirement |
 | Run several bounded task passes | [execute-task-cycles](execute-task-cycles/SKILL.md) | Sequential passes with stop conditions; requires execute-task |
 | Follow extended work and resume safely | [Long Horizon Dashboard](long-horizon-dashboard/SKILL.md) | Committed status snapshots, checked localhost serving; optional Claude artifacts or private Tailscale access |
 | Find and fix visual/interaction defects | [surface-sweep](surface-sweep/SKILL.md) | Corrected app, reviewed browser evidence including pages that break under ad blockers, honest coverage gaps |
 | Present a working product | [surface-sweep-showcase](surface-sweep-showcase/SKILL.md) | Corrected app and screenshot-led showcase; requires surface-sweep |
+| Check a web flow or keep a browser regression | [browser-verification](browser-verification/SKILL.md) | The flow exercised with the project's own browser tooling, and a durable check added to its test suite |
 | Delegate a bounded task or hand off an agent session | [agent-cli](agent-cli/SKILL.md) | Supported vendor CLI workflow with separate execution, output and handoff evidence |
 | Preserve plans and verification history | [immutable-reports](immutable-reports/SKILL.md) | Append-only snapshots and a mutable evidence-linked index |
+| Finish setup that needs a third-party dashboard's values | [credential-handoff](credential-handoff/SKILL.md) | One human login, then values captured, routed to their destinations and verified without being shown |
 | Follow my coding conventions | [style](style/SKILL.md) | Report of guide deviations (starter.uppercut-labs.com/style); `refactor` applies them |
 | Build or refine account interfaces | [branded-sign-in](branded-sign-in/SKILL.md) | Branded auth methods, authorization screens that show the requesting app, original logo geometry and browser acceptance |
 | Build branded agent handoffs | [agent-prompt](agent-prompt/SKILL.md) | Short guide-backed prompts, authentic product marks, host styling with optional defaults |
@@ -29,9 +33,12 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Get a person's verdicts on finished work | [review-page](review-page/SKILL.md) | Phone-friendly review page for videos, renders, apps and files; answers read back and acted on |
 | Make an interactive page for planning or review | [claude-artifact-workflows](claude-artifact-workflows/SKILL.md) | Single-file HTML artifact proven in a real browser; reviewer decisions turned into an execution plan |
 | Split work across parallel sub-agents | [subagent-orchestration](subagent-orchestration/SKILL.md) | Bounded workers with model and effort routing, supervised and verified before results are merged |
+| Find which Claude API feature replaces hand-written code | [claude-api-features](claude-api-features/SKILL.md) | Feature cards with status, exact enable syntax, models, limits and incompatibilities, from the docs as of 2026-11-17 |
+| Cut wasted Claude API usage | [claude-api-usage](claude-api-usage/SKILL.md) | Audit of call sites, a live caching probe and usage summaries; levers chosen from the docs as of 2026-11-17 |
 | Build or improve a desktop app | [desktop-app](desktop-app/SKILL.md) | SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on Windows, macOS and Linux; starters, a 112-rule premium bar and per-system verdicts |
 | Analyze a video with evidence | [watch-this-video](watch-this-video/SKILL.md) | Local Whisper transcript, glossary correction, direct visual review and a timestamped evidence report |
 | Turn a video into a skill | [watch-this](watch-this/SKILL.md) | A tested, reusable skill built from a video's evidence; requires watch-this-video |
+| Make screen footage readable on a phone | [mobile-readability-check](mobile-readability-check/SKILL.md) | Phone-size frames and measured text heights for each screen shot, with recapture requests for the ones that fail |
 | Build or repair PWA behavior | [pwa-development](pwa-development/SKILL.md) | Install, offline, update, and recovery behavior with platform evidence |
 | Make or inspect an exact Spotify playlist | [perfect-playlist](perfect-playlist/SKILL.md) | Deterministic selected-track workflow; requires its CLI and Spotify access for service operations |
 

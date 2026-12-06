@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "skillName": "claude-api-usage",
+  "skillBlobSha": "137cc167a582a761f83516c6f1831dd486b6efe9",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "batch-api-and-token-count",
+      "path": "references/batch-api-and-token-count.md",
+      "gitBlobSha": "52f8410e0e150304981884066252898fc4a8cafc",
+      "required": "optional"
+    },
+    {
+      "key": "caching-adjacent",
+      "path": "references/caching-adjacent.md",
+      "gitBlobSha": "0404c96767f615988c178376353be7d935d5305b",
+      "required": "optional"
+    },
+    {
+      "key": "caching-core",
+      "path": "references/caching-core.md",
+      "gitBlobSha": "bdb9494ea456464d92f75e5c6bba8a5a92936875",
+      "required": "optional"
+    },
+    {
+      "key": "context-management",
+      "path": "references/context-management.md",
+      "gitBlobSha": "3df39b5c0f408962b7a52b3e804f2f0929161932",
+      "required": "optional"
+    },
+    {
+      "key": "cost-formula",
+      "path": "references/cost-formula.md",
+      "gitBlobSha": "5d86cabcdd92200d672a48a680e09a4e5e2b34cf",
+      "required": "optional"
+    },
+    {
+      "key": "cost-model-choice",
+      "path": "references/cost-model-choice.md",
+      "gitBlobSha": "2a936e876af75ce4df90550533434d41314a0577",
+      "required": "optional"
+    },
+    {
+      "key": "cost-pricing-batch-fast",
+      "path": "references/cost-pricing-batch-fast.md",
+      "gitBlobSha": "19a76d8e617f2ec142c2cfc671a1d068fba00bfe",
+      "required": "optional"
+    },
+    {
+      "key": "effort-budgets-advisor",
+      "path": "references/effort-budgets-advisor.md",
+      "gitBlobSha": "1f9896cebf5946789f7dbfb582b4fdbc1f97fb29",
+      "required": "optional"
+    },
+    {
+      "key": "evals-and-use-cases",
+      "path": "references/evals-and-use-cases.md",
+      "gitBlobSha": "f653ba1d2223972830f28c7a1b0df2c6f526e27c",
+      "required": "optional"
+    },
+    {
+      "key": "inputs-files-vision-pdf",
+      "path": "references/inputs-files-vision-pdf.md",
+      "gitBlobSha": "c73623fabe4322f6d450be179ab422888fba1952",
+      "required": "optional"
+    },
+    {
+      "key": "managed-agents-core",
+      "path": "references/managed-agents-core.md",
+      "gitBlobSha": "6d70c6798c92126d866439626a52dfded0baa33e",
+      "required": "optional"
+    },
+    {
+      "key": "managed-agents-events-ops",
+      "path": "references/managed-agents-events-ops.md",
+      "gitBlobSha": "af299ad942fe0b26f0596edba662dc791943938e",
+      "required": "optional"
+    },
+    {
+      "key": "managed-agents-orchestration",
+      "path": "references/managed-agents-orchestration.md",
+      "gitBlobSha": "2a797ecc1067dd226f0f3ea9be00f96ed3a675a9",
+      "required": "optional"
+    },
+    {
+      "key": "messages-streaming-structured",
+      "path": "references/messages-streaming-structured.md",
+      "gitBlobSha": "d2a97a6f287e911020026eaaacce1d158310caf4",
+      "required": "optional"
+    },
+    {
+      "key": "models-core-fable-opus",
+      "path": "references/models-core-fable-opus.md",
+      "gitBlobSha": "28db742ad41fd1c1aaa8cc1af42f09529602d8fa",
+      "required": "optional"
+    },
+    {
+      "key": "models-sonnet-haiku",
+      "path": "references/models-sonnet-haiku.md",
+      "gitBlobSha": "06b87bfc26b3a7e3a7349bea056436295b1f56da",
+      "required": "optional"
+    },
+    {
+      "key": "opentelemetry-profiles-webhooks",
+      "path": "references/opentelemetry-profiles-webhooks.md",
+      "gitBlobSha": "aac8332e79946d8ce94643c0f97afdfe7cf1e9ae",
+      "required": "optional"
+    },
+    {
+      "key": "ops-limits-errors",
+      "path": "references/ops-limits-errors.md",
+      "gitBlobSha": "ef3d1c58b1c0330552bdb1817e67aa9ba52e75f7",
+      "required": "optional"
+    },
+    {
+      "key": "prices",
+      "path": "references/prices.json",
+      "gitBlobSha": "3494e2941a728f15ea4e51c776dabffd0e855d5b",
+      "required": "optional"
+    },
+    {
+      "key": "prompting",
+      "path": "references/prompting.md",
+      "gitBlobSha": "5186d7a83d3d0c5aa8111d27113630ccd2b984bb",
+      "required": "optional"
+    },
+    {
+      "key": "retirement-planner",
+      "path": "references/retirement-planner.md",
+      "gitBlobSha": "e5aa9a95b5960ac8c98474fe44463e0810aeb16a",
+      "required": "optional"
+    },
+    {
+      "key": "retries-and-errors",
+      "path": "references/retries-and-errors.md",
+      "gitBlobSha": "200629ac4eb7a24686a6e24ee12ed864efe78dc2",
+      "required": "optional"
+    },
+    {
+      "key": "sdks-cli-releases",
+      "path": "references/sdks-cli-releases.md",
+      "gitBlobSha": "9f389f79bf2641c8313719a48a8bfd72462dd10a",
+      "required": "optional"
+    },
+    {
+      "key": "skills-and-primer",
+      "path": "references/skills-and-primer.md",
+      "gitBlobSha": "22bbcd6bd57346ff9828048486098f092572f466",
+      "required": "optional"
+    },
+    {
+      "key": "stop-reasons-citations",
+      "path": "references/stop-reasons-citations.md",
+      "gitBlobSha": "77d42e06ca69db997f9f43058ae9cebb06d38338",
+      "required": "optional"
+    },
+    {
+      "key": "thinking",
+      "path": "references/thinking.md",
+      "gitBlobSha": "e4484cc482970730feb1965a1d3ffc9d03def0d5",
+      "required": "optional"
+    },
+    {
+      "key": "tool-use-core",
+      "path": "references/tool-use-core.md",
+      "gitBlobSha": "fe3e7fea6450307ceb7f912aefd9ab644419f295",
+      "required": "optional"
+    },
+    {
+      "key": "tools-programmatic-search-memory",
+      "path": "references/tools-programmatic-search-memory.md",
+      "gitBlobSha": "1adf204915a14fe1d2670ec8592137929dc07396",
+      "required": "optional"
+    },
+    {
+      "key": "tools-web-mcp-bash",
+      "path": "references/tools-web-mcp-bash.md",
+      "gitBlobSha": "7215212f687ce397f196e8c548d436997aeebb14",
+      "required": "optional"
+    },
+    {
+      "key": "usage-cost-rate-spend-apis",
+      "path": "references/usage-cost-rate-spend-apis.md",
+      "gitBlobSha": "3666646ed2b292f6b109fedcc6b5da22eb9fdc80",
+      "required": "optional"
+    },
+    {
+      "key": "audit-repo",
+      "path": "scripts/audit_repo.py",
+      "gitBlobSha": "69a339073afb8245ed98d5d0242a70713a4a7252",
+      "required": "optional"
+    },
+    {
+      "key": "cache-probe",
+      "path": "scripts/cache_probe.py",
+      "gitBlobSha": "e2d813cc82068e4ba0e59fe30abf3c58b4854dbd",
+      "required": "optional"
+    },
+    {
+      "key": "check-doc",
+      "path": "scripts/check_doc.py",
+      "gitBlobSha": "3b38e6d0f727493acf56f8fabd0a59322f46a2db",
+      "required": "optional"
+    },
+    {
+      "key": "usage-summary",
+      "path": "scripts/usage_summary.py",
+      "gitBlobSha": "fa2636d9e3c71f5694077fd4404e2bbb9cd8fd2e",
+      "required": "optional",
+      "requires": [
+        "prices"
+      ]
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}
