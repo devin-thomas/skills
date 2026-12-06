@@ -11,16 +11,18 @@ const DEFAULT_POLICY: Required<CatalogPolicy> = {
   approvedRepositories: new Set([
     'devin-thomas/skills',
     'devin-thomas/starter-pack',
+    'devin-thomas/vid-chopper',
   ]),
   approvedPrefixes: {
     'devin-thomas/skills': [
       'execute-task/', 'execute-task-cycles/', 'grill-to-build/', 'long-horizon-dashboard/',
-      'no-useless-copy/', 'pwa-development/', 'quick-build/', 'style/',
+      'no-useless-copy/', 'perfect-playlist/', 'pwa-development/', 'quick-build/', 'style/',
       'surface-sweep/', 'surface-sweep-showcase/', 'task-execution-prompt/', 'branded-sign-in/', 'agent-cli/', 'immutable-reports/', 'agent-prompt/', 'kits/',
       'review-page/', 'desktop-app/', 'watch-this-video/', 'watch-this/', 'better-ui/', 'claude-artifact-workflows/', 'subagent-orchestration/',
       'material-design/', 'prerender-for-agents/',
     ],
     'devin-thomas/starter-pack': ['public/skills/'],
+    'devin-thomas/vid-chopper': ['.agents/skills/'],
   },
 };
 
