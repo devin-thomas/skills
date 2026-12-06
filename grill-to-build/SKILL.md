@@ -17,7 +17,7 @@ Maintain these artifacts in new projects:
 - `Ideas.md`: valuable work deliberately deferred from the current scope.
 - `SPEC.md`: implementation contract created only after discovery stabilizes.
 - `tickets/*.md`: ordered work units created only after the specification stabilizes, each with a `## Human actions` section.
-- `PREREQUISITES.md`: the prerequisite ledger, written by the prerequisite scout after the tickets: what each ticket needs from outside the repository, and every **human action** the user must take, named against its ticket.
+- `PREREQUISITES.md`: the prerequisite ledger, written by the prerequisite scout after the tickets: what each ticket needs from outside the repository, every **human action** the user must take, named against its ticket, and the steps that decisions already made cover, listed apart under "Covered by decisions already made".
 
 `GLOSSARY.md` must **not** become a spec, project brief, transcript, general context file, or store of decisions. Preserve compatible existing ADR/ticket layouts. Read [artifact-contracts.md](references/artifact-contracts.md) and [migration-from-context.md](references/migration-from-context.md) before creating or materially restructuring artifacts. An existing `Context.md` / `CONTEXT.md` is a *migration input*, not the new canonical output: never blindly rename a broad document or silently discard or duplicate its contents.
 
@@ -80,13 +80,13 @@ After the specification is stable, create ordered `tickets/PRJ-###-slug.md` work
 
 ### 6. Scout prerequisites
 
-Once the tickets exist, run the prerequisite scout before any ticket starts, including when the request ends at the build pack. Read [prerequisite-scout.md](references/prerequisite-scout.md) first. It reads every ticket in build order, probes read-only for what each one needs from outside the repository, and separates what the agent can supply from **human actions**: steps only the user can take, such as signing in, granting access, paying, approving, providing a file or testing on a device.
+Once the tickets exist, run the prerequisite scout before any ticket starts, including when the request ends at the build pack. Read [prerequisite-scout.md](references/prerequisite-scout.md) first. It reads every ticket in build order, probes read-only for what each one needs from outside the repository, and separates what the agent can supply from **human actions**: steps only the user can take, such as signing in, granting access, paying, approving something no recorded decision covers, providing a file or testing on a device. A step that a decision the user already made and recorded covers (its deploys, merges, releases and credential placement) is not a human action: the agent does it, reports it afterwards and lists it under "Covered by decisions already made". A fact a lookup can settle is settled before anything goes to the user.
 
-Write `PREREQUISITES.md`, give every ticket a `## Human actions` section (`None.` when it has none), and end the stage with the handoff: where the tickets are, then each human action named against the ticket that needs it. The user may do the up-front actions now; the rest wait for their ticket.
+Write `PREREQUISITES.md`, give every ticket a `## Human actions` section (`None.` when it has none), and end the stage with the handoff: where the tickets are, then each human action named against the ticket that needs it, then one line pointing to the covered steps. The user may do the up-front actions now; the rest wait for their ticket.
 
 ### 7. Build and feed discoveries back
 
-When implementation is part of the request, start from the first incomplete ticket and continue through the scoped pack. Before each ticket starts, raise its open human actions as [prerequisite-scout.md](references/prerequisite-scout.md) describes, and continue with tickets that do not depend on them. Treat SPEC as required behavior, `GLOSSARY.md` as shared terminology, `PROJECT.md` as current scope and discovery state, ADR as decision rationale, and Ideas as out of scope.
+When implementation is part of the request, start from the first incomplete ticket and continue through the scoped pack. Before each ticket starts, raise its open human actions as [prerequisite-scout.md](references/prerequisite-scout.md) describes, and continue with tickets that do not depend on them. Do its covered steps and report them afterwards. Treat SPEC as required behavior, `GLOSSARY.md` as shared terminology, `PROJECT.md` as current scope and discovery state, ADR as decision rationale, and Ideas as out of scope.
 
 Route new information deliberately:
 
@@ -111,4 +111,4 @@ Verify ticket acceptance criteria and repository-standard tests before marking w
 8. Update the pack when implementation invalidates an assumption.
 9. Stop grilling when remaining decisions are inexpensive and reversible.
 10. Finish with a synchronized, executable pack rather than a discussion transcript.
-11. Name every human action against its ticket before the build reaches it.
+11. Name every human action against its ticket before the build reaches it. A human action is only what needs the user's identity, money, a judgement not yet given, legal acceptance or hands; the steps a recorded decision covers are done and reported afterwards.

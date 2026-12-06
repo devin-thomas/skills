@@ -89,7 +89,7 @@ The prerequisite scout fills `## Human actions` once all tickets exist. Add Note
 
 ## Prerequisites
 
-`PREREQUISITES.md` is the prerequisite ledger, created by the prerequisite scout once the tickets exist. It lists what each ticket needs from outside the repository with a probe-backed status, and every human action with its ticket, timing, location and status. Read [prerequisite-scout.md](prerequisite-scout.md) for its format and upkeep. It records needs, not product decisions: an unresolved choice goes back to discovery.
+`PREREQUISITES.md` is the prerequisite ledger, created by the prerequisite scout once the tickets exist. It lists what each ticket needs from outside the repository with a probe-backed status, every human action with its ticket, timing, location and status, and, under "Covered by decisions already made", each step a recorded decision covers with its ticket, decision and the report sent afterwards. Read [prerequisite-scout.md](prerequisite-scout.md) for its format and upkeep. It records needs, not product decisions: an unresolved choice goes back to discovery.
 
 ## Recommended pack
 
