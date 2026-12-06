@@ -334,7 +334,8 @@ test('a release that fails after writing its files puts the branch back and leav
   const result = fixture.release('9.0.0');
   assertRefused(fixture, result, /Nothing was kept: the branch is back at [0-9a-f]{12} with a clean tree/);
   const written = readFileSync(staged, 'utf8').split('\n').filter(Boolean);
-  for (const path of [LOCK_PATH, 'packages/skills-cli/src/generated/bundle.ts', 'packages/skills-cli/src/generated/version.ts', 'packages/skills-cli/package.json', 'docs/skills-package/RELEASE.md']) {
+  // The bundle is not listed: it is rebuilt from the same skills, so it can equal the committed one and stage nothing.
+  for (const path of [LOCK_PATH, 'packages/skills-cli/src/generated/version.ts', 'packages/skills-cli/package.json', 'packages/skills-cli/package-lock.json', 'docs/skills-package/RELEASE.md']) {
     assert.ok(written.includes(path), `${path} was written and staged before the refusal`);
   }
   assert.equal(fixture.head(), before, 'no Release commit remains');

@@ -48,11 +48,11 @@ Two different things carry versions:
 - **Installer version**: the npm package version, such as `@uppercut-labs/skills@1.7.0`. It fixes the CLI code and the skill snapshot compiled into it. `npx @uppercut-labs/skills@latest` means the newest installer on npm.
 - **Skill content**: every skill installs from the snapshot bundled in the installer you run. It needs no network after the package is installed and never refreshes itself from GitHub. A newer snapshot arrives only with a newer installer, so `npx @uppercut-labs/skills@latest update` is how an install gets the newest skills.
 
-2.0.0 removed the GitHub content channel. `--latest` and `--channel github` exit with status 2 and print `--latest was removed in 2.0.0. Each installer version carries its own pinned catalog; run npx @uppercut-labs/skills@latest update to get the newest skills.` `--channel bundled` is still accepted and changes nothing. `update` reads an install receipt that names the GitHub channel as bundled and rewrites it on the roots it refreshes.
+The 2.x installers have no GitHub content channel. `--latest` and `--channel github` exit with status 2 and print one line saying the option was removed, that each installer version carries its own pinned catalog, and that `npx @uppercut-labs/skills@latest update` gets the newest skills. `--channel bundled` is still accepted and changes nothing. `update` reads an install receipt that names the GitHub channel as bundled and rewrites it on the roots it refreshes.
 
 ### Retired skills and pointer entries
 
-A skill that moved into its product's own repository is retired: its id leaves the catalog, and a pointer entry (one file per product in `pointers/`) says where it went and how to install it. 2.0.0 retires `perfect-playlist` (now shipped with Perfect Playlist) and `vidchopper-cli` (now shipped with VidChopper). The installer reads the retired ids and pointer entries from the bundle:
+A skill that moved into its product's own repository is retired: its id leaves the catalog, and a pointer entry (one file per product in `pointers/`) says where it went and how to install it. The 2.x catalog retires `perfect-playlist` (now shipped with Perfect Playlist) and `vidchopper-cli` (now shipped with VidChopper). The installer reads the retired ids and pointer entries from the bundle:
 
 | Command | What it does for a retired id |
 | --- | --- |
