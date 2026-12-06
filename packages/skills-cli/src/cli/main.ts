@@ -3,6 +3,7 @@ import { HELP_TEXT } from './help.js';
 import { formatResult } from './output.js';
 import { runCli } from './node-runtime.js';
 import type { CatalogBundle } from '../catalog/types.js';
+import { packageVersion } from '../generated/version.js';
 
 /** Replaceable for tests: the bundle the command reads and the two streams it writes. */
 export type MainIo = {
@@ -18,6 +19,11 @@ export async function main(argv: readonly string[] = process.argv.slice(2), io: 
     const invocation = parseArgs(argv);
     if (invocation.command === 'help') {
       stdout.write(HELP_TEXT);
+      return;
+    }
+    if (invocation.command === 'version') {
+      const envelope = { schema: 'uppercut.skills.result/v1', command: 'version', outcome: 'complete', requestedIds: [], resolvedIds: [], data: { version: packageVersion } };
+      stdout.write(`${invocation.options.json ? JSON.stringify(envelope) : `uppercut-skills ${packageVersion}`}\n`);
       return;
     }
     const catalogBundle = io.catalogBundle ?? (await import('../generated/bundle.js')).catalogBundle;

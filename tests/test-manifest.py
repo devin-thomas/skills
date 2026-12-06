@@ -126,6 +126,26 @@ bad['skills'][0]['recommendationOnly'] = True
 rc, stderr, _ = run_validator_on_bad(bad)
 check('recommendation-only + public rejected', rc != 0 and 'recommendation-only' in stderr, stderr)
 
+print('\n=== Retired ids in the frozen manifest ===')
+manifest_data = json.loads(manifest_src.read_text(encoding='utf-8'))
+retired_catalog = json.loads((root / 'manifest' / 'catalog.json').read_text(encoding='utf-8'))
+retired_in_manifest = [r['id'] for r in retired_catalog['retired']
+                       if any(s['id'] == r['id'] and s['sourceRepo'] == 'devin-thomas/skills' for s in manifest_data['skills'])]
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_path = Path(tmp)
+    (tmp_path / 'manifest').mkdir()
+    (tmp_path / 'manifest' / 'skills.json').write_text(json.dumps(manifest_data, indent=2))
+    for skill_dir in root.iterdir():
+        if skill_dir.is_dir() and (skill_dir / 'SKILL.md').exists():
+            os.symlink(skill_dir, tmp_path / skill_dir.name)
+    without = subprocess.run([sys.executable, str(validator), str(tmp_path)], capture_output=True, text=True)
+    (tmp_path / 'manifest' / 'catalog.json').write_text(json.dumps(retired_catalog))
+    with_catalog = subprocess.run([sys.executable, str(validator), str(tmp_path)], capture_output=True, text=True)
+check('a frozen entry whose folder left this repository fails unless its id is retired',
+      bool(retired_in_manifest) and without.returncode != 0 and 'local source path does not exist' in without.stderr,
+      without.stderr)
+check('a frozen entry whose id is on the retired list needs no local folder', with_catalog.returncode == 0, with_catalog.stderr)
+
 print('\n=== Manifest content checks ===')
 skills_by_id = {s['id']: s for s in manifest['skills']}
 all_ids = set(skills_by_id.keys())

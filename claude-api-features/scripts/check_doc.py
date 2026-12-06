@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch one Claude docs page as markdown and grep it, to re-verify a number or rule before relying on it.
 
-The reference files were written from the docs on 2026-11-17. Prices, limits, beta headers and
+The reference files were last checked against the docs on 2026-12-06. Prices, limits, beta headers and
 model lineups change; run this before hard-coding a value.
 
 Usage:

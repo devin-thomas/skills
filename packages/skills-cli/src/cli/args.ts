@@ -12,7 +12,7 @@ export type CliOptions = {
   readonly port?: number;
 };
 export type CliInvocation = {
-  readonly command: CliCommand | 'help';
+  readonly command: CliCommand | 'help' | 'version';
   readonly ids: readonly string[];
   readonly options: CliOptions;
 };
@@ -39,6 +39,7 @@ export class RemovedOptionError extends Error {
 
 export function parseArgs(argv: readonly string[]): CliInvocation {
   const positionals: string[] = [];
+  let wantsVersion = false;
   const options: {
     host?: NonNullable<CliOptions['host']>;
     project?: string;
@@ -61,6 +62,10 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]!;
     if (arg === '--help' || arg === '-h') return { command: 'help', ids: [], options };
+    if (arg === '--version') {
+      wantsVersion = true;
+      continue;
+    }
     if (!arg.startsWith('-')) {
       positionals.push(arg);
       continue;
@@ -101,6 +106,7 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
     }
   }
 
+  if (wantsVersion) return { command: 'version', ids: [], options };
   if (options.global && options.project !== undefined) throw new CliUsageError('--project and --global cannot be used together');
   if (options.surface && options.host !== 'antigravity') throw new CliUsageError('--surface applies to --host antigravity only');
   if (options.noDependencies && positionals[0] !== 'add') throw new CliUsageError('--no-dependencies applies to add only');

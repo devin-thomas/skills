@@ -36,16 +36,17 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Make an interactive page for planning or review | [claude-artifact-workflows](claude-artifact-workflows/SKILL.md) | Single-file HTML artifact proven in a real browser; reviewer decisions turned into an execution plan |
 | Split work across parallel sub-agents | [subagent-orchestration](subagent-orchestration/SKILL.md) | Bounded workers with model and effort routing, supervised and verified before results are merged |
 | Write or audit a Claude Code dynamic workflow script | [claude-workflow-authoring](claude-workflow-authoring/SKILL.md) | A workflow checked against its brief: requirement ledger, phase barriers, evidence registry, artifact checks, bounded repair and an honest final outcome; adds to the built-in `/workflow-authoring` skill |
-| Find which Claude API feature replaces hand-written code | [claude-api-features](claude-api-features/SKILL.md) | Feature cards with status, exact enable syntax, models, limits and incompatibilities, from the docs as of 2026-11-17 |
-| Cut wasted Claude API usage | [claude-api-usage](claude-api-usage/SKILL.md) | Audit of call sites, a live caching probe and usage summaries; levers chosen from the docs as of 2026-11-17 |
+| Find which Claude API feature replaces hand-written code | [claude-api-features](claude-api-features/SKILL.md) | Feature cards with status, exact enable syntax, models, limits and incompatibilities, from the docs as of 2026-12-06 |
+| Cut wasted Claude API usage | [claude-api-usage](claude-api-usage/SKILL.md) | Audit of call sites, a live caching probe and usage summaries; levers chosen from the docs as of 2026-12-06 |
 | Build or improve a desktop app | [desktop-app](desktop-app/SKILL.md) | SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on Windows, macOS and Linux; starters, a 112-rule premium bar and per-system verdicts |
 | Analyze a video with evidence | [watch-this-video](watch-this-video/SKILL.md) | Local Whisper transcript, glossary correction, direct visual review and a timestamped evidence report |
 | Turn a video into a skill | [watch-this](watch-this/SKILL.md) | A tested, reusable skill built from a video's evidence; requires watch-this-video |
 | Make screen footage readable on a phone | [mobile-readability-check](mobile-readability-check/SKILL.md) | Phone-size frames and measured text heights for each screen shot, with recapture requests for the ones that fail |
 | Build or repair PWA behavior | [pwa-development](pwa-development/SKILL.md) | Install, offline, update, and recovery behavior with platform evidence |
-| Make or inspect an exact Spotify playlist | [perfect-playlist](perfect-playlist/SKILL.md) | Deterministic selected-track workflow; requires its CLI and Spotify access for service operations |
 
 Quick Build and Grill to Build are alternative starting points, not mandatory consecutive interviews. Use a sweep when an app exists; add a showcase when requested. Repeated execution and specialist tools are optional. See each skill's README where supplied for examples and dependencies.
+
+Skills that belong to a product are kept in that product's repository, not here. [`pointers/`](pointers) has one file for each (Perfect Playlist, VidChopper, Cappy, EditBay and Agent Native) with where its skills live and how to install it; the installer's `list` prints the same names under "Ships with its product".
 
 ## Install and invoke
 
@@ -60,7 +61,7 @@ Use the host's supported installation mechanism; for Codex, skill-installer is o
 
 The portable skill content targets **Codex, Claude Code, Grok Build (formerly Cursor), Google Antigravity, and Grok Bot**. Grok Bot can load project skills while working in a repository; its chat-wide private library is a separate account surface. Grok Build's desktop app and `grok` CLI both read `.agents/skills`. See [host compatibility](docs/host-compatibility.md) for researched paths and the native acceptance boundary.
 
-The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@1.7.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
+The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@2.0.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
 
 Agent Prompt's [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) gives the npm installation command.
 

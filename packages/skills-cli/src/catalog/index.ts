@@ -16,11 +16,9 @@ const DEFAULT_POLICY: Required<CatalogPolicy> = {
   approvedRepositories: new Set([
     'devin-thomas/skills',
     'devin-thomas/starter-pack',
-    'devin-thomas/vid-chopper',
   ]),
   approvedPrefixes: {
     'devin-thomas/starter-pack': ['public/skills/'],
-    'devin-thomas/vid-chopper': ['.agents/skills/'],
   },
 };
 

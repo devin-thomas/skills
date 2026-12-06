@@ -114,8 +114,18 @@ for skill in skills:
 
 # --- Source-derived fact checks for local skills ---
 
+# The frozen 1.x catalog still lists the skills that later left the catalog; their folders are gone,
+# so only the ids on the schema 2 catalog's retired list skip the local-folder check.
+retired_ids = set()
+catalog_path = root / 'manifest' / 'catalog.json'
+if catalog_path.exists():
+    try:
+        retired_ids = {item['id'] for item in json.loads(catalog_path.read_text(encoding='utf-8')).get('retired', [])}
+    except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+        pass  # scripts/validate-catalog.py reports a malformed catalog
+
 for skill in skills:
-    if skill.get('sourceRepo') != 'devin-thomas/skills':
+    if skill.get('sourceRepo') != 'devin-thomas/skills' or skill.get('id') in retired_ids:
         continue
     sid = skill['id']
     source_path = root / skill['sourcePath']

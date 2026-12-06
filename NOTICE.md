@@ -11,10 +11,9 @@ course's published copy and are maintained in this repository from then on. Like
 the other bundled skills, they are released in `@uppercut-labs/skills` under the
 package's MIT license, with the owner's permission recorded in the package
 notice; that permission covers these two skills only, not the rest of the course.
-The npm bundle also contains `vidchopper-cli` copied from a pinned revision of
-`devin-thomas/vid-chopper`. Their authorship and source revisions are preserved
-in `manifest/catalog.lock.json`. See the [package notice](packages/skills-cli/NOTICE.md)
-for the exact sources and scope of the release permission.
+Each bundled skill's source and revision are recorded in `manifest/catalog.lock.json`.
+See the [package notice](packages/skills-cli/NOTICE.md) for the exact sources and scope
+of the release permission.
 
 The "Talk to a beginner" section of `starter-pack` and `computer-setup` adapts the wait-what skill by Matt
 Pocock (https://github.com/mattpocock/skills), which is MIT licensed, Copyright (c) 2026 Matt Pocock.
@@ -34,7 +33,7 @@ The standalone `browser-verification` instructions are MIT licensed under
 Copyright (c) 2026 Devin Thomas.
 
 The `claude-api-features` and `claude-api-usage` references are summaries of Anthropic's public documentation as of
-2026-11-17. That documentation belongs to Anthropic and keeps its terms; each card links the page it draws on, and the
+2026-12-06. That documentation belongs to Anthropic and keeps its terms; each card links the page it draws on, and the
 references reproduce no page beyond brief quotes and short snippets.
 
 The standalone `branded-sign-in` guidance is also MIT licensed under

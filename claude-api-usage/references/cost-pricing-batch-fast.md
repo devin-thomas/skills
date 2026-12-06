@@ -163,11 +163,11 @@ client.beta.messages.batches.create(
 ### Price and use
 
 - `speed: "fast"` gives up to 2.5x output tokens per second (OTPS, not time to first token) at 2x standard price. The premium applies across the full context window; caching and data-residency multipliers stack on top.
-- Prices: Fable 5.2 / Mythos 5.2 $16/$80; Opus 5.5 $8/$40; Opus 5 / 4.8 $10/$50.
-- Models: `claude-fable-5-2`, `claude-mythos-5-2`, `claude-opus-5-5` (GA), `claude-opus-5` (research preview), `claude-opus-4-8` (deprecated).
+- Prices: Fable 5.2 / Mythos 5.2 $16/$80; Opus 5.5 $8/$40; Opus 5 $10/$50.
+- Models: `claude-fable-5-2`, `claude-mythos-5-2`, `claude-opus-5-5` (GA), `claude-opus-5` (research preview). Fast mode for `claude-opus-4-8` was removed on 2026-11-30.
 - Use for interactive, latency-sensitive streaming where output generation dominates. Not for background or batch jobs.
 
-Opus 5 fast mode is a research preview: contact your account manager or join the waitlist, and send the `fast-mode-2026-02-01` beta header. Opus 4.8 fast mode is deprecated and removed 30 Nov 2026. On Claude Models on Google Cloud (Google managed), Google sets fast-mode prices and the page lists fast mode there for Fable 5.2 and Mythos 5.2 but not for Opus 5.5.
+Opus 5 fast mode is a research preview: contact your account manager or join the waitlist, and send the `fast-mode-2026-02-01` beta header. Opus 4.8 fast mode was removed on 30 Nov 2026. On Claude Models on Google Cloud (Google managed), Google sets fast-mode prices and the page lists fast mode there for Fable 5.2 and Mythos 5.2 but not for Opus 5.5.
 
 ```python
 response = client.messages.create(
@@ -177,8 +177,8 @@ response = client.messages.create(
 
 ### Deprecation, betas and platform IDs
 
-- `claude-opus-4-8` with `speed: "fast"` errors after November 30, 2026. Migrate to Opus 5.5.
-- Beta header `fast-mode-2026-02-01` for Opus 5 and Opus 4.8 only. Opus 5.5, Fable 5.2, Mythos 5.2 need no header.
+- `claude-opus-4-8` with `speed: "fast"` has errored since November 30, 2026; the model itself stays available. Remove `speed`, or migrate to Opus 5.5.
+- Beta header `fast-mode-2026-02-01` for Opus 5 only. Opus 5.5, Fable 5.2, Mythos 5.2 need no header.
 - Microsoft Foundry: use `-fast` model IDs (`claude-opus-5-5-fast`, `claude-fable-5-2-fast`, `claude-mythos-5-2-fast`) and omit `speed`.
 - Managed Agents: `model: {"id": "claude-opus-5-5", "speed": "fast"}`.
 - On Opus 4.6, fast mode silently runs at standard speed (no error) and `usage.speed` reports `standard`; elsewhere an unsupported speed errors.
@@ -270,7 +270,7 @@ The qualifiers above were checked against the docs; the pages are https://platfo
 
 - Price list: Opus 4.1 and Opus 4 are $15/$75; Opus 4.5 to 4.8 are $5/$25. "20 percent cheaper" for Opus 5.5 is derived.
 - 300k extended output: stated for Claude API and Claude Platform on AWS; Fable and Mythos are not in the supported list.
-- Fast mode: Opus 5 research preview (waitlist plus header), Opus 4.8 removal 30 Nov 2026, Google-managed pricing and model list differ.
+- Fast mode: Opus 5 research preview (waitlist plus header), Opus 4.8 fast mode removed 30 Nov 2026, Google-managed pricing and model list differ.
 
 Single-reader (reader-only) claims, lower risk but not independently double-checked: batch failed-request billing, caching inside batches, pause_turn handling, ZDR/HIPAA and deletion rules, fast-mode fallback cache miss, Sonnet 5 price, tokenizer inflation, data residency, tool token overheads, web/code-execution charges, Managed Agents billing, fallback credit details, subscriber credits, spend isolation, latency recipe, Priority Tier. The Mythos 5.1 cache-hit rate ($0.25) comes from the claim summary and was not itemized in the specifics.
 

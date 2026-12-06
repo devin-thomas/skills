@@ -1,6 +1,6 @@
 # Feature index
 
-One row per feature page, built from the Claude docs on 2026-11-17. Open the category file for the full card, or run `python -I scripts/feature_lookup.py "<feature name>"` to print just that card. Status is the docs status at build time; beta features change faster than the rest.
+One row per feature page, checked against the live Claude docs on 2026-12-06. Open the category file for the full card, or run `python -I scripts/feature_lookup.py "<feature name>"` to print just that card. Status is the docs status on that day; beta features change faster than the rest.
 
 ## tools server and mcp
 

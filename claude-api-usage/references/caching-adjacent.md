@@ -184,7 +184,7 @@ betas=["thinking-binding-controls-2026-08-01"],
 ### Message threads (beta)
 - Thread parameter keeps the conversation server-side: continue requests send only new messages plus `previous_message_id`. Lowers and steadies time to first token and shrinks requests. It is latency/bandwidth, not token cost: no pricing or rate-limit change.
 - Create: `thread: {type: "create"}` with full conversation, system and tools. Continue: `thread: {type: "continue", previous_message_id: <id>}`. Beta header `message-threads-2026-08-12` on every request. SDK helper `client.beta.messages.thread(...)` does this and replays automatically.
-- Supported: Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Foundry; Fable/Mythos 5.x, Opus 4.5 through 5.5, Sonnet 4.5 through 5.5, Haiku 4.5 and 5.5.
+- Supported: Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Foundry; Fable/Mythos 5.x, Opus 4.5 through 5.5, Sonnet 4.6 through 5.5, Haiku 4.5 and 5.5.
 
 ```python
 thread = client.beta.messages.thread(

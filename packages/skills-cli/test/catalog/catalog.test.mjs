@@ -4,6 +4,7 @@ import test from 'node:test';
 import { materializeSkill, readBundledCatalog, resolveClosure, validateCatalog } from '../../dist/catalog/index.js';
 import { catalogBundle as generatedBundle } from '../../dist/generated/bundle.js';
 import { readRetiredCatalog, retiredAddMessage } from '../../dist/catalog/retired.js';
+import { retired } from '../support/bundle.mjs';
 
 const revision = 'a'.repeat(40);
 function skill(id, prerequisites = [], relatedSkills = []) {
@@ -39,18 +40,21 @@ test('materialization verifies the complete bundled file digest', () => {
   assert.throws(() => materializeSkill(entry, bundle), /hash mismatch/i);
 });
 
-test('the default policy approves the VidChopper repository and the Perfect Playlist folder while the bundle still carries them', () => {
+test('the default policy no longer approves the VidChopper repository, whose skill left the catalog', () => {
   const base = { version: '1.0.0', categories: ['plan', 'build', 'specialized'] };
   const vidChopper = { ...skill('vidchopper-cli'), sourceRepo: 'devin-thomas/vid-chopper', sourcePath: '.agents/skills/vidchopper-cli/SKILL.md' };
-  validateCatalog({ ...base, skills: [vidChopper] });
-  validateCatalog({ ...base, skills: [skill('perfect-playlist')] });
+  assert.throws(() => validateCatalog({ ...base, skills: [vidChopper] }), /Unapproved source repository: devin-thomas\/vid-chopper/);
   assert.throws(() => validateCatalog({ ...base, skills: [{ ...skill('quick-build'), sourceRepo: 'devin-thomas/other' }] }), /Unapproved source repository: devin-thomas\/other/);
 });
 
 test('the committed bundle passes the default policy, so a CLI built from it starts', () => {
   const catalog = readBundledCatalog(generatedBundle);
   assert.ok(catalog.skills.length > 0);
-  assert.equal(readRetiredCatalog(generatedBundle, catalog).retired.size, 0);
+  // The release command writes the retired ids and the pointer entries into the bundle from manifest/catalog.json and pointers/.
+  const retiredIds = retired.map(({ id }) => id);
+  assert.deepEqual([...readRetiredCatalog(generatedBundle, catalog).retired.keys()].sort(), [...retiredIds].sort());
+  for (const id of retiredIds) assert.equal(generatedBundle.skills[id], undefined, `${id} has no bundled content`);
+  assert.ok(retiredIds.length > 0 && catalog.skills.every(({ id }) => !retiredIds.includes(id)));
 });
 
 test('a catalog with the three schema 2 categories is valid and an unknown category is not', () => {

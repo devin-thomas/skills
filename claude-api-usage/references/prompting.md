@@ -204,7 +204,7 @@ The JSON output format applies to your final answer only. When you need a tool, 
 Your context window will be automatically compacted as it approaches its limit... do not stop tasks early due to token budget concerns.
 ```
 - Remind: `It is unacceptable to remove or edit tests`.
-- Context awareness is listed for Sonnet 5, Sonnet 4.6, Sonnet 4.5 (deprecated) and Haiku 4.5.
+- Context awareness is listed for Sonnet 5, Sonnet 4.6, Sonnet 4.5 (retired on the Claude API) and Haiku 4.5.
 
 ### Untrusted content
 - Deliver third-party content (emails, web pages, OCR) only in `tool_result` blocks, never in system or plain user text. Describe its source in the tool description, JSON-encode the payload, state an untrusted-content policy in the system prompt, and put no instructions of your own in tool results.

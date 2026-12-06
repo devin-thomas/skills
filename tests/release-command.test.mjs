@@ -9,12 +9,12 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  checkReleaseRules, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, lastReleaseTag, NOTES_INTRO_END,
-  previousRelease, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, verifyDeclarations, versionMentions, writeVersionMentions,
+  buildLock, checkReleaseRules, collectSkills, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, LOCK_PATH, lastReleaseTag, NOTES_INTRO_END,
+  previousRelease, readSources, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, verifyDeclarations, versionMentions, writeVersionMentions,
 } from '../distribution/release-lib.mjs';
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -309,4 +309,37 @@ test('the command stops before reading anything when a required tool is missing,
   assert.match(result.stderr, /Missing before the release can start/);
   assert.match(result.stderr, /Python 3\.9 or newer/);
   assert.match(result.stderr, /git: https:\/\/git-scm\.com/);
+});
+
+// A release that fails after it has written files leaves the branch where it started. The last release is
+// made to equal the working tree (a lock committed and tagged in the clone), so no skill changed, nothing
+// is cloned from another repository and the run reaches the writing step offline. A pre-commit hook then
+// refuses the Release commit, the way a failed commit or the failed gate does.
+test('a release that fails after writing its files puts the branch back and leaves nothing behind', (t) => {
+  const fixture = cloneFixture(t);
+  const { catalog, policy } = readSources(fixture.clone, 'HEAD');
+  const skills = collectSkills({ root: fixture.clone, treeish: 'HEAD', catalog, policy, pins: new Map(), sourceRoots: new Map([[policy.catalogRepository, fixture.clone]]) });
+  writeFileSync(join(fixture.clone, LOCK_PATH), buildLock({ packageVersion: '8.0.0', catalog, skills }));
+  fixture.run(['add', '--', LOCK_PATH]);
+  fixture.run(['commit', '--quiet', '-m', 'fixture lock']);
+  fixture.run(['tag', 'v8.0.0', 'HEAD']);
+
+  const staged = join(dirname(fixture.clone), 'staged-at-refusal.txt');
+  const hook = join(fixture.clone, '.git', 'hooks', 'pre-commit');
+  // The hook records what the Release commit would have contained, then refuses it.
+  writeFileSync(hook, ['#!/bin/sh', `git diff --cached --name-only > "${staged.split(sep).join('/')}"`, 'exit 1', ''].join('\n'), { mode: 0o755 });
+  const before = fixture.head();
+  const lockBefore = readFileSync(join(fixture.clone, LOCK_PATH), 'utf8');
+
+  const result = fixture.release('9.0.0');
+  assertRefused(fixture, result, /Nothing was kept: the branch is back at [0-9a-f]{12} with a clean tree/);
+  const written = readFileSync(staged, 'utf8').split('\n').filter(Boolean);
+  // The bundle is not listed: it is rebuilt from the same skills, so it can equal the committed one and stage nothing.
+  for (const path of [LOCK_PATH, 'packages/skills-cli/src/generated/version.ts', 'packages/skills-cli/package.json', 'packages/skills-cli/package-lock.json', 'docs/skills-package/RELEASE.md']) {
+    assert.ok(written.includes(path), `${path} was written and staged before the refusal`);
+  }
+  assert.equal(fixture.head(), before, 'no Release commit remains');
+  assert.equal(fixture.status(), '', 'the tree is clean again');
+  assert.equal(readFileSync(join(fixture.clone, LOCK_PATH), 'utf8'), lockBefore, 'the lock is the last release\'s again');
+  assert.equal(JSON.parse(readFileSync(join(fixture.clone, 'packages/skills-cli/package.json'), 'utf8')).version, JSON.parse(fixture.run(['show', 'HEAD:packages/skills-cli/package.json'])).version);
 });

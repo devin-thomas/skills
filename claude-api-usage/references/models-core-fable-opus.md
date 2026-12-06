@@ -172,12 +172,12 @@ Calibration after migration: Fable 5.2 turns can end before long tasks finish (l
 
 ## Deprecations
 
-Anthropic gives at least 60 days' notice before retiring a publicly released model. Dates below are from about-claude/model-deprecations.md; "not sooner than" is a floor, not a scheduled retirement. Status as of 2026-11-17.
+Anthropic gives at least 60 days' notice before retiring a publicly released model. Dates below are from about-claude/model-deprecations.md; "not sooner than" is a floor, not a scheduled retirement. Status as of 2026-12-06.
 
 | Model | Status |
 |---|---|
-| claude-sonnet-4-5-20250929 | Deprecated 2026-09-30, retirement 2026-11-30 (13 days away; replace with claude-sonnet-5-5) |
-| claude-opus-4-5-20251101 | Active, not sooner than 2026-11-24 (7 days away; no deprecation notice yet, but plan the move now) |
+| claude-sonnet-4-5-20250929 | Retired 2026-11-30 (deprecated 2026-09-30): requests on the Claude API return an error; replace with claude-sonnet-5-5 |
+| claude-opus-4-5-20251101 | Deprecated 2026-11-23, retirement 2027-01-22 (47 days away; replace with claude-opus-5-5) |
 | claude-haiku-4-5-20251001 | Active, not sooner than 2026-10-15: that floor has passed and no new date is listed; treat as retirable on 60 days' notice |
 | claude-opus-4-6 | Active, not sooner than 2027-02-05 |
 | claude-opus-4-8 | Active, not sooner than 2027-05-28 (fast mode removed 2026-11-30) |
@@ -187,11 +187,11 @@ Anthropic gives at least 60 days' notice before retiring a publicly released mod
 | claude-fable-5-2 | Active, not sooner than 2027-11-09 |
 | claude-mythos-preview | Deprecated 2026-06-09, retirement date to be announced |
 
-Already retired: Opus 4.1, Opus 4, Sonnet 4, Haiku 3/3.5, Sonnet 3.7. Audit use via Console > Usage > Export (CSV by API key and model).
+Already retired: Sonnet 4.5, Opus 4.1, Opus 4, Sonnet 4, Haiku 3/3.5, Sonnet 3.7. Audit use via Console > Usage > Export (CSV by API key and model).
 
 ## Pages where the qualifiers were checked
 
-The qualifiers above were checked against these pages on 2026-11-17:
+The qualifiers above were checked against these pages on 2026-12-06:
 - Haiku 5.5 tiered pricing and batch tiers: about-claude/pricing.md (price table, long-context pricing section).
 - 512-token minimum outside Bedrock: build-with-claude/prompt-caching.md.
 - Batch platform support and 300k header list: build-with-claude/batch-processing.md.

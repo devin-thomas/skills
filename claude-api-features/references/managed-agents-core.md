@@ -1,6 +1,6 @@
 # managed agents core: Claude API features
 
-Built from the Claude docs on 2026-11-17. Each card was checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
+Last checked against the live Claude docs pages on 2026-12-06: page paths, model lists, beta header names, platform statuses and the deprecation and fast-mode facts. Each card was first checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
 
 ## Feature index
 
@@ -45,7 +45,7 @@ Pass budget={"type":"limit","max_list_cost":{"amount":"125","currency":"USD"}} t
 
 ### Models
 
-Beta on every model; page lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. A budgeted create returns 400 (no list price available for the model) only if the session's agent, any agent in predefined_agents (subagents or workflows), or the advisor in the multiagent config uses a model with no public list price. If a budgeted session's usage later comes to include such a model, it can pause with budget_reached and budget changes are rejected until the budget is removed.
+Beta on every model; page lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. A budgeted create returns 400 (no list price available for the model) only if the session's agent, any agent in predefined_agents (subagents or workflows), or the advisor in the multiagent config uses a model with no public list price. If a budgeted session's usage later comes to include such a model, it can pause with budget_reached and budget changes are rejected until the budget is removed.
 
 ### Cost impact
 
@@ -134,9 +134,9 @@ Docs page: managed-agents/tools-web-restrictions (read by Sonnet (unstable featu
 
 ### Status and availability
 
-Managed Agents: Beta, requires beta header managed-agents-2026-04-01. Messages API: Available (same fields set directly on the web_search / web_fetch tool). Frontmatter platforms: Claude API stable; Claude Platform on AWS beta; Claude Models on Google Cloud (Anthropic managed) beta.
+Managed Agents: Beta, requires beta header managed-agents-2026-04-01. Messages API: Available (same fields set directly on the web_search / web_fetch tool). Frontmatter platforms: stable on Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed) and Microsoft Foundry.
 
-Claude API: stable. Claude Platform on AWS: beta. Claude Models on Google Cloud (Anthropic managed): beta. Managed Agents table: Beta on "All supported platforms". Bedrock, Foundry, ZDR/HIPAA: not stated in docs.
+Claude API: stable. Claude Platform on AWS: stable. Claude Models on Google Cloud (Anthropic managed): stable. Managed Agents table: Beta on "All supported platforms". Bedrock, ZDR/HIPAA: not stated in docs.
 
 ### What it does
 
@@ -148,7 +148,7 @@ In the agent toolset (type agent_toolset_20260401) add a configs entry {"name": 
 
 ### Models
 
-Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Availability table for Managed Agents says "All models".
+Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Availability table for Managed Agents says "All models".
 
 ### Cost impact
 
@@ -247,9 +247,9 @@ Docs page: managed-agents/agent-setup (read by Sonnet (unstable feature), checke
 
 ### Status and availability
 
-beta. Header managed-agents-2026-04-01 required. Beta on Claude API, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed); no platform differences stated.
+beta. Header managed-agents-2026-04-01 required. Beta on Claude API, Amazon Bedrock, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed); no platform differences stated. Managed Agents on Amazon Bedrock is operated and billed by AWS (page: managed-agents/amazon-bedrock).
 
-Claude API: beta. Claude Platform on AWS: beta. Claude Models on Google Cloud (Anthropic managed): beta. Bedrock, Vertex, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents). HIPAA: not eligible. Endpoints: /v1/agents, /v1/sessions, /v1/environments.
+Claude API: beta. Amazon Bedrock: beta. Claude Platform on AWS: beta. Claude Models on Google Cloud (Anthropic managed): beta. Vertex, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents). HIPAA: not eligible. Endpoints: /v1/agents, /v1/sessions, /v1/environments.
 
 ### What it does
 
@@ -261,7 +261,7 @@ client.beta.agents.create(name=..., model=..., system=..., tools=[{"type": "agen
 
 ### Models
 
-claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Page says "Claude 4.5 and later models are supported" and "beta on every model".
+claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Page says "Claude 4.5 and later models are supported" and "beta on every model".
 
 ### Cost impact
 
@@ -347,9 +347,9 @@ Docs page: managed-agents/tools (read by Sonnet (unstable feature), checked by 3
 
 ### Status and availability
 
-beta. Required beta header: managed-agents-2026-04-01. Claude API and Claude Platform on AWS are both beta (page lists no other platforms).
+beta. Required beta header: managed-agents-2026-04-01. Claude API, Amazon Bedrock and Claude Platform on AWS are beta (page lists no other platforms). On Amazon Bedrock the web fetch and web search tools are not available.
 
-Claude API: beta. Claude Platform on AWS: beta. Bedrock, Vertex/Google Cloud, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents; sessions are stateful, transcripts persist until you delete them). HIPAA: not eligible (all Managed Agents sub-features). Endpoints: /v1/agents, /v1/sessions, /v1/environments.
+Claude API: beta. Amazon Bedrock: beta (no web fetch or web search tools). Claude Platform on AWS: beta. Vertex/Google Cloud, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents; sessions are stateful, transcripts persist until you delete them). HIPAA: not eligible (all Managed Agents sub-features). Endpoints: /v1/agents, /v1/sessions, /v1/environments.
 
 ### What it does
 
@@ -361,7 +361,7 @@ In agent tools: {"type": "agent_toolset_20260401"} (all 8 tools on by default). 
 
 ### Models
 
-claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Page says "beta on every model".
+claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Page says "beta on every model".
 
 ### Cost impact
 
@@ -448,7 +448,7 @@ client.beta.environments.create(name=..., config={"type": "cloud", "networking":
 
 ### Models
 
-Beta on every model ("All models"). Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Beta on every model ("All models"). Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -547,7 +547,7 @@ Open https://platform.claude.com/workspaces/default/agent-quickstart/ in the Con
 
 ### Models
 
-"Beta on every model." Supported list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929
+"Beta on every model." Supported list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101
 
 ### Cost impact
 
@@ -619,7 +619,7 @@ Session `resources=[{"type":"github_repository","url":"https://github.com/<owner
 
 ### Models
 
-Beta on every model; listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Beta on every model; listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -694,9 +694,9 @@ Docs page: managed-agents/memory (read by Sonnet (unstable feature), checked by 
 
 ### Status and availability
 
-beta. Required beta header on memory store calls: `agent-memory-2026-07-22`. Session endpoints (including attaching a store) still use `managed-agents-2026-04-01`. Beta on Claude API, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed); no GA date stated in docs.
+beta. Required beta header on memory store calls: `agent-memory-2026-07-22`. Session endpoints (including attaching a store) still use `managed-agents-2026-04-01`. Beta on Claude API, Amazon Bedrock, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed); no GA date stated in docs. On Amazon Bedrock memory store requests use `managed-agents-2026-04-01`, not `agent-memory-2026-07-22`, and the agent reaches a store through memory tools the service runs, not a directory mounted in the sandbox.
 
-Claude API: beta. Claude Platform on AWS: beta, but sessions on self-hosted environments can't attach memory stores. Claude Models on Google Cloud (Anthropic managed): beta, memory stores not supported for sessions on self-hosted environments. Bedrock, Vertex, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents). HIPAA: not eligible. Self-hosted sandboxes on Claude API: supported (memory_store resources only), via a synced local copy rather than a live mount.
+Claude API: beta. Amazon Bedrock: beta. Claude Platform on AWS: beta, but sessions on self-hosted environments can't attach memory stores. Claude Models on Google Cloud (Anthropic managed): beta, memory stores not supported for sessions on self-hosted environments. Vertex, Foundry: not stated in docs. ZDR: not eligible (except self-hosted Managed Agents). HIPAA: not eligible. Self-hosted sandboxes on Claude API: supported (memory_store resources only), via a synced local copy rather than a live mount.
 
 ### What it does
 
@@ -708,7 +708,7 @@ Create a store (client.beta.memory_stores.create(name=..., description=...)), th
 
 ### Models
 
-Listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Page also says "beta on every model".
+Listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Page also says "beta on every model".
 
 ### Cost impact
 
@@ -798,9 +798,9 @@ Docs page: managed-agents/permission-policies (read by Sonnet (unstable feature)
 
 ### Status and availability
 
-beta; required beta header managed-agents-2026-04-01. Beta on Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed); no differences stated. Bedrock/Foundry not listed.
+beta; required beta header managed-agents-2026-04-01. Beta on Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed); no differences stated. Foundry not listed.
 
-Claude API: beta. Claude Platform on AWS: beta. Claude Models on Google Cloud (Anthropic managed): beta. ZDR: not eligible (except self-hosted Managed Agents; session transcripts persist until deleted). HIPAA: not eligible. Endpoints: /v1/agents, /v1/sessions, /v1/environments.
+Claude API: beta. Amazon Bedrock: beta. Claude Platform on AWS: beta. Claude Models on Google Cloud (Anthropic managed): beta. ZDR: not eligible (except self-hosted Managed Agents; session transcripts persist until deleted). HIPAA: not eligible. Endpoints: /v1/agents, /v1/sessions, /v1/environments.
 
 ### What it does
 
@@ -812,7 +812,7 @@ Set permission_policy: {"type": "always_allow" | "always_ask" | "auto"} in tools
 
 ### Models
 
-Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929 ("beta on every model").
+Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101 ("beta on every model").
 
 ### Cost impact
 
@@ -980,7 +980,7 @@ Create an environment with `config={"type": "self_hosted"}` (Python: `client.bet
 
 ### Models
 
-Every Claude model available in Managed Agents ("beta on every model"). Model is configured on the agent, not the environment. Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Every Claude model available in Managed Agents ("beta on every model"). Model is configured on the agent, not the environment. Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -1068,7 +1068,7 @@ Run `ant beta:worker poll --workdir /workspace` (CLI), or the SDK `EnvironmentWo
 
 ### Models
 
-Page says "beta on every model"; frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Page says "beta on every model"; frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -1162,7 +1162,7 @@ Always on for Managed Agents (Availability: Always on). Console: platform.claude
 
 ### Models
 
-Beta on every model; supported list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929
+Beta on every model; supported list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101
 
 ### Cost impact
 
@@ -1265,7 +1265,7 @@ client.beta.vaults.create(display_name=...), then client.beta.vaults.credentials
 
 ### Models
 
-Page says "Vaults are in beta on every model." Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Page says "Vaults are in beta on every model." Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 

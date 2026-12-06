@@ -154,10 +154,14 @@ for pid, files in sorted(id_files.items()):
 
 if catalog is not None:
     for pid, (label, data) in sorted(pointers.items()):
-        # A retired id stays in the catalog until the release that removes it, so a pointer
-        # of the same name is allowed only while the id is on the retired list.
-        if pid in catalog_ids and pid not in retired_by_id:
+        # A retired id is not a catalog skill, so a pointer may carry its name (perfect-playlist);
+        # a pointer may never take the id of a skill the catalog still lists.
+        if pid in catalog_ids:
             err(f'{label}: pointer id equals catalog skill id "{pid}"; a pointer entry may not reuse a catalog skill id')
+
+    for rid in sorted(retired_by_id):
+        if rid in catalog_ids:
+            err(f'manifest/catalog.json: retired id "{rid}" is still a catalog skill; a retired id leaves "skills"')
 
     claims = {}  # retired id -> pointer ids that list it in replaces
     for pid, (label, data) in sorted(pointers.items()):

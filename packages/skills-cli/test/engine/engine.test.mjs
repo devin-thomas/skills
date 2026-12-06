@@ -30,6 +30,7 @@ function fixture() {
       writeFile: async (path, bytes) => files.set(path, Uint8Array.from(bytes)),
       mkdir: async () => {},
       remove: async (path) => { files.delete(path); },
+      removeEmptyDirectory: async () => false,
     },
     state: { load: async (key) => states.get(key), save: async (key, state) => { states.set(key, structuredClone(state)); } },
     lock: { withLock: async (_key, action) => action() },
@@ -354,4 +355,34 @@ test('add carries an installed retired root through untouched and refuses to req
   assert.equal(files.has(path('surface-sweep-showcase')), true);
   assert.ok(result.state.skills['execute-task-cycles']);
   await assert.rejects(installSkills({ ...withAfter, requestedIds: ['surface-sweep-showcase'] }, ports), /Retired skill cannot be installed/);
+});
+
+test('after removals the engine asks for each emptied folder, innermost first, and never above the skill folder', async () => {
+  const { withBefore, withAfter, ports, files } = retiredEngineFixture();
+  const root = resolve(withBefore.target.installDir);
+  // A skill with a nested file, installed by hand-written receipts so the folders are deeper than the fixture's.
+  const deep = join(root, 'surface-sweep-showcase', 'references', 'extra', 'note.md');
+  await installSkills({ ...withBefore, requestedIds: ['surface-sweep-showcase'] }, ports);
+  files.set(deep, Buffer.from('x'));
+  const state = await ports.state.load(withBefore.stateKey);
+  state.skills['surface-sweep-showcase'].files[deep] = { sha256: digest(Buffer.from('x')), executable: false };
+  await ports.state.save(withBefore.stateKey, state);
+
+  const asked = [];
+  ports.fs.removeEmptyDirectory = async (path) => { asked.push(path); return true; };
+  await updateSkills({ ...withAfter, requestedIds: [] }, ports);
+  assert.deepEqual(asked, [
+    join(root, 'surface-sweep-showcase', 'references', 'extra'),
+    join(root, 'surface-sweep-showcase', 'references'),
+    join(root, 'surface-sweep-showcase'),
+    join(root, 'surface-sweep'),
+  ].sort((left, right) => right.length - left.length));
+  assert.ok(asked.every((path) => path.startsWith(`${root}${sep}`) && path !== root), 'the install directory itself is never asked about');
+
+  const removed = retiredEngineFixture();
+  await installSkills({ ...removed.withBefore, requestedIds: ['surface-sweep-showcase'] }, removed.ports);
+  const folders = [];
+  removed.ports.fs.removeEmptyDirectory = async (path) => { folders.push(path); return true; };
+  await removeSkills({ ...removed.withBefore, requestedIds: ['surface-sweep-showcase'] }, removed.ports);
+  assert.ok(folders.includes(join(resolve(removed.withBefore.target.installDir), 'surface-sweep-showcase')));
 });

@@ -1,67 +1,67 @@
 {
   "schemaVersion": 1,
   "skillName": "claude-api-features",
-  "skillBlobSha": "a847d1a9bc64f0db2c4f1c850e4f9e7951714b23",
+  "skillBlobSha": "6b5b4bd294851466c35474b68ce208063734c111",
   "auditComplete": true,
   "resources": [
     {
       "key": "index",
       "path": "references/INDEX.md",
-      "gitBlobSha": "b7152376665dbf81cfa9f741f6d42e5ff80467f3",
+      "gitBlobSha": "596be75c8fbc9f8a08e15e868e15f836edd66565",
       "required": "optional"
     },
     {
       "key": "caching-and-context",
       "path": "references/caching-and-context.md",
-      "gitBlobSha": "61646441c3ac2e9ad9a92c10a9925c234402c4f9",
+      "gitBlobSha": "e6d1af724262499d02f0da75b1fb7a5b18539434",
       "required": "optional"
     },
     {
       "key": "inputs-and-outputs",
       "path": "references/inputs-and-outputs.md",
-      "gitBlobSha": "241edf73c72f0d6bec0b59298661b0a09c6556b7",
+      "gitBlobSha": "040b9717a466c1f71d33ee0276e842484ab6c798",
       "required": "optional"
     },
     {
       "key": "managed-agents-core",
       "path": "references/managed-agents-core.md",
-      "gitBlobSha": "f004947537a0c4e0687007403f29ac4fe0d3d1e6",
+      "gitBlobSha": "ac9cf0326a156c8c547f2ec7be4782f0df824648",
       "required": "optional"
     },
     {
       "key": "managed-agents-orchestration",
       "path": "references/managed-agents-orchestration.md",
-      "gitBlobSha": "df55a6c22378811591b4057b700b064f22a7bf10",
+      "gitBlobSha": "2b5b7944f73265a202143c43f36830b736cb11f8",
       "required": "optional"
     },
     {
       "key": "reliability-skills-sdk",
       "path": "references/reliability-skills-sdk.md",
-      "gitBlobSha": "0f13f85ef37c00359deb5998e778ea8a16406339",
+      "gitBlobSha": "fd4c5fa05f8d7d1819830b71669854000c2db7ea",
       "required": "optional"
     },
     {
       "key": "thinking-effort-cost",
       "path": "references/thinking-effort-cost.md",
-      "gitBlobSha": "16d5606524c1790b9e021ff1faf6501493417c91",
+      "gitBlobSha": "8c76038b5a4eba7a034d7f820ca398a3d5af9380",
       "required": "optional"
     },
     {
       "key": "tools-client",
       "path": "references/tools-client.md",
-      "gitBlobSha": "ce7ba90dbee881ee62e0a5185c58976218b55729",
+      "gitBlobSha": "0d7c8d14628c6803a20538e3c3f07e56f2710f52",
       "required": "optional"
     },
     {
       "key": "tools-server-and-mcp",
       "path": "references/tools-server-and-mcp.md",
-      "gitBlobSha": "299dc963de06d849367a29cd61bd8891f6a06359",
+      "gitBlobSha": "3ed4551bdab4cf9a4a3dd42a057bb5ba4e0e6549",
       "required": "optional"
     },
     {
       "key": "check-doc",
       "path": "scripts/check_doc.py",
-      "gitBlobSha": "3b38e6d0f727493acf56f8fabd0a59322f46a2db",
+      "gitBlobSha": "c51003b535862c9c37b6bbe171789867c765bbc4",
       "required": "optional"
     },
     {

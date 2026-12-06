@@ -65,7 +65,7 @@ Per MTok (Sonnet 5.5 column is the doc table; multipliers derived):
 - Minimum cacheable prompt is 512 tokens on Sonnet 5.5 and Haiku 5.5. Earlier: Sonnet 5, 4.6, 4.5 = 1,024; Haiku 4.5 = 4,096. Prompts that previously were too short now qualify.
   - Qualifier 1: the full per-model list is on the prompt-caching page and applies to the Claude API, Claude Platform on AWS, Google-managed Google Cloud and Microsoft Foundry. On Amazon Bedrock (`bedrock-mantle`) the page points to the AWS Bedrock prompt caching documentation, so check AWS for minimums there.
   - Qualifier 2: caching is opt-in via `cache_control`. A prompt under the minimum is processed uncached silently, with no error.
-  - Sonnet 4.5 is marked deprecated.
+  - Sonnet 4.5 is retired on the Claude API (2026-11-30).
 - Break-even: write costs 1.25x (5m) or 2x (1h) input; reads cost 0.05x on Sonnet 5.5. Restructure so the large static prefix comes first.
 - Keep conversations append-only (see "Thinking blocks"); editing history or tools invalidates thinking blocks and hurts hit rate.
 

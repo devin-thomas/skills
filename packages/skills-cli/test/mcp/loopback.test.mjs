@@ -99,3 +99,22 @@ test('loopback MCP answers show for a retired id with its pointer entry, and sti
   const unknown = await call(12, 'no-such-skill');
   assert.ok(unknown.result?.isError || unknown.error, JSON.stringify(unknown));
 });
+
+test('loopback MCP list names the catalog skills, then the products that ship their own, like the command line', async (t) => {
+  const server = await startLoopbackMcpServer();
+  t.after(() => server.close());
+  const listed = await jsonFrom(await post(server.url, { jsonrpc: '2.0', id: 20, method: 'tools/list', params: {} }, '2025-11-25'));
+  const tool = listed.result.tools.find((candidate) => candidate.name.includes('catalog.list')).name;
+  const called = await jsonFrom(await post(server.url, { jsonrpc: '2.0', id: 21, method: 'tools/call', params: { name: tool, arguments: {} } }, '2025-11-25'));
+  assert.ok(!called.result.isError, JSON.stringify(called));
+  const entries = JSON.parse(called.result.content[0].text).result;
+  const skills = entries.filter(({ kind }) => kind === 'skill');
+  const pointers = entries.filter(({ kind }) => kind === 'pointer');
+  assert.equal(skills.length + pointers.length, entries.length, 'every entry says what it is');
+  assert.deepEqual(skills.map(({ id }) => id), catalogBundle.manifest.skills.map(({ id }) => id));
+  assert.deepEqual(entries.map(({ kind }) => kind), [...skills, ...pointers].map(({ kind }) => kind), 'skills come first');
+  assert.deepEqual(pointers.map(({ id, title, install, replaces }) => ({ id, title, install, replaces })),
+    catalogBundle.pointers.map((pointer) => ({ id: pointer.id, title: pointer.title, install: pointer.install[0].text, replaces: pointer.replaces })));
+  assert.ok(pointers.length >= 5);
+  assert.ok(pointers.some(({ id, replaces }) => id === 'perfect-playlist' && replaces.includes('perfect-playlist')));
+});

@@ -4,8 +4,8 @@
 
 - One formula that turns a response `usage` object into USD, with each term mapped to a usage field.
 - Modifiers: cache writes (5m, 1h), cache reads (per-model), Haiku 5.5 length tier, Batch, fast mode, `inference_geo` residency, tokenizer change on migration, thinking tokens, `usage.iterations`.
-- Worked examples, with arithmetic recomputed in Python (`python -I`) on 2026-11-17.
-- Rates live in `prices.json` (same folder), as of 2026-11-17. Anything not stated in the docs is marked.
+- Worked examples, with arithmetic recomputed in Python (`python -I`) on 2026-12-06.
+- Rates live in `prices.json` (same folder), as of 2026-12-06. Anything not stated in the docs is marked.
 
 ## Usage fields to cost terms
 
@@ -43,7 +43,7 @@ cost = base * batch_mult * fast_mult * geo_mult
 - `fast_mult` = 2 when `speed` is `"fast"`, else 1. The pricing page lists fast-mode input and output prices rather than a multiplier; every listed row is exactly 2x standard (derived). Cache multipliers apply on top of fast pricing.
 - `geo_mult` = 1.1 when `inference_geo` is `"us"`, else 1. It applies to every category: input, output, cache writes, cache reads.
 - Batch, cache and residency multipliers stack. The Batch table lists only base input and output, so a cache write or read inside Batch is the product (for example, Sonnet 5.5 Batch 5m write = 2 x 1.25 x 0.5 = $1.25). This is the pricing page's stacking statement applied by arithmetic; the page gives no Batch cache-write table.
-- Applicability: fast mode is not available with Batch or with a Priority Tier commitment. `inference_geo` is for Claude 4.6 and later; earlier models (Opus 4.5, Sonnet 4.5, Haiku 4.5) return 400 if the parameter is sent. Fast mode exists only on Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5 (research preview) and Opus 4.8 (deprecated).
+- Applicability: fast mode is not available with Batch or with a Priority Tier commitment. `inference_geo` is for Claude 4.6 and later; earlier models (Opus 4.5, Sonnet 4.5, Haiku 4.5) return 400 if the parameter is sent. Fast mode exists only on Fable 5.2, Mythos 5.2, Opus 5.5, and Opus 5 (research preview).
 
 ### Haiku 5.5 length tier
 

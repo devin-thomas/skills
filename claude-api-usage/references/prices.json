@@ -1,7 +1,7 @@
 {
   "unit": "USD per million tokens",
   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-  "as_of": "2026-11-17",
+  "as_of": "2026-12-06",
   "extra_sources": [
     "https://platform.claude.com/docs/en/about-claude/model-deprecations",
     "https://platform.claude.com/docs/en/models/overview",
@@ -245,11 +245,8 @@
       "min_cacheable_tokens": 1024,
       "status": "active",
       "retirement": "not sooner than 2027-05-28",
-      "fast_mode": {
-        "input": 10,
-        "output": 50
-      },
-      "notes": "Fast mode deprecated; removal 2026-11-30."
+      "fast_mode": null,
+      "notes": "Fast mode was removed on 2026-11-30: speed \"fast\" returns an error. The model itself stays available."
     },
     {
       "id": "claude-opus-4-7",
@@ -303,10 +300,10 @@
       "tokenizer": "old",
       "supports_inference_geo": false,
       "min_cacheable_tokens": 4096,
-      "status": "active",
-      "retirement": "not sooner than 2026-11-24",
+      "status": "deprecated",
+      "retirement": "2027-01-22",
       "fast_mode": null,
-      "notes": "Alias claude-opus-4-5 also works. Retirement floor is within 30 days of 2026-11-17; no retirement notice is listed."
+      "notes": "Alias claude-opus-4-5 also works. Deprecated 2026-11-23; retires on the Claude API 2027-01-22 (replacement claude-opus-5-5)."
     },
     {
       "id": "claude-sonnet-5-5",
@@ -379,10 +376,10 @@
       "tokenizer": "old",
       "supports_inference_geo": false,
       "min_cacheable_tokens": 1024,
-      "status": "deprecated",
+      "status": "retired",
       "retirement": "2026-11-30",
       "fast_mode": null,
-      "notes": "Deprecated; retires on the Claude API 2026-11-30. Alias claude-sonnet-4-5 also works."
+      "notes": "Retired on the Claude API 2026-11-30: requests return an error, alias claude-sonnet-4-5 included. The pricing page marks it \"retired, except on Amazon Bedrock (bedrock-runtime)\". Kept to price old usage logs and Bedrock use."
     },
     {
       "id": "claude-haiku-5-5",

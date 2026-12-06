@@ -120,10 +120,17 @@ class RealCatalogTest(unittest.TestCase):
         self.assertEqual(retired['perfect-playlist'], {'id': 'perfect-playlist', 'retiredIn': '2.0.0', 'pointer': 'perfect-playlist'})
         self.assertEqual(retired['vidchopper-cli'], {'id': 'vidchopper-cli', 'retiredIn': '2.0.0', 'pointer': 'vidchopper'})
 
-    def test_catalog_still_lists_the_retired_skills_until_the_release_that_removes_them(self):
+    def test_catalog_lists_none_of_the_retired_skills(self):
         catalog = load(ROOT / 'manifest' / 'catalog.json')
         catalog_ids = {s['id'] for s in catalog['skills']}
-        self.assertTrue({'perfect-playlist', 'vidchopper-cli'} <= catalog_ids)
+        self.assertEqual(catalog_ids & {'perfect-playlist', 'vidchopper-cli'}, set())
+
+    def test_no_skill_folder_or_policy_entry_is_left_for_a_retired_skill(self):
+        catalog = load(ROOT / 'manifest' / 'catalog.json')
+        policy = load(ROOT / 'distribution' / 'source-policy.json')
+        for entry in catalog['retired']:
+            self.assertFalse((ROOT / entry['id']).exists(), f'{entry["id"]}/ is still a folder')
+            self.assertNotIn(entry['id'], policy['external'])
 
     def test_pointers_folder_has_the_five_entries_and_only_json(self):
         files = sorted(p.name for p in (ROOT / 'pointers').iterdir())
@@ -226,8 +233,21 @@ class SeededFaultTest(ValidatorTestCase):
 
 
 class RuleTest(ValidatorTestCase):
-    def test_pointer_id_equal_to_a_retired_catalog_id_is_allowed_until_the_release(self):
-        self.assertIn('PASS', self.assertPasses())  # perfect-playlist is both
+    def test_pointer_id_equal_to_a_retired_id_is_allowed(self):
+        self.assertIn('PASS', self.assertPasses())  # perfect-playlist is both a pointer id and a retired id
+
+    def test_retired_id_that_is_still_a_catalog_skill_fails(self):
+        def change(c):
+            skill = dict(c['skills'][0])
+            skill['id'] = 'perfect-playlist'
+            skill['relatedSkills'] = []
+            skill['prerequisites'] = []
+            skill['category'] = 'specialized'
+            skill['order'] = 99
+            c['skills'].append(skill)
+        self.fx.edit_catalog(change)
+        self.assertFails('retired id "perfect-playlist" is still a catalog skill')
+        self.assertFails('pointer id equals catalog skill id "perfect-playlist"')
 
     def test_pointer_id_equal_to_a_non_retired_catalog_id_fails_even_with_a_replaces_list(self):
         self.fx.edit_pointer('perfect-playlist', lambda p: p.update(id='surface-sweep'))

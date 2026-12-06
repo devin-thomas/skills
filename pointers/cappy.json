@@ -16,12 +16,12 @@
   "install": [
     {
       "kind": "npm",
-      "text": "npm install --global @uppercut-labs/cappy",
-      "url": "https://github.com/uppercut-labs/cappy#using-the-cli"
+      "text": "npm install --save-dev @uppercut-labs/cappy",
+      "url": "https://docs.uppercut-labs.com/cappy/"
     },
     {
       "kind": "repository",
-      "text": "Copy .agents/skills/cappy into your agent's skills folder, or point your agent at node_modules/@uppercut-labs/cappy/.agents/skills/cappy/SKILL.md after installing the package",
+      "text": "Copy .agents/skills/cappy into your agent’s skills folder, or point your agent at node_modules/@uppercut-labs/cappy/.agents/skills/cappy/SKILL.md after installing the package",
       "url": "https://github.com/uppercut-labs/cappy/blob/main/.agents/skills/cappy/README.md"
     }
   ],

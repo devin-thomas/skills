@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 1,
+  "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
+  "package": "@uppercut-labs/skills",
+  "packageVersion": "2.0.0",
+  "skills": {
+    "agent-cli": {
+      "version": "1.2.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "agent-cli/"
+      },
+      "tree": "18ec4ae52ba6d4f786c520e55cee32e6fdac81f1",
+      "files": {
+        "SKILL.md": "8dcb7f1e0426151a9f97625aa6e965fcf18f8022",
+        "agents/openai.yaml": "4ceb0a0140bbf5078ae26655a3aec1962b1ca5a5",
+        "dvn.json": "4a784a38de50cc37e05d1dfe0a6edaa47b857b05",
+        "references/antigravity.md": "caca1f440c8e7707d4559168921cc3f245b5b11a",
+        "references/claude.md": "d8387b180193bf4597af63f0617961171490c566",
+        "references/codex.md": "f8272f6833d911c74fd35fa4eda5cedcb13f4b33",
+        "references/coding-artifacts.md": "5aa78ad8e81d13e241eafe4f13dcaca148b4449a",
+        "references/grok-build.md": "a3ab23f26059fd0781075650b0ad76d3890af81e",
+        "references/process-control.md": "4f5b954b71a8342706f5c35acc9ba173c15c661e",
+        "references/usage.md": "202b6013faadf428d244b7d3832c92c0c002274d",
+        "references/verification.md": "1f4d033ef78ca923a8ab29ae0ea05d07e57b7ccb"
+      }
+    },
+    "agent-prompt": {
+      "version": "1.1.1",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "agent-prompt/"
+      },
+      "tree": "b0e3e495a84a48a63ab5806e0f002c7984b19325",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "effc1cfa2cf123d599f47afe67263b4d273da3b1",
+        "agents/openai.yaml": "5fc9e4b54f0a78cc75e6270aaca29e2aa2e6f691",
+        "assets/agent-prompt.css": "50733b6d426404b0242c201a2f871eafe9188f68",
+        "dvn.json": "2884a765ff956db6da39c461d4eb55d0133cc2ec",
+        "references/contract.md": "868dee5d93d606b095962a8cf03e20d4cf836904",
+        "references/default-appearance.md": "0acc2d2613ce3eef9e7076318d565e6f7a9c8d20",
+        "references/formats.md": "36046e41e48faf19e5997f0639d208f353a06d37",
+        "references/observed-patterns.md": "a9f35b54f4b2b838176b7ad15fa3a9bd5d529abc"
+      }
+    },
+    "better-ui": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "better-ui/"
+      },
+      "tree": "d797b766ffd34bc59a0e23af8252a2f53d614c22",
+      "files": {
+        "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
+        "NOTICE.md": "3aa35d6c43b698c63b29e223116fb1c11f768bd4",
+        "SKILL.md": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1",
+        "agents/openai.yaml": "e3a8214d7d3047fc5540277e909984f62fc2b589",
+        "dvn.json": "f437726be8fe24d9baba8a484f218add129171c9",
+        "references/component-contracts.md": "7d1a688295220b424bd6eae69f2ee6c0830775df",
+        "references/component-foundations.md": "76be52f26309f22542a6e840d5245e8bd06cee88",
+        "references/component-patterns.md": "8e41b4ed6247827e076abb85915c4baf30e1eb9b",
+        "references/interface-guidelines.md": "1e657d7952361b59cc016dacc9764ff7b1809350",
+        "references/library-selection-evidence.md": "6024e146dbfb9f4f5f67d1b7042a23b06d0c2cce",
+        "references/library-selection-tooling.md": "3a5d236272be34413a0ab37001e875e0813b1e86",
+        "references/library-selection.md": "8a39b6184246cb83ed68345c57f5871c01298b69",
+        "references/polish-review-evidence.md": "c0ec4ea7f51b94a97e3ee50411ad8f788981525c",
+        "references/polish-review-prompts.md": "8b487b9abed7e7f7b52752dea531ea90abb6432d",
+        "references/polish-review.md": "55e45d969aedd83b1e999d4ef527201e6f62d80f",
+        "scripts/better_ui_gate.py": "abf8ee61ec5874fa1b2768500df506fd722a71dd",
+        "scripts/browser_verify.mjs": "a4e65d5a0a889344d792322b1036bc7c6c5dda1d",
+        "scripts/browser_verify_plan.py": "24d43e583d3d635441b338bdec280e28dce298d3",
+        "scripts/component_check.mjs": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce",
+        "scripts/guidelines_check.mjs": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d",
+        "scripts/polish_audit.py": "f55a48280c609c2ffe9a9b6a0e4bccca6795ed41",
+        "scripts/polish_check.mjs": "97f6c10566f13273a239bb6ba88dbbeb429d6815",
+        "scripts/polish_probe.mjs": "27b1e5a45cc5360eaccc0d605eb4e229c3cf13b7",
+        "scripts/ui_library_audit.py": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0",
+        "tests/component_selftest.mjs": "192ce6afdd2032b01de6f2c0fe8ae86fd86ea0a5",
+        "tests/fixtures/components/bad.html": "f1ac8cd83bfbeadf3b1155f74ee436243fde2f1a",
+        "tests/fixtures/components/destructive-cases.json": "e6e2f2c4fe6c9589d20410b31127e29128581bdb",
+        "tests/fixtures/components/destructive-signals.html": "3dedbf0aa5620693818a8645eac29f3847562307",
+        "tests/fixtures/components/expected-bad.json": "161933dea9245d0fbc2ed941649bf96b8c26e2ed",
+        "tests/fixtures/components/good.html": "cfc97c0fbac0de07677216582d4de602bbda3dd6",
+        "tests/fixtures/guidelines/bad.html": "f45f7325b64196b2ce22602f6db744711a2a38a3",
+        "tests/fixtures/guidelines/expected-bad.json": "68c4ebed013efbb5a39e39c59518002d04e35b86",
+        "tests/fixtures/guidelines/good.html": "469eef768950a1ede2f5423dff3aeb809b89262e",
+        "tests/guidelines_selftest.mjs": "336b553bf0121c0a3a894173dff4f81a5ac1ab23"
+      }
+    },
+    "branded-sign-in": {
+      "version": "1.2.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "branded-sign-in/"
+      },
+      "tree": "ae4e470500d2ae16c793128a528c5e8fa2f4ebb6",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "05f7ffb3c15ef0b67fc2276a86c872a3830323a1",
+        "agents/openai.yaml": "3e4e3772a830c7802664e19608d63d7615f33af2",
+        "dvn.json": "1e10747eb2fc8c4db647ffd65e84cc1d950e4228",
+        "references/authorization-screens.md": "940956c0cd22db5fa2d00df180adcb1e98cb2b8b"
+      }
+    },
+    "browser-verification": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "browser-verification/"
+      },
+      "tree": "a17bc45def9e4042493d2b0ce89ba73833c99611",
+      "files": {
+        "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
+        "SKILL.md": "f4a607dd1a89a3828a6f928efb84aedb9bf0d2a8",
+        "dvn.json": "f0c68ac47cc42719857f408e5560667f2f5cbb27"
+      }
+    },
+    "claude-api-features": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "claude-api-features/"
+      },
+      "tree": "ab23592a1de52e68777aa0f1a68df99cb348a106",
+      "files": {
+        "SKILL.md": "6b5b4bd294851466c35474b68ce208063734c111",
+        "dvn.json": "f0ef7350e5f42acde2ee8281d179f7e759770bec",
+        "references/INDEX.md": "596be75c8fbc9f8a08e15e868e15f836edd66565",
+        "references/caching-and-context.md": "e6d1af724262499d02f0da75b1fb7a5b18539434",
+        "references/inputs-and-outputs.md": "040b9717a466c1f71d33ee0276e842484ab6c798",
+        "references/managed-agents-core.md": "ac9cf0326a156c8c547f2ec7be4782f0df824648",
+        "references/managed-agents-orchestration.md": "2b5b7944f73265a202143c43f36830b736cb11f8",
+        "references/reliability-skills-sdk.md": "fd4c5fa05f8d7d1819830b71669854000c2db7ea",
+        "references/thinking-effort-cost.md": "8c76038b5a4eba7a034d7f820ca398a3d5af9380",
+        "references/tools-client.md": "0d7c8d14628c6803a20538e3c3f07e56f2710f52",
+        "references/tools-server-and-mcp.md": "3ed4551bdab4cf9a4a3dd42a057bb5ba4e0e6549",
+        "scripts/check_doc.py": "c51003b535862c9c37b6bbe171789867c765bbc4",
+        "scripts/feature_lookup.py": "e2bf98122a320468f710cd6d22730a55dfec8144"
+      }
+    },
+    "claude-api-usage": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "claude-api-usage/"
+      },
+      "tree": "29f21ea2bab3ba86e1f7bf42e1a7f2406aef0aec",
+      "files": {
+        "SKILL.md": "7b29f6fc155d883ef76adde71a948035fd7ab114",
+        "dvn.json": "79350502937dd1efe08d5b16b098260eda074464",
+        "references/batch-api-and-token-count.md": "c7cc6f94da4574600c0f01fc9370abeedfedada9",
+        "references/caching-adjacent.md": "c02e80cd6b7a4ce6c7a0b74ed7a9d389a38e1c9a",
+        "references/caching-core.md": "bdb9494ea456464d92f75e5c6bba8a5a92936875",
+        "references/context-management.md": "3df39b5c0f408962b7a52b3e804f2f0929161932",
+        "references/cost-formula.md": "f2f762f139e152747b833c581bbc1e67d1bbac2d",
+        "references/cost-model-choice.md": "2a936e876af75ce4df90550533434d41314a0577",
+        "references/cost-pricing-batch-fast.md": "9af06f366c14551831930c8b6e4733080d8d9849",
+        "references/effort-budgets-advisor.md": "1f9896cebf5946789f7dbfb582b4fdbc1f97fb29",
+        "references/evals-and-use-cases.md": "35a05975810e0600d8f4b45dfbc5bd2e513382fb",
+        "references/inputs-files-vision-pdf.md": "c73623fabe4322f6d450be179ab422888fba1952",
+        "references/managed-agents-core.md": "6d70c6798c92126d866439626a52dfded0baa33e",
+        "references/managed-agents-events-ops.md": "af299ad942fe0b26f0596edba662dc791943938e",
+        "references/managed-agents-orchestration.md": "2a797ecc1067dd226f0f3ea9be00f96ed3a675a9",
+        "references/messages-streaming-structured.md": "d2a97a6f287e911020026eaaacce1d158310caf4",
+        "references/models-core-fable-opus.md": "4b4f4801c4b30c0e44a79ae44dd25503324deefa",
+        "references/models-sonnet-haiku.md": "270441baff9f2372f571630fe055328190587001",
+        "references/opentelemetry-profiles-webhooks.md": "aac8332e79946d8ce94643c0f97afdfe7cf1e9ae",
+        "references/ops-limits-errors.md": "ef3d1c58b1c0330552bdb1817e67aa9ba52e75f7",
+        "references/prices.json": "ee1057fd82f2713b4bc8c53ce44627c1ed8b05b2",
+        "references/prompting.md": "84f41056a433981bc3a80faf990707b96452dbf0",
+        "references/retirement-planner.md": "6aba12fb2a4cb36eea70764f99f5939c4873bdc5",
+        "references/retries-and-errors.md": "200629ac4eb7a24686a6e24ee12ed864efe78dc2",
+        "references/sdks-cli-releases.md": "f9991edbd0f5df7a1077ab1f60ab895778c7a66f",
+        "references/skills-and-primer.md": "22bbcd6bd57346ff9828048486098f092572f466",
+        "references/stop-reasons-citations.md": "77d42e06ca69db997f9f43058ae9cebb06d38338",
+        "references/thinking.md": "e4484cc482970730feb1965a1d3ffc9d03def0d5",
+        "references/tool-use-core.md": "fe3e7fea6450307ceb7f912aefd9ab644419f295",
+        "references/tools-programmatic-search-memory.md": "1adf204915a14fe1d2670ec8592137929dc07396",
+        "references/tools-web-mcp-bash.md": "7215212f687ce397f196e8c548d436997aeebb14",
+        "references/usage-cost-rate-spend-apis.md": "3666646ed2b292f6b109fedcc6b5da22eb9fdc80",
+        "scripts/audit_repo.py": "69a339073afb8245ed98d5d0242a70713a4a7252",
+        "scripts/cache_probe.py": "e2d813cc82068e4ba0e59fe30abf3c58b4854dbd",
+        "scripts/check_doc.py": "c51003b535862c9c37b6bbe171789867c765bbc4",
+        "scripts/usage_summary.py": "a2c9a82dcb0a381df9f9abd8f520281c7b96f6a1"
+      }
+    },
+    "claude-artifact-workflows": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "claude-artifact-workflows/"
+      },
+      "tree": "574339a0191fb4513b76cc0bb9f68916d4b618d7",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "d1bdef56d4d6964d61ccbe032ed64da14277d0aa",
+        "agents/openai.yaml": "c89db7b4cf7bdfabf3b1e805b82be7fd6e4f6b53",
+        "assets/micro-tool-finder.html": "db121ad82f5501a209c9af1f4ba92e7178f79518",
+        "assets/review-board.html": "3a598814b9091fe49329ea3ffc51cefba724c8b7",
+        "assets/time-map.html": "10fc2ad6d0f0896b8cb553136f8fd3d77f841388",
+        "assets/triage-board.html": "43fff02ce954a44743a844d4f0d6498e14955205",
+        "assets/visual-handoff.html": "79a6369cbc2ce25d9242e8a8523da4fdb87b4e20",
+        "dvn.json": "3cd8afe5e1086e5b70a90fd3f2690d556b4eb0af",
+        "references/platform-constraints.md": "ca42685f6074d49e79d5c0b78541ce718fb4a31d",
+        "references/prompts.md": "df4d6a5202956cfc57545534183a489411bb1079",
+        "references/source-evidence.md": "c914738eddbde3ad7e420e400a6c14c2fb797229",
+        "scripts/artifact_lint.py": "e88c08dca21a73db856e29075c06d6aa85d87744",
+        "scripts/artifact_verify.mjs": "bb1242d71532aedad0c216d935550d71d5013b04",
+        "scripts/decisions_to_plan.py": "1084e677b2e9c47cd66a9649983ae062c3c4fae1",
+        "scripts/verify_plan.py": "7a5bf5574ffa287f85b5e0b87e2c51846e168fbb"
+      }
+    },
+    "claude-workflow-authoring": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "claude-workflow-authoring/"
+      },
+      "tree": "8d19ffc80d0641d1ca28d9b36be67f37df42d301",
+      "files": {
+        "SKILL.md": "eaf33660ce0cb2e3ff1cc8624f85ab62a8a2df96",
+        "dvn.json": "466c2571a11c853d5195530136baf8ede8fdc770",
+        "references/acceptance-gates.md": "7d2a16de36ff6d6697ad41f6b6e8f238f6eccd18",
+        "references/agent-contracts.md": "c26478ed5cdb8e38e76765983fc35a78003bb79d",
+        "references/worked-example.md": "c9810ee5221fd6b767795355c45f5c0622458eb8",
+        "scripts/lint_workflow.py": "889406c6e66788abe4c16746e56d6ab33f5cf964",
+        "scripts/validate_artifacts.py": "174fc263b4dd927344ac0d31d1b09108c5e27611",
+        "templates/artifact-manifest.example.json": "be818dbccfec83d8255f0f925c7a33ad10f04143",
+        "templates/requirement-ledger.csv": "e57f0e1348296f5520042b0e2f572bd1e0cef19b",
+        "tests/test_helpers.py": "20c12fe82edc915751bf4074d0ff5509507471d4"
+      }
+    },
+    "computer-setup": {
+      "version": "1.1.3",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "computer-setup/"
+      },
+      "tree": "f2e82890085c4cae09490043c232113cd023344b",
+      "files": {
+        "SKILL.md": "ae30ca8427349202827d43c0b72c58d4b82c273c",
+        "dvn.json": "0a44c38789883554c4b34da8f882736c52fec0db"
+      }
+    },
+    "credential-handoff": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "credential-handoff/"
+      },
+      "tree": "a3e2c3998dd2852803c51eea2f0b6c8240c70f70",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "ee969473a47ea391c0557c276e44203bb8c516b3",
+        "agents/openai.yaml": "efba9ac628d7690e3a120000535f5bd7fca1a514",
+        "dvn.json": "48a78dfd8dc7d27182facc192cb0165d276b2c94"
+      }
+    },
+    "desktop-app": {
+      "version": "1.0.1",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "desktop-app/"
+      },
+      "tree": "8bcf32c6e8f76c7b3588406b401f6d50aae030e8",
+      "files": {
+        "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
+        "SKILL.md": "e77bf4504b06f71c2aefdc4bdbe0ec3c09dd5165",
+        "agents/openai.yaml": "4210ea72d710ccf65b10d057007a4ebddae70cd7",
+        "dvn.json": "644fe2f37c5ef0b3d306881e76999b57d0719f1c",
+        "references/content-app.md": "7802cc615812d6f7649fc1ab403b3ea65604954d",
+        "references/data-architecture-evidence.md": "30fb5722464c91ad69c82ec89b460269dacf1a1d",
+        "references/data-architecture.md": "1db7cebc446203d78c0af4203ba6e11836ca55a8",
+        "references/macos.md": "0596c60d1f31450ff8aff43daa25154f884e9599",
+        "references/measurement.md": "d3265a99534abc610790ad95f73e641683a12dca",
+        "references/packaging.md": "f326b4a2f3295a35ba048367996ab235961b5a01",
+        "references/premium-bar.md": "b7e5f69f3cccbd2dc5f81682ebb52704ad625792",
+        "references/release-evidence.md": "e07766424bf8b8f6239437e9e0f99faf3c5b41b9",
+        "references/release.md": "9c0cc9d333f07f60cc234eef2703caf9d925522b",
+        "references/tool-contract.md": "1228f5aa48715be09509a289ef413b398e982fde",
+        "references/verification.md": "0a77ab2a52deac9668b455ca7df0b92364e912e2",
+        "references/windows.md": "490d194903c07652351422feac4d476673c3ca90",
+        "starters/.gitignore": "2f7896d1d1365eafb0da03d9fe456fac81408487",
+        "starters/Cargo.lock": "401dc058a0228dcad213c721dd580a558a68b6b0",
+        "starters/Cargo.toml": "b89aad944c5898e8e1de9afd91e37307df019531",
+        "starters/README.md": "968816f24a1b12d1cb0520ec945abb61a2ef1faa",
+        "starters/examples/hello/Cargo.toml": "8dafa82ec17d6a1b0bedd63907f958826f21f6ed",
+        "starters/examples/hello/src/main.rs": "e4287ac962dd724ef6bc291fbb299a56d67c8698",
+        "starters/examples/triage/Cargo.toml": "d71f7b58fcf496aee03f303ea2c36902d4d5867f",
+        "starters/examples/triage/skills.tsv": "c01bacd080594959c8ab2f8c0be2706ecf281776",
+        "starters/examples/triage/src/main.rs": "697275c24fe037d6fa3274792991184db32fd54b",
+        "starters/fastwin/Cargo.toml": "ca7cc57f5b49974776c97570d7c5a11b28bbf6d1",
+        "starters/fastwin/src/anim.rs": "07ba822a88b126133ab99b90189ca4123ad310fe",
+        "starters/fastwin/src/bench.rs": "a47f7101845db3691469106f5c8d62dfd6280d6a",
+        "starters/fastwin/src/canvas.rs": "39f1fd051a7214611b4a0a433e76358793a98e7d",
+        "starters/fastwin/src/display.rs": "6385561313d48cb78ecdf92f3d1b933e9ecb7186",
+        "starters/fastwin/src/file.rs": "c1053660ae7327f2c0af48243ebc1c7a4fbc3e9d",
+        "starters/fastwin/src/gpu.rs": "dd575141fefd1b6b44e4215297a6c2e65bac8933",
+        "starters/fastwin/src/host.rs": "559778083666adc6ecd72ce9bf09681f0c1a0492",
+        "starters/fastwin/src/lib.rs": "0f703df5f2b4929c6615e1f74563bed3e90056bf",
+        "starters/fastwin/src/list.rs": "710cc76d939a8a9703c47e50a8dedecb1cc90e11",
+        "starters/fastwin/src/sys.rs": "68fe52501773e9636da39c921e00f1ccec79bd49",
+        "starters/fastwin/src/text.rs": "d8889924c742f598236945294978ea4ed2b98913",
+        "starters/macos/.gitignore": "ae60ee1063b0d68296cfd9183bcd0054597842ad",
+        "starters/macos/.swift-format": "c5fdd0a0a8f9f6cba2eb04cd50b59bd00012d5b3",
+        "starters/macos/Package.swift": "381b785c22b17da1803da7fda4224dc2ff2349ee",
+        "starters/macos/README.md": "175c2f56e4b3e8d6aced7149f2b8d85337a89fa0",
+        "starters/macos/Sources/Starter/Bench.swift": "7ba1ca67fe7f9ac46d46fd00755e256bc7a5a1f9",
+        "starters/macos/Sources/Starter/ContentView.swift": "32d98fc536463ef48afa67490359ca47a7ec30eb",
+        "starters/macos/Sources/Starter/FrameClock.swift": "0122fef02996dd9b6a8a32c636360fc510a50a48",
+        "starters/macos/Sources/Starter/Item.swift": "141c67efcf73a3f55443bdc7d37c5ed47dc98d57",
+        "starters/macos/Sources/Starter/Pulse.swift": "577c36f41f5f5bb50ad91c829ed5fc27b1951422",
+        "starters/macos/Sources/Starter/StarterApp.swift": "5a3cb60f3673c04584338de2fc37c97c4d411a04",
+        "starters/macos/bundle.sh": "1feffc23c2ba359a34a8bbba475eb0e0b7dfff23",
+        "starters/macos/new-app.sh": "1992a2a6f628181f7db292170d62e55f5bc8f114",
+        "starters/new-app.ps1": "409257b0170c2a7b0b652ba4f88d1a176dbd9004",
+        "starters/web-three-systems/.gitattributes": "2eb9d96ab4a63fd431c56794ac646d5461c798dc",
+        "starters/web-three-systems/.gitignore": "505eb8cadcc088d64ebe419141debe987759edb3",
+        "starters/web-three-systems/PROVENANCE.md": "443052a8b7313a1c563d94bc5cd31a9c7dcfac35",
+        "starters/web-three-systems/README.md": "1772986b80ec0f6edacb675f371b04df63a99757",
+        "starters/web-three-systems/app.config.json": "f64ce280cb7f4574885bd08766ebc07a18260974",
+        "starters/web-three-systems/docs/BRIDGE.md": "6b603e7fec3221e99e16c5d13496889a08cf0a92",
+        "starters/web-three-systems/docs/DECISIONS.md": "cab54f97ab453bf3a5816e8b73baa2335ca080fa",
+        "starters/web-three-systems/docs/JOURNEYS.md": "409109ad2141ee6f981022fcd649db639f1d7e59",
+        "starters/web-three-systems/docs/TOOL-CONTRACT.md": "37e7e06540a1dd362ab693faed0a49fddc0ab8b7",
+        "starters/web-three-systems/electron/boundary.ts": "d12f5b7e6113fc88cdf60fc468c4c247336dae5a",
+        "starters/web-three-systems/electron/bounds.ts": "94145e844cd8d2e42cbf21c9df599d9c02f86cea",
+        "starters/web-three-systems/electron/control.ts": "86b58b2e2e78a793d2e8d97b089dcba0a5baacf0",
+        "starters/web-three-systems/electron/errors.ts": "05a7f87e5d3565582ccbc272430385ef6cf82218",
+        "starters/web-three-systems/electron/main.ts": "0f10bdab28a7114fef9588d75b2374aad93b61f4",
+        "starters/web-three-systems/electron/memory.ts": "6e058f96dd88103b99aa830c259792a96270f6a0",
+        "starters/web-three-systems/electron/menu.ts": "b7ac1080f7ada4829da0fa7d24b25edc3b22036d",
+        "starters/web-three-systems/electron/no-dialog.ts": "b9e0c00e2afd9e92d2cca0ebb2863cef1e0f5e1c",
+        "starters/web-three-systems/electron/paths.ts": "9c1eb249e0e3d7d6bc652d776dfbb81211a7a9f8",
+        "starters/web-three-systems/electron/platform.ts": "167530a8b2163f9d48aa8906903b64f099491dba",
+        "starters/web-three-systems/electron/preload.ts": "b7cb147843db59a2a520807be1ede561f0abf73c",
+        "starters/web-three-systems/electron/qa.ts": "fdd9a34ae8d48c6814546b6ae5befea2952ceeb7",
+        "starters/web-three-systems/electron/shell.ts": "28b0d59f1e56654927d235a438da20fecd275130",
+        "starters/web-three-systems/electron/theme.ts": "c94331a92854530ab75bc497a44f8044d322932c",
+        "starters/web-three-systems/electron/tool/adapter.ts": "ddded92e19f57c5de998fce248501da5b9fde58c",
+        "starters/web-three-systems/electron/tool/contract.ts": "78d27f7026152e17708b5ddc1fe31a3fdebe4ae5",
+        "starters/web-three-systems/electron/tool/index.ts": "3df1d1539ca428c982639075a9fbc1f2ac7a5963",
+        "starters/web-three-systems/electron/tool/jobs.ts": "f4d47b3cd17c3310e2db6718ab961775a02855ce",
+        "starters/web-three-systems/electron/tool/locate.ts": "ba6e45914325602db588afeb10ee2beab5525700",
+        "starters/web-three-systems/electron/tool/progress.ts": "98b16d605db9849fd5a93ce19c1f61fd4ccd6a2a",
+        "starters/web-three-systems/electron/tool/status.ts": "69a17868275ea1214e68eff441e04af45c466290",
+        "starters/web-three-systems/electron/window.ts": "6885e3d2ce7860f3d5de4554473e5162f0edfe0a",
+        "starters/web-three-systems/index.html": "ec686824da1df154b3643e1738ac5e131e49d82b",
+        "starters/web-three-systems/measure/analyze.py": "ab5d8be3ed3ddfc642ed1c4a3faea52c71bb01d5",
+        "starters/web-three-systems/measure/focus-experiment.ts": "8cbc9b840f6c6f6fec329b95a8d6c95c44380e94",
+        "starters/web-three-systems/measure/foreground-sampler.ps1": "2ffa00eb8318166bba0e0239e7b6f1e2dc917ddb",
+        "starters/web-three-systems/measure/memory-experiment.ts": "db596ef3c75aa617c7835c1a784f494212f4db58",
+        "starters/web-three-systems/measure/run.py": "20f4800e85e1a501f410ef718d417e110d137524",
+        "starters/web-three-systems/measure/shell-check.ts": "c25def7bbb9b51865020f898836a545cba337448",
+        "starters/web-three-systems/measure/shell-evidence.ts": "634f44c18fa20d53b7ab8a3aaf16182590eb473c",
+        "starters/web-three-systems/measure/workload.js": "3a12537cba225c088e019fa38c449dee845462ec",
+        "starters/web-three-systems/package.json": "ccb7c5b9191da9d333380d8c65099d3cbe1330d0",
+        "starters/web-three-systems/pnpm-lock.yaml": "31f6a60cb5f06ffafe32ce1d8508c919222eb068",
+        "starters/web-three-systems/qa/audit.ts": "9d4b147eb8b8a20fa5c124025306873916be2424",
+        "starters/web-three-systems/qa/banned-terms.json": "df8772b6f15d1df34aeac866d4f5b75130bb3305",
+        "starters/web-three-systems/qa/crash-test.ts": "50f661fcf6971d8b97950f20b424cb7dce6e8309",
+        "starters/web-three-systems/qa/journeys.json": "76df0f1a15d52ab18930625cd42271e6a43d7e20",
+        "starters/web-three-systems/qa/kill-test.ts": "2c30d4ed56ec23ed53d21690759f9ce72b86448d",
+        "starters/web-three-systems/qa/lib.ts": "8e526952eb0ea7337b68189a901c8d4946f3776c",
+        "starters/web-three-systems/qa/planted-breaks.ts": "166b69025eea415bc40b219b556b10a62986adeb",
+        "starters/web-three-systems/qa/premium-gate.ts": "be1d5d635094f78ceb9e905203976166b74af4b9",
+        "starters/web-three-systems/qa/shots.ts": "fb18ef8125f181bc4417a9f54fbe3415f46c4bca",
+        "starters/web-three-systems/qa/theme-start.ts": "de1b10513d089a358e2727a4946f82478b6bd35c",
+        "starters/web-three-systems/qa/tsconfig.json": "5859f11b7b25ebec894a5cf03f3a48645344e2fb",
+        "starters/web-three-systems/qa/typing.ts": "ec3c02d2f87a2d9033e22e1af447ed5be1e2a905",
+        "starters/web-three-systems/qa/visual.ts": "c9efd9cb690b88688251bbc5c90c864db16e7d7a",
+        "starters/web-three-systems/scripts/build-electron.ts": "9afc3dbb9890b5230200b88753ce67c372678616",
+        "starters/web-three-systems/scripts/control.cjs": "d7c0c6e6d3c747964ec0b5a77a15a7097f429243",
+        "starters/web-three-systems/scripts/control.ps1": "5822b296f6c43299fd25eab60446f5d0e3fef958",
+        "starters/web-three-systems/scripts/control.ts": "787170e5d6d2114d868660f2a016074f8a51dade",
+        "starters/web-three-systems/scripts/emit-plain-node.ts": "f155a50ebccd62036d7cba796ea852a9d9ea07fa",
+        "starters/web-three-systems/scripts/fuses-check.ts": "771b27f7daa57e1a35f18bf0c6f320b89e377751",
+        "starters/web-three-systems/scripts/install.cmd": "9c43d471a323d5f3ead518b09dbcaea61976d454",
+        "starters/web-three-systems/scripts/install.ps1": "f6b38b0b2c125a01481c2c7d57e8a1ae30e4ae4b",
+        "starters/web-three-systems/scripts/install.sh": "3b9114238d79f71a477c84a815131b3427f6a9e4",
+        "starters/web-three-systems/scripts/installed-check.cmd": "85a05af6436e415920a75150d6e1f3bb1aea3fd6",
+        "starters/web-three-systems/scripts/installed-check.ps1": "471db129c5d1635e96fd5d70132a1b851b3e6b68",
+        "starters/web-three-systems/scripts/installed-check.sh": "244cee64b98c044bfa7ba0829b2918e50dd2fe01",
+        "starters/web-three-systems/scripts/installed-diagnostics.cjs": "22989fa82e8fb409941871cf95385e599fd6c42f",
+        "starters/web-three-systems/scripts/installed-diagnostics.ts": "835482225b9b8d2dbe160d211a3b25510c3b15eb",
+        "starters/web-three-systems/scripts/installed-helpers.cjs": "cb7ab46f502fd8e0712679e1db26b5c6b3ccbaf0",
+        "starters/web-three-systems/scripts/installed-helpers.ts": "633beed595fe77e97cc27c1c35b45ca54343a720",
+        "starters/web-three-systems/scripts/lib/fuses.ts": "16137eedca11a68b0d9dc937772c470d13f2acef",
+        "starters/web-three-systems/scripts/lib/launch.ts": "a24865e87bfdce65d841d4e1480484f5f2cd52f4",
+        "starters/web-three-systems/scripts/lib/names.ts": "7907135463540f6a68c20d2f2220df5df3716dd2",
+        "starters/web-three-systems/scripts/lib/root.ts": "fe1f21a1938c4eb30abad72b9f1c382e9a614f0f",
+        "starters/web-three-systems/scripts/lib/syntax.ts": "b605c1674e104f559053626b603ab1e8df4b83b2",
+        "starters/web-three-systems/scripts/linux-container/Dockerfile": "8b573555219d2c36bb91e38d31cb2b39f9f5d5b5",
+        "starters/web-three-systems/scripts/linux-container/Dockerfile.dockerignore": "4615396823c18330e0aa59594377bd311943c514",
+        "starters/web-three-systems/scripts/linux-container/inside/observe.sh": "f9b4c063f58d004748dbb7531212c2877838c44b",
+        "starters/web-three-systems/scripts/linux-container/inside/session.sh": "78148cb966d0aa6e5602da224a6f7a77833db045",
+        "starters/web-three-systems/scripts/linux-container/inside/sway.conf": "ba8623f5ee7a0be9230b82ac1ee19dbc8953e24e",
+        "starters/web-three-systems/scripts/linux-container/run.sh": "7a534415e6d72247e6b398d7d4effd6cf121da13",
+        "starters/web-three-systems/scripts/linux/app.desktop.in": "df91d26558f00235ccc72089da4d873eada004c5",
+        "starters/web-three-systems/scripts/linux/apparmor-profile.in": "ec600e31f8886817a2a583019ae468b1d469b21c",
+        "starters/web-three-systems/scripts/linux/container-check.sh": "3d16e9b09c7dab7157d5d67ecf924cf1580f82dc",
+        "starters/web-three-systems/scripts/linux/deb-control.in": "40f1e37d4abe6fc40020f86f21044dcda1051e34",
+        "starters/web-three-systems/scripts/linux/deb-postinst.in": "76cbc5a910cab88f7238500d7d8223606934f5f8",
+        "starters/web-three-systems/scripts/linux/deb-postrm.in": "cbddc288eb4aa7425fc56d3cf6cdf4060bc2a942",
+        "starters/web-three-systems/scripts/linux/make-packages.sh": "04586b04bf913fa39b7e7100d15d9a5d2a07b41b",
+        "starters/web-three-systems/scripts/linux/portable-README.txt.in": "7fc1224f261b207e3a205823c1856abb5c0a9ecc",
+        "starters/web-three-systems/scripts/linux/portable-install.sh.in": "2bc77620cbc9e59be845f91882ef57f20ae83e8d",
+        "starters/web-three-systems/scripts/mac/entitlements.app.adhoc.plist": "d1f8948b2f28c711288e6234a809efb549d1f3b6",
+        "starters/web-three-systems/scripts/mac/entitlements.app.plist": "7dd0f739a76d825713280ee7582ea27a817f7e75",
+        "starters/web-three-systems/scripts/mac/entitlements.helper.plist": "53c0f5c0bb695017291c38fd9b65adfb6219c4eb",
+        "starters/web-three-systems/scripts/make-icon.ts": "5eccc4ae92cf474b8c75b3a33be00cf7beeec9ba",
+        "starters/web-three-systems/scripts/memory-tree.linux.sh": "844988f8ea9bc5f8418a69a87d7f529ffb1b82cb",
+        "starters/web-three-systems/scripts/memory-tree.macos.sh": "4c84ff994a972b8f5bc9a3d6c52e7cbe98f78ddd",
+        "starters/web-three-systems/scripts/memory-tree.ps1": "c737414ee48da731f27d32910dcc38a453191a2d",
+        "starters/web-three-systems/scripts/package.ts": "c2b380ea72843c780bcf9c328d8848ae9afa9979",
+        "starters/web-three-systems/scripts/run-as-user.ps1": "8de3b9a352af3ff9b2e592dcf18a9aeec5e134d6",
+        "starters/web-three-systems/scripts/stage.ts": "522816dcd1856e335a1ff38c8c54d41c127cd007",
+        "starters/web-three-systems/shortcuts.json": "cf0e9391ded483573fcdc274ebd5e6900805f69e",
+        "starters/web-three-systems/src/App.tsx": "58fddef9103cb08d6c3594cebc0bb10c4f5760e3",
+        "starters/web-three-systems/src/bridge.fake.ts": "2608d3a858f6755983c4a0b2e889e1c5acc9fd32",
+        "starters/web-three-systems/src/bridge.ts": "d31e3b51a1cad1ec05bb602a745d08c849229fbd",
+        "starters/web-three-systems/src/components/CommandPalette.tsx": "18578dee623cbbdc01ed6d1f1a2d1a1c41d7f4b9",
+        "starters/web-three-systems/src/components/ItemList.tsx": "69a9c49016233255b855fbcb980b28d933e8f33a",
+        "starters/web-three-systems/src/components/StatusBar.tsx": "ec88e116fca2752dd99c914d9c2c96c32d0796b3",
+        "starters/web-three-systems/src/components/TitleBar.tsx": "ab38e9cd01b5211a5b0ed89e28f5bc2c8bae9a64",
+        "starters/web-three-systems/src/components/Toaster.tsx": "f57635a23d2c8a67c62409a17197df75ed3318fc",
+        "starters/web-three-systems/src/components/ui.tsx": "1e5733ff952d45cfbb145f523795684ce042625f",
+        "starters/web-three-systems/src/desktop.ts": "6e1dbc46e409b942fef7c430a7ef04a4707396a7",
+        "starters/web-three-systems/src/main.tsx": "3f9d9fab78ad32ec78a26b8f79f02986591237f5",
+        "starters/web-three-systems/src/state/draft.ts": "dada98f9a38b2888b6b40aa64d57afb107da68d7",
+        "starters/web-three-systems/src/state/job.ts": "54ca24bf4b10045d0159e3531076c37ca2a57d3b",
+        "starters/web-three-systems/src/state/modality.ts": "b2fa853dccf6de20c34b23f70ead6af0d78ca413",
+        "starters/web-three-systems/src/state/shortcuts.ts": "8395f7d162852e3dd2f172f355b5a092f0633d14",
+        "starters/web-three-systems/src/state/storage.ts": "e77c9d0e2e10d461588ddba0e3789cde9ce1e2b2",
+        "starters/web-three-systems/src/state/store.ts": "81be292aff0ec3be0b9eb272904d07edc2648b69",
+        "starters/web-three-systems/src/state/toast.ts": "4c52497a95230c0f3456ed2118d921c59bc30931",
+        "starters/web-three-systems/src/styles/app.css": "af2699bee228a0c24f89640da17521b9fdb2b820",
+        "starters/web-three-systems/test/adapter.test.ts": "2e34e3ab0199f29504efab7b36a06873a040ae07",
+        "starters/web-three-systems/test/boundary.test.ts": "ad09c9136cd0b4419a640fcfae73a126b48d4d04",
+        "starters/web-three-systems/test/bounds.test.ts": "555bbc8bd04a32306b8a36cfc94c38c7b3677ff5",
+        "starters/web-three-systems/test/control.test.ts": "f8a118c5a73f0277024e520c238601a40e8ae1d3",
+        "starters/web-three-systems/test/dark-default.test.ts": "f3cf563194e53cc5168d5521f66e7ecd76a368ac",
+        "starters/web-three-systems/test/helpers.ts": "9686950524a9d5266d71d2220455028d5da0ddc3",
+        "starters/web-three-systems/test/host-kill.test.ts": "a3f4b9abb1090b45c08b7bdf7814ab4af7a93eb5",
+        "starters/web-three-systems/test/host.ts": "592bbef18bde9976039b2b520558a4f8c274b617",
+        "starters/web-three-systems/test/kit-only.test.ts": "ee7bcb0e297fb2122823afd683d3655d401a4566",
+        "starters/web-three-systems/test/plain-node.test.ts": "af1e3c4a2bf1f52bcdaca8ef66835e890374fb1b",
+        "starters/web-three-systems/test/preload.test.ts": "ffc8ecc944a45198ebab0c02e4309b33f4b2a6f0",
+        "starters/web-three-systems/test/scenarios/cancel-ignored.json": "b8895d839dc80ea81bd4796b7478760e82e90933",
+        "starters/web-three-systems/test/scenarios/capabilities-events-2.json": "a55d00eccc9cc6066347c89e0f8f360fbe61f4a5",
+        "starters/web-three-systems/test/scenarios/capabilities-garbage.json": "e2d7a92fbdf81b9fa39d531473ddb342153ccddf",
+        "starters/web-three-systems/test/scenarios/capabilities-ok.json": "3015c9c3230ee1de81ff4a2cc811177c5e378b54",
+        "starters/web-three-systems/test/scenarios/capabilities-silent.json": "b829b046c1ac91f814c2416bae6e453753f4374c",
+        "starters/web-three-systems/test/scenarios/capabilities-wrong-schema.json": "a9090a833461a021cdc42731715a715140a477e6",
+        "starters/web-three-systems/test/scenarios/crash-no-terminal.json": "47c7b059501235ddc62392c05d58c2a8a5579dd9",
+        "starters/web-three-systems/test/scenarios/garbage-stdout.json": "c8aa1f73e5ea387dc7853690b104c241fae30585",
+        "starters/web-three-systems/test/scenarios/grandchild.json": "8996a5697573c281036c54323fcb191f6d20bdbe",
+        "starters/web-three-systems/test/scenarios/hello-other-major.json": "0782eb9868ec855cb084c33a4ba0094fbdda028a",
+        "starters/web-three-systems/test/scenarios/line-2mib.json": "5d257e7053eb636691024f29cebaaf9d037d9c3b",
+        "starters/web-three-systems/test/scenarios/noise-10mb.json": "23eacb9fe43eefa10d9ff01ebd45c1a105c7a5f3",
+        "starters/web-three-systems/test/scenarios/run-error-FUTURE_CODE.json": "81716099ea5f94ea089df94f000defe291e42149",
+        "starters/web-three-systems/test/scenarios/run-error-INTERNAL.json": "6d0a96f1d09f63fff8dec6eaa4fb8b3e4f9f0678",
+        "starters/web-three-systems/test/scenarios/run-error-OUTPUT_IN_USE.json": "cf5833041be19a717684a57c232c0404da78961a",
+        "starters/web-three-systems/test/scenarios/run-ok.json": "bcf0b8f6def503be1c4f2c780271e607aa3f8886",
+        "starters/web-three-systems/test/scenarios/run-slow.json": "cecc031b011f7fc43b0652812d96072fb1703a77",
+        "starters/web-three-systems/test/scenarios/run-unknown-events.json": "6b8d330da9822e37b9608646b1772c25592c7a6b",
+        "starters/web-three-systems/test/scenarios/seq-gap.json": "b0041ebd3e5ebfaa60f1cdef319300ba9348ed62",
+        "starters/web-three-systems/test/scenarios/silence-before-hello.json": "b829b046c1ac91f814c2416bae6e453753f4374c",
+        "starters/web-three-systems/test/scenarios/silence-mid-job.json": "1a8966115e7731377ebb5761ef2f82e7c469a93d",
+        "starters/web-three-systems/test/standin-tool.ts": "3220698880698006e48241f247c467daf288cfd0",
+        "starters/web-three-systems/test/units.test.ts": "a3cdd280fb0c1278c3d555bbfda709a23b87f312",
+        "starters/web-three-systems/third-party/THIRD-PARTY-NOTICES.txt": "1d8436ea654620769f6aa7b537cdf3f173aa8a8d",
+        "starters/web-three-systems/tokens/build.ts": "e9f726a571dc4d8dcda27d14fdfdacfdbad1f1e5",
+        "starters/web-three-systems/tokens/design-tokens.json": "dafc5776723cfc434101518989ac33475319261b",
+        "starters/web-three-systems/tool/placeholder/README.md": "bf2fca987412f75f01a03e679ba6fca152b967d5",
+        "starters/web-three-systems/tool/placeholder/example-tool.c": "35273032550256555c5ea21018628c9a18fa5cf3",
+        "starters/web-three-systems/tsconfig.json": "521cb9e7007372162c5faf3ef712dd6aac156339",
+        "starters/web-three-systems/tsconfig.node.json": "64d31b55580c1d3aa628ccf9de28b62fd98a3ca1",
+        "starters/web-three-systems/vite.config.ts": "3b4d569ad986f7a29815d547d277f2355b033123",
+        "starters/windows-web/.gitignore": "3f28db739e55ecdb73785d2b58b911f25e1cc980",
+        "starters/windows-web/PROVENANCE.md": "08da408fa32d4f3e56737bc35bd6ee1e15c819ad",
+        "starters/windows-web/README.md": "23f18dd733bc01d5622eb676d5f1653aaa655052",
+        "starters/windows-web/app.config.json": "74bacf5e5bc1d3dad577ef427d5b68f92e251b80",
+        "starters/windows-web/docs/DECISIONS.md": "f7e3dbb1378001bf47b9f92f73ee81d4e956d06d",
+        "starters/windows-web/docs/JOURNEYS.md": "ff127494b292197ebd323ec9301957093a2976ae",
+        "starters/windows-web/electron/cli/run.cjs": "bd216c83fa8104b52577d8f7224594fe4c4b9b57",
+        "starters/windows-web/electron/main.cjs": "dcc8a651d7659bf6ca694d385735f0dbaada7c9d",
+        "starters/windows-web/electron/preload.cjs": "96978aaae8d1e37a1975100cec3288311522d075",
+        "starters/windows-web/electron/qa.cjs": "2343e90455fa04a026e248ecfa301285e81daf7f",
+        "starters/windows-web/index.html": "59bd0158cb07c111d84a419a8c444f5e39107e10",
+        "starters/windows-web/measure/analyze.py": "ab5d8be3ed3ddfc642ed1c4a3faea52c71bb01d5",
+        "starters/windows-web/measure/run.py": "798c25fb88b1b76c5e05bc7bbb720b2c8ad104a2",
+        "starters/windows-web/measure/workload.js": "ed7db6649ffc080c2cdb853878bcbbef4716bd72",
+        "starters/windows-web/package.json": "e762b119fde1a9d3d56857b69d425a2b217c2953",
+        "starters/windows-web/pnpm-lock.yaml": "b62cd8b4f2722f56feec980bd207503c966e0342",
+        "starters/windows-web/qa/audit.mjs": "26896f5822707c33e3c6d9a361312b5010068651",
+        "starters/windows-web/qa/banned-terms.json": "bc5a6138410d23f36f9a43bddbd7fa992bbb7366",
+        "starters/windows-web/qa/journeys.json": "a3184d482273acb8902840823f93a94e3052a9f6",
+        "starters/windows-web/qa/kill-test.mjs": "befc533e18f4ba6393ad8ecb5435d27a9f6d1cd4",
+        "starters/windows-web/qa/lib.mjs": "e95e53a7019a6c0cf9726395628acf290f6a3ea6",
+        "starters/windows-web/qa/shots.mjs": "9e58e1868be0a02e9c612d7c6f3a17f6cd73dcce",
+        "starters/windows-web/qa/typing.mjs": "6a3a023bcc20399f18eaa7b4c1b6c72bc4f781d2",
+        "starters/windows-web/scripts/install.cmd": "9c43d471a323d5f3ead518b09dbcaea61976d454",
+        "starters/windows-web/scripts/install.ps1": "b5336c869ccd2db4aff0667c2d389a97d2bfe2b4",
+        "starters/windows-web/scripts/installed-check.cmd": "85a05af6436e415920a75150d6e1f3bb1aea3fd6",
+        "starters/windows-web/scripts/installed-check.ps1": "a99584752e9d11d172b44bc1ea684eee6ecc5316",
+        "starters/windows-web/scripts/make-icon.mjs": "8519e6d9939b24916553f91039d929241efb4bf0",
+        "starters/windows-web/scripts/memory-tree.ps1": "a34528170863416f3b1ce308a36bd57a62207c48",
+        "starters/windows-web/scripts/package.mjs": "611c133b73d1814c6d19d8935497eb728e527166",
+        "starters/windows-web/src/App.tsx": "0d18fe17e63fd020fc5d1407539bee6a208ea3e5",
+        "starters/windows-web/src/bridge.ts": "07980f5a85b7316aac8773ac0c4723f32bdb0740",
+        "starters/windows-web/src/components/CommandPalette.tsx": "9ab00a5bd175a1117ca1e215df79dee384ffcd35",
+        "starters/windows-web/src/components/ItemList.tsx": "15e51c7da380c9fb967cb85c666e84a3d57618bc",
+        "starters/windows-web/src/components/TitleBar.tsx": "3575d86a38eb0c4ec836ceef303a2522e83bf97e",
+        "starters/windows-web/src/components/Toaster.tsx": "f57635a23d2c8a67c62409a17197df75ed3318fc",
+        "starters/windows-web/src/components/ui.tsx": "1e5733ff952d45cfbb145f523795684ce042625f",
+        "starters/windows-web/src/main.tsx": "3077192b56853027512fb8bd5a465aab2e431581",
+        "starters/windows-web/src/state/draft.ts": "d00718b0038b69bf774d3962038abcb0df1fcc0b",
+        "starters/windows-web/src/state/modality.ts": "b2fa853dccf6de20c34b23f70ead6af0d78ca413",
+        "starters/windows-web/src/state/shortcuts.ts": "e74fa7bcba1b19bf388a3edc7a9806bd0013b703",
+        "starters/windows-web/src/state/storage.ts": "e77c9d0e2e10d461588ddba0e3789cde9ce1e2b2",
+        "starters/windows-web/src/state/toast.ts": "4c52497a95230c0f3456ed2118d921c59bc30931",
+        "starters/windows-web/src/styles/app.css": "79d9770bad4389c1ce19383239e73963c4584488",
+        "starters/windows-web/test/cli.test.cjs": "01bc975741cd969028e12f316280fd2436dd1903",
+        "starters/windows-web/test/fake-cli.cjs": "9e29d843868517fe64e7e9232816803d99a26300",
+        "starters/windows-web/tokens/build.mjs": "ff8d2b13d8e3ee512a9e05667a5d247db26bd6fd",
+        "starters/windows-web/tokens/design-tokens.json": "9f12fed16a7cedb294697abc3e03d9167d4ae106",
+        "starters/windows-web/tsconfig.json": "0b7e3bb3906bbc7231301a5caaf579569fd5793f",
+        "starters/windows-web/vite.config.ts": "e30ce8e4e26f6f0c850c51ee57161cd6db45a7e7"
+      },
+      "executable": [
+        "starters/macos/bundle.sh",
+        "starters/macos/new-app.sh",
+        "starters/web-three-systems/scripts/install.sh",
+        "starters/web-three-systems/scripts/installed-check.sh",
+        "starters/web-three-systems/scripts/linux-container/inside/observe.sh",
+        "starters/web-three-systems/scripts/linux-container/inside/session.sh",
+        "starters/web-three-systems/scripts/linux-container/run.sh",
+        "starters/web-three-systems/scripts/linux/container-check.sh",
+        "starters/web-three-systems/scripts/linux/make-packages.sh",
+        "starters/web-three-systems/scripts/memory-tree.linux.sh",
+        "starters/web-three-systems/scripts/memory-tree.macos.sh"
+      ]
+    },
+    "execute-task": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "execute-task/"
+      },
+      "tree": "88893dc2989f8318608ea092925b6ddd02d45f9a",
+      "files": {
+        "SKILL.md": "dcfbca4396c56444c56d41090ea80e9e381106bf",
+        "agents/openai.yaml": "24c1f0a5c60d6bb831f7f0e67c06a21e74715bbe",
+        "dvn.json": "fc57c949ae2ce8703f7f8e6b758bf8fa16472eaa",
+        "references/portable-workflow.md": "f9a44c5f5861e7380a34f6e47d47b7d8c3f821b6",
+        "references/reporting-clock.md": "3fd73a241ef18352d6ca6ae634b318057cd68603",
+        "references/task-sources.md": "453c01d29c128dbf44e3dd39df4ab09eeb61913d"
+      }
+    },
+    "execute-task-cycles": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "execute-task-cycles/"
+      },
+      "tree": "73e6ffa1386ec715301ae7e219c7722170e799d8",
+      "files": {
+        "SKILL.md": "6e9161e79e866f5e88ebb2b33932e85471adadf7",
+        "agents/openai.yaml": "ce6e901805ae6848bbe7dfa2ab321fc01183a4cf",
+        "dvn.json": "a6196618148a5fc1b59cc19bc7bf2b7061fc6c59"
+      }
+    },
+    "grill-to-build": {
+      "version": "1.3.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "grill-to-build/"
+      },
+      "tree": "1501662c78c1fa954930fc2399815ec0ff90e530",
+      "files": {
+        "README.md": "c2f7426d3f775d9f8464660faf1287c8e8e1b146",
+        "SKILL.md": "40fd69d7eabf22cca3ab9374c92401df1690be11",
+        "agents/openai.yaml": "d68e81429617e5b82129a82fbd7c2128b03e202d",
+        "dvn.json": "228d3f5c3c609347599af9f6bdd63844458db5bb",
+        "profiles/figma.md": "a7ccab5a03be5397143a7748baf82710921880fa",
+        "references/artifact-contracts.md": "32f4bb41381afef50b8c1035865cb0520a5fba75",
+        "references/grilling-and-modeling.md": "3119e538233af0a83e008b9defb4c23d614ed524",
+        "references/migration-from-context.md": "0f4da34e4bb13554af299a329eeffc345b395f7c",
+        "references/preferences-and-diagrams.md": "0c0741a968626a2d9a5400f8ca49d66e796c8afc",
+        "references/prerequisite-scout.md": "5d243eede7e9a43912ee69bc50a9a4cbdf46f887",
+        "references/presentation-and-interaction.md": "02af43261d0a9452b5e739098a6621273f016475",
+        "references/specification-tickets-and-build.md": "f98de8912f491009784c7a67578b543c81b1168e"
+      }
+    },
+    "immutable-reports": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "immutable-reports/"
+      },
+      "tree": "9e6c8d15ce2c9dedf1481ba0a1a5115daaa3411b",
+      "files": {
+        "SKILL.md": "596806b76274557016a0ee521d4ec3217bce8425",
+        "assets/INDEX.md": "097d4795fd075ca86580aabcd63c840cccf312a3",
+        "assets/plan.md": "1c6244f0f712d6846cfa15b0911192887892938e",
+        "assets/project-rule.md": "85f5dc08687e4683fabc36e838bb4195ba2a5129",
+        "assets/walkthrough.md": "a0fc1241db2efdf73aaa6c70f0dfe424b783a2d7",
+        "dvn.json": "ed60d1e5a3392c50bcd978ae8671b7def599b5e6",
+        "references/ledger-format.md": "175319d739debbab3404de2cae44c154de4cc6d1"
+      }
+    },
+    "kits": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "kits/"
+      },
+      "tree": "a7bf864aeef01a46d535f36fb1ebb7d5a83e13d3",
+      "files": {
+        "SKILL.md": "5df71168e142bb7d8a429d72fffb3a650ec0cd77",
+        "agents/openai.yaml": "8028076d686964f13c8a4f5e227eb9ba658b18c1",
+        "dvn.json": "60bf8cc63e3c4e40f7ce899e3aa855c724539da9"
+      }
+    },
+    "long-horizon-dashboard": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "long-horizon-dashboard/"
+      },
+      "tree": "f496d9aae37be82b14da0f1e2a422f91c39174f2",
+      "files": {
+        "SKILL.md": "3cb290bc71abe0ebcfee4158fc9895e274be88c6",
+        "agents/openai.yaml": "f0f46e723ddbe910992e9875076e01b21dbc3062",
+        "dvn.json": "c090787aaec96a7b4fcad4aff337279bea53c591",
+        "references/optional-delivery.md": "772ca196c2141675c904c3c5a0addfff505a00eb",
+        "references/port-checks.md": "2f0585d15a78aae87d8ae83d5198d13339064db7",
+        "scripts/dashboard_endpoint.py": "971f810c368f00bcec9bb7a6776647d4a8e977c0",
+        "scripts/test_dashboard_endpoint.py": "f677eb67adbe765f5d25e260f46626717456d53f"
+      }
+    },
+    "material-design": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "material-design/"
+      },
+      "tree": "f16910e3d2d8899abe6330927cbe535408845ae8",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "README.md": "ce32238bf82ace2c725349da6e4aa19cfae72c20",
+        "SKILL.md": "6fd89761cc7cbcba80fe0e44feaefef6882cfad1",
+        "agents/openai.yaml": "958887a68c98907049fdffb9a491a1a7a57ffa36",
+        "dvn.json": "4f9e9f1efc9372fd106c824d127041a251185296",
+        "references/material-3-checklist.md": "59ce6462ac35bf347b4dc5c618aa885042274a63",
+        "references/platform-recipes.md": "96e72e5a1c4393f2820b8321ed62b72dac660f5b",
+        "references/symbols-and-sourcing.md": "07aff7a22dfe0ac53970103dbcece8f950039bea",
+        "scripts/fetch_material_symbols.py": "4cb7f183d32da367b8542ceea2f7ebf883699e58"
+      }
+    },
+    "mobile-readability-check": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "mobile-readability-check/"
+      },
+      "tree": "5b371f02bdd0ae6e2fb5d56355ef4c30dff3a4ab",
+      "files": {
+        "SKILL.md": "706ff0d68fcd22fa39bc2699b7d30c65969fce27",
+        "dvn.json": "2b61f9b6cd1d4d301accd38e6044a4884308567f"
+      }
+    },
+    "no-useless-copy": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "no-useless-copy/"
+      },
+      "tree": "9071ad1294c9510e927c19b2abce2be887f22cec",
+      "files": {
+        "README.md": "ab9236090a35fa32db38322e1388bf1508066d09",
+        "SKILL.md": "9d597c0e688a2cdb6b65a490ac79c49c5a22a807",
+        "agents/openai.yaml": "7cec2ad7a949c95efc52a4532c9dbaaff2258cf9",
+        "dvn.json": "44d50b53e12d7a05253b103e169a2d3bf35cbefb"
+      }
+    },
+    "prerender-for-agents": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "prerender-for-agents/"
+      },
+      "tree": "ca1b96c695b69dd4306544f51e7dcfb0b867add4",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "29c898f81ef107e16a272c7fb7f377c537394e6f",
+        "agents/openai.yaml": "d0ee8df28697f30121a8d5608fcaaf7c146d0c10",
+        "dvn.json": "fcf7f0dc85e51355af5d69db28c821ea0a33cb66",
+        "references/templates/browser-check.mjs": "0e77ab8a4c13b629297e43a8b0a391cedd59a1ca",
+        "references/templates/prerender-lib.mjs": "a5c813a4615e8b55319e3ad5f90accf663d9daae",
+        "references/templates/prerender-lib.test.mjs": "3877365c966aecc8575c36c66206d4ddc4a7c394",
+        "references/templates/prerender.mjs": "f6c128f6f7f91acd7b5f53f7a4ee9ad42e3565f8",
+        "references/templates/verify-site.mjs": "2496a8255e169962b265b44d7e987a62858dabb9"
+      }
+    },
+    "pwa-development": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "pwa-development/"
+      },
+      "tree": "d3f72a0fdc0cd2bc34fd7364cdb98b9aab44800f",
+      "files": {
+        "README.md": "ec22284022c056498e1e14ca29b36bd32f805eac",
+        "SKILL.md": "452eb57696a487738869dc36057b7180c1c789ef",
+        "agents/openai.yaml": "bb299b50c760cb2880f87bdf9c16c23ced4c3001",
+        "dvn.json": "1a772bfb2a8395bdb6502f400f238ecc0cf12180",
+        "references/compatibility-and-evidence.md": "65415ff237045c1d3c2cfd4e336445374237e9b4",
+        "references/manifest-and-icons.md": "8a3ecc58da9d40080ea0ab88529c413853981d7f",
+        "references/offline-data-and-storage.md": "2dcf048799b91427228ead922c416629625aa500",
+        "references/packaging-and-stores.md": "4156a8a5eb4ed0c27ae2c02290a8b2d5c18a1af8",
+        "references/platform-installation.md": "3223606a22b94de85a485470bf185c373b2e03a0",
+        "references/release-and-validation.md": "504dab5afb2e5c6315bf7aa6f967e3ff31cde0c0",
+        "references/service-worker-and-updates.md": "2359918b17a066a876dea0b29cfc76700b61183a",
+        "scripts/audit-manifest.mjs": "c2eb99cd84f39d343e05098fe5b888f848006f6c",
+        "scripts/probe-release.mjs": "ece8f4617d0ebdfd4b04937ee20e98f3e672ac46"
+      }
+    },
+    "quick-build": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "quick-build/"
+      },
+      "tree": "65c8e728f977ea1cecd824bfdf4dff2841eae25d",
+      "files": {
+        "README.md": "7fa4e4745dd7385e6e4fb7101b728353e5fa5d64",
+        "SKILL.md": "3bfcb7d145d9b3152aaa53d84290fe8fba142ad9",
+        "agents/openai.yaml": "c31f5b5a28118f7c821c3a908622068407d48b43",
+        "dvn.json": "7ee7628e52fca926a063561d348fbd29687262b2",
+        "references/starter-pack-0.2.3.md": "2f4a22a3550732449d061581f1ea46c453a2c3a1",
+        "references/starter-pack-mode.md": "9fad7b9c211a1c3f79bdaa9e9379875af0b80250",
+        "templates/DECISIONS.md": "3f692e403ec8728577b1c3f0b0c61d1bf98ebbc7",
+        "templates/PLAN.md": "0d7252fc289303e98ce96bd59e935516e3e7e470",
+        "templates/SPEC.md": "40c09bd169a0ef20244c4ef8f6d6d6fe9dc39d49",
+        "templates/TICKET.md": "3bcbc49db9bb35fd382cdcf0eb172b64a95fd1f4"
+      }
+    },
+    "request-trace": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "request-trace/"
+      },
+      "tree": "6e263e7abd40b416b846f971d67fcba81a36b40c",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "60e1a721b0bb28cb006e46f55eb16d3fb90ef74a",
+        "agents/openai.yaml": "62885ed2f0f0a0651a6e09b6412daefca969a4c0",
+        "dvn.json": "b09d27385beec941fcee13f629edebebb736cafe"
+      }
+    },
+    "rescue": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "rescue/"
+      },
+      "tree": "295fd6267798220aeb404c7d892ee03ef44cdfc8",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "9e82896cbc6c0769aa5a20a6ae0a9b31d3c9f6ae",
+        "agents/openai.yaml": "9661940647cd15c7846e27d290d086ff66282057",
+        "dvn.json": "f5d86acb47430edb1ba7891a739e34a8c2559142"
+      }
+    },
+    "review-page": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "review-page/"
+      },
+      "tree": "045fd3dc58df99fa5d163b1e64580765ee8c4125",
+      "files": {
+        "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
+        "SKILL.md": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3",
+        "agents/openai.yaml": "1227696c6baac97b176f9486d73d050210a70101",
+        "dvn.json": "96a05ab61be01a30f72525aec5ebc2432dc58270"
+      }
+    },
+    "starter-pack": {
+      "version": "1.1.3",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "starter-pack/"
+      },
+      "tree": "5d8bdfce37433510901bf425b90d834f192cc9c6",
+      "files": {
+        "SKILL.md": "8bace8746dff07eb22e0f7c5efcbd5997e682ba1",
+        "dvn.json": "6197e355831beb1eef929c06c959d4bec904edea"
+      }
+    },
+    "style": {
+      "version": "1.1.1",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "style/"
+      },
+      "tree": "865151d4ac86968b16fc39ec00da6658d99a69b4",
+      "files": {
+        "SKILL.md": "6d52812e9b753e06b1efbf6023bb9a7c0d81a75b",
+        "agents/openai.yaml": "76a0c5b468c9af21f8605bbdb49f74f043b26c0e",
+        "dvn.json": "b6461b9c1f0444369e96afa71e228dddfba48169"
+      }
+    },
+    "subagent-orchestration": {
+      "version": "1.0.1",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "subagent-orchestration/"
+      },
+      "tree": "c41996fea6b424ef655011684bb92b86b5ec076b",
+      "files": {
+        "LICENSE.txt": "5d3ec4762e308dd906d62dd284c2b24cbc882c0f",
+        "SKILL.md": "88b2795294aa148cc787ba1f4327911a62b26b65",
+        "agents/openai.yaml": "45e3167a279c9034447d9f364580e357ea7c2f62",
+        "config.json": "4ee6390d2446ae8ca0463023b997692f2be6ed60",
+        "config.schema.json": "dafcd5740917f94078f8c1136c9c44f95335f7a8",
+        "dvn.json": "6e330c84c8bfca04ca46e0056e2a8aac5cd3d72b",
+        "references/configuration.md": "a9e756c11a0b1614c0a371035ef1920bb545dd38",
+        "references/harness-routing.md": "e20210b8ed8211ca02a7e98575de9977523522d4",
+        "references/orchestration-patterns.md": "3ba4829654d5b6a64b827861fee64ab2f7943e67"
+      }
+    },
+    "surface-sweep": {
+      "version": "1.3.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "surface-sweep/"
+      },
+      "tree": "e0d580bf32768b8d93c35a8301e93742bfda309e",
+      "files": {
+        "README.md": "855381a5d63e57928bd8ee7b38dbef65531a74d9",
+        "SKILL.md": "70c456aa0a587d713a473ae768944fe86fe185fc",
+        "agents/openai.yaml": "7f41cb9ee33e91e41bd40c933c32b28046e239f7",
+        "dvn.json": "14acbdff0df37cd38513bfc85f274ec6d5bcd583",
+        "references/blocked-resources.md": "121845a7d88d8567f5b62438f44543b3786cffd7",
+        "references/browser-checks.md": "fca3be74c5ecd7d9cbf819c46602256d82e3cf27",
+        "references/coverage-and-evidence.md": "c2250762fe2348a7e6fbddcc8926d746a059577b",
+        "scripts/blocked-resources.mjs": "bdf30ee0fecc521534ea66f15a9791737cbc6f4f",
+        "scripts/browser-probes.mjs": "a3cb9eccd53bd8dc65d4e609265508d03e6d2766"
+      }
+    },
+    "surface-sweep-showcase": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "surface-sweep-showcase/"
+      },
+      "tree": "0951a97fced5f2c83d4dce80c56c527b2be422e8",
+      "files": {
+        "README.md": "764de75aebd4bdb82a98200bb55ff9067014e3c8",
+        "SKILL.md": "6ff9461912a5c33afa9d93515458228ad2c14c1d",
+        "agents/openai.yaml": "140b35737e472beaec0f259ba757f49362886fee",
+        "dvn.json": "699e593fabf3a8ade655de4605785fc548fda89c",
+        "references/showcase-delivery.md": "8ad3b976ad54cdc262b1cec1c644f2b55a28ddde"
+      }
+    },
+    "task-execution-prompt": {
+      "version": "1.1.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "task-execution-prompt/"
+      },
+      "tree": "d7f54ab62704d1438622cdd9b6552dc564fe0704",
+      "files": {
+        "SKILL.md": "c97ecfc09a8fd17c3622d2308f03590d759c9f5b",
+        "agents/openai.yaml": "b6e8c0b0d27a9d62e2d7fb711d8c6f4667c03146",
+        "dvn.json": "79707b57dab266769e103b14d6c310e67b4a30f3",
+        "references/authoring-checklist.md": "2e07df72004983b798b0d6948c041a8fadb34df2",
+        "references/preflight-rehearsal.md": "d7179db470e180f00d0686f25745dc97972fe03b",
+        "references/prompt-template.md": "fa2df8d6e77fc7523ca5065f7dcb9cc18122d11b"
+      }
+    },
+    "watch-this": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "watch-this/"
+      },
+      "tree": "bec2138feeab33795be2fb28b3a19b241bfd15b5",
+      "files": {
+        "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
+        "SKILL.md": "a9ac6c5a26b86ead46034a3f2004b706d46b2ab5",
+        "agents/openai.yaml": "abebd28cca50415ac2947cbd619417efa6a811de",
+        "dvn.json": "c7cbbbdb60a24f15de505c2fc371bd53a4d9e001",
+        "references/skill-quality-gates.md": "7fb9c76dfae047d60c9e65317199b230f74e8c9e"
+      }
+    },
+    "watch-this-video": {
+      "version": "1.0.0",
+      "source": {
+        "repository": "devin-thomas/skills",
+        "path": "watch-this-video/"
+      },
+      "tree": "65a1a58cf45cf8c037f6f71c7ff007086f614e38",
+      "files": {
+        "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
+        "SKILL.md": "e098088b1be5b403d07328309affd06881e54929",
+        "agents/openai.yaml": "7bb6063049562eb0c42b3d476fac2a19ce464a57",
+        "dvn.json": "ce34573261c2bfa8c29c66cdf423fd34171c4870",
+        "references/analysis-contract.md": "ab8dfd717cd04f064b5e1a710f923d940d9b6dd1",
+        "references/hosts-and-workspaces.md": "0df49008b18f98160ba893d4747c501df6e9a776",
+        "scripts/prepare_video.py": "2a7648975b7f5c22a8702fe38c2e7ee635b84a2e"
+      }
+    }
+  }
+}

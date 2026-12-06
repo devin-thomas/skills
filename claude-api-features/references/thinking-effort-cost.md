@@ -1,6 +1,6 @@
 # thinking effort cost: Claude API features
 
-Built from the Claude docs on 2026-11-17. Each card was checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
+Last checked against the live Claude docs pages on 2026-12-06: page paths, model lists, beta header names, platform statuses and the deprecation and fast-mode facts. Each card was first checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
 
 ## Feature index
 
@@ -39,7 +39,7 @@ No flag. POST /v1/messages/batches with a requests array of {custom_id, params}.
 
 ### Models
 
-All active models. The page's supportedModels list includes claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101 and claude-sonnet-4-5-20250929. Mythos models are limited availability.
+All active models. The page's supportedModels list includes claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Mythos models are limited availability.
 
 ### Cost impact
 
@@ -416,7 +416,7 @@ Docs page: build-with-claude/fast-mode (read by Haiku, checked by 3 Haiku verifi
 
 ### Status and availability
 
-Stable on Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 (Messages API). Claude Opus 5 is a research preview and needs beta header fast-mode-2026-02-01 (access via waitlist at claude.com/fast-mode). Claude Opus 4.8 is deprecated, needs fast-mode-2026-02-01, and fast requests stop working after November 30, 2026. Platform differences: on Microsoft Foundry, fast mode uses its own -fast model IDs and speed is left out.
+Stable on Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 (Messages API). Claude Opus 5 is a research preview and needs beta header fast-mode-2026-02-01 (access via waitlist at claude.com/fast-mode). Fast mode for Claude Opus 4.8 was removed on November 30, 2026: requests to claude-opus-4-8 with speed fast now return an error, while the model itself stays available (remove speed, or move to Opus 5.5). Platform differences: on Microsoft Foundry, fast mode uses its own -fast model IDs and speed is left out.
 
 Claude API: stable (Messages API; Managed Agents for Opus 5.5). Claude Models on Google Cloud (Anthropic managed and Google managed): stable. Microsoft Foundry (hosted on Anthropic and hosted on Azure): stable, with -fast model IDs (claude-fable-5-2-fast, claude-mythos-5-2-fast, claude-opus-5-5-fast). Amazon Bedrock: not stated in docs. Claude Platform on AWS: not stated in docs. Zero data retention: eligible, excluding Covered Models; ZDR applies regardless of speed setting. HIPAA: eligible.
 
@@ -426,15 +426,15 @@ Fast mode runs the same model with a faster inference configuration, giving up t
 
 ### Enable
 
-Set "speed": "fast" on the Messages API request (Python: client.messages.create(..., speed="fast")). Managed Agents: set speed on the model object, e.g. {"id": "claude-opus-5-5", "speed": "fast"}. Opus 5 and Opus 4.8 also need header fast-mode-2026-02-01.
+Set "speed": "fast" on the Messages API request (Python: client.messages.create(..., speed="fast")). Managed Agents: set speed on the model object, e.g. {"id": "claude-opus-5-5", "speed": "fast"}. Opus 5 also needs header fast-mode-2026-02-01.
 
 ### Models
 
-claude-fable-5-2, claude-mythos-5-2, claude-opus-5-5 (available); claude-opus-5 (research preview, beta header); claude-opus-4-8 (deprecated, beta header, removal November 30, 2026). Other models: not stated in docs. Claude Opus 4.6 with speed fast silently runs at standard speed on the Claude API when the beta header is sent (usage.speed shows "standard"); on Google Cloud (Anthropic managed) it returns 400.
+claude-fable-5-2, claude-mythos-5-2, claude-opus-5-5 (available); claude-opus-5 (research preview, beta header); claude-opus-4-8 (fast mode removed on November 30, 2026; speed fast returns an error). Other models: not stated in docs. Claude Opus 4.6 with speed fast silently runs at standard speed on the Claude API when the beta header is sent (usage.speed shows "standard"); on Google Cloud (Anthropic managed) it returns 400.
 
 ### Cost impact
 
-Premium per-token pricing on the full context window, including requests over 200k input tokens. Fast prices per MTok (input / output): Fable 5.2 and Mythos 5.2 $16 / $80 USD; Opus 5.5 $8 / $40 USD; Opus 5 and Opus 4.8 $10 / $50 USD. Prompt caching multipliers and data residency multipliers stack on top. On Google managed, Google Cloud sets the fast prices.
+Premium per-token pricing on the full context window, including requests over 200k input tokens. Fast prices per MTok (input / output): Fable 5.2 and Mythos 5.2 $16 / $80 USD; Opus 5.5 $8 / $40 USD; Opus 5 $10 / $50 USD. Prompt caching multipliers and data residency multipliers stack on top. On Google managed, Google Cloud sets the fast prices.
 
 ### Limits
 
@@ -442,8 +442,8 @@ Premium per-token pricing on the full context window, including requests over 20
 - Fast mode rate limit: separate from standard limits; exact per-minute values not stated in docs (read from the anthropic-fast-input-tokens-* and anthropic-fast-output-tokens-* response headers or the Console Rate limits page)
 - Default fast-mode rate limit applies in Start, Build and Scale usage tiers; Evaluation tier must move up a tier
 - Automatic SDK retries on fast-mode 429: 2 by default (max_retries)
-- Opus 5 and Opus 4.8 require header fast-mode-2026-02-01
-- Opus 4.8 fast requests error after November 30, 2026
+- Opus 5 requires header fast-mode-2026-02-01
+- Opus 4.8 fast requests have errored since November 30, 2026
 
 ### Cannot combine with
 
@@ -460,7 +460,7 @@ Premium per-token pricing on the full context window, including requests over 20
 - Setting max_retries to 0 on the fast request also disables retries for overloaded and 5xx errors; the page's fallback example resends those itself
 - Check usage.speed in the response: it is "fast" only when the fast path ran; Claude Opus 4.6 with the beta header silently returns "standard"
 - On Microsoft Foundry, passing speed on a standard deployment errors; leave speed out and send to the -fast deployment instead
-- Opus 4.8 fast requests stop working after November 30, 2026 with an error
+- A request with speed fast to claude-opus-4-8 returns an error: remove speed, or move to Opus 5.5 (a Managed Agents agent that sets speed fast on Opus 4.8 needs an update that leaves speed out)
 - Fast mode improves output tokens per second, not time to first token, so short replies gain little
 - Prompt caching multipliers and data residency multipliers stack on the fast price
 
@@ -469,7 +469,7 @@ Premium per-token pricing on the full context window, including requests over 20
 - Streaming or interactive responses from Opus 5.5, Fable 5.2 or Mythos 5.2 where output speed is the bottleneck
 - Long generations such as large refactors or reports where tokens per second dominates wall-clock time
 - Fast requests returning 429 with a retry-after header that you want to ride out or fall back from
-- Code that sends speed: "fast" to claude-opus-4-8 or Opus 5 and gets errors (check the beta header and removal date)
+- Code that sends speed: "fast" to claude-opus-4-8 (fast mode was removed on 2026-11-30) or to Opus 5 and gets errors (check the model and, for Opus 5, the beta header)
 - Foundry deployment that needs the -fast model IDs
 
 ### Not when
@@ -518,7 +518,7 @@ Set request field service_tier: "auto" (default) or "standard_only". Priority Ti
 
 ### Models
 
-Messages API table lists: claude-fable-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Priority Tier is supported on all available models except Claude Fable 5.2, Fable 5.1, Haiku 5.5, Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5 and Sonnet 5 (as listed on the page). Managed Agents: not available.
+Messages API table lists: claude-fable-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Priority Tier is supported on all available models except Claude Fable 5.2, Fable 5.1, Haiku 5.5, Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5 and Sonnet 5 (as listed on the page). Managed Agents: not available.
 
 ### Cost impact
 
@@ -877,7 +877,7 @@ Request field thinking: {"type": "enabled", "budget_tokens": N} with N at least 
 
 ### Models
 
-Page frontmatter lists claude-mythos-preview, claude-haiku-4-5-20251001, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101 and claude-sonnet-4-5-20250929. Availability table: Available for Claude Mythos Preview, Haiku 4.5, Opus 4.5, Sonnet 4.5; Deprecated for Opus 4.6 and Sonnet 4.6. Models numbered 4.7 and higher (named examples: Opus 5.5, Sonnet 5, Sonnet 5.5, Fable 5.2, Fable 5.1, Haiku 5.5) reject type enabled with a 400 error. Managed Agents: not available; on Claude 4.5 models it turns on manual thinking with a fixed budget you cannot change.
+Page frontmatter lists claude-mythos-preview, claude-haiku-4-5-20251001, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. The page says Opus 4.5 is deprecated and Sonnet 4.5 is retired (2026-11-30) on Anthropic-operated platforms. Availability table: Available for Claude Mythos Preview, Haiku 4.5, Opus 4.5; Deprecated for Opus 4.6 and Sonnet 4.6. Models numbered 4.7 and higher (named examples: Opus 5.5, Sonnet 5, Sonnet 5.5, Fable 5.2, Fable 5.1, Haiku 5.5) reject type enabled with a 400 error. Managed Agents: not available; on Claude 4.5 models it turns on manual thinking with a fixed budget you cannot change.
 
 ### Cost impact
 
