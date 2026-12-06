@@ -7,8 +7,8 @@ import { dirname, isAbsolute, join, parse, relative, resolve } from 'node:path';
 import type { CatalogBundle, SourceChannel } from '../catalog/types.js';
 import { readBundledCatalog, resolveSkill, resolveClosure } from '../catalog/index.js';
 import {
-  readRetiredCatalog, retiredAddMessage, retiredDoctorLine, retiredKeptLine, retiredLine, retiredRemovedLine,
-  type RetiredCatalog, type RetiredNotice,
+  readRetiredCatalog, retiredAddMessage, retiredDoctorLine, retiredKeptLine, retiredRecord, retiredRemovedLine,
+  type RetiredCatalog,
 } from '../catalog/retired.js';
 import { installSkills, planRetiredRoots, removeSkills, updateSkills } from '../engine/index.js';
 import type { EnginePorts, InstallRequest, InstallState, InstallTarget, OperationResult, TransactionJournal } from '../engine/types.js';
@@ -337,15 +337,6 @@ function failed(invocation: CliInvocation, code: string, message: string, exitCo
     ...(extra.data === undefined ? {} : { data: extra.data }),
   });
   return { result, exitCode };
-}
-
-/** What `show` returns for a retired id and `add` lists in its JSON error: the pointer's install steps and the printed line. */
-function retiredRecord(notice: RetiredNotice) {
-  return {
-    kind: 'retired', id: notice.id, retiredIn: notice.retiredIn, title: notice.pointer.title, summary: notice.pointer.summary,
-    pointer: notice.pointer.id, homepage: notice.pointer.homepage, install: notice.pointer.install, url: notice.url,
-    message: retiredLine(notice),
-  };
 }
 
 /**

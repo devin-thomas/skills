@@ -64,6 +64,15 @@ export function retiredLine(notice: RetiredNotice): string {
   return `${notice.id} left the Uppercut Labs skills catalog in ${notice.retiredIn}. It ships with ${notice.pointer.title}: ${notice.install}. Details: ${notice.url}`;
 }
 
+/** What `show` returns for a retired id, in the CLI and in the loopback MCP server, and what `add` lists in its JSON error. */
+export function retiredRecord(notice: RetiredNotice) {
+  return {
+    kind: 'retired', id: notice.id, retiredIn: notice.retiredIn, title: notice.pointer.title, summary: notice.pointer.summary,
+    pointer: notice.pointer.id, homepage: notice.pointer.homepage, install: notice.pointer.install, url: notice.url,
+    message: retiredLine(notice),
+  };
+}
+
 /** The message of the `retired-skill` error: one line per retired id, then the closing line. */
 export function retiredAddMessage(notices: readonly RetiredNotice[]): string {
   return [...notices.map(retiredLine), 'Nothing was installed.'].join('\n');

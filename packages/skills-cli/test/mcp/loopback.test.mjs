@@ -75,3 +75,27 @@ test('loopback MCP rejects non-loopback Host and Origin headers', async (t) => {
   });
   assert.equal(response.status, 403);
 });
+
+test('loopback MCP answers show for a retired id with its pointer entry, and still refuses an unknown id', async (t) => {
+  const server = await startLoopbackMcpServer();
+  t.after(() => server.close());
+  const call = async (id, name) => {
+    const listed = await jsonFrom(await post(server.url, { jsonrpc: '2.0', id: 10, method: 'tools/list', params: {} }, '2025-11-25'));
+    const tool = listed.result.tools.find((candidate) => candidate.name.includes('catalog.show')).name;
+    return jsonFrom(await post(server.url, { jsonrpc: '2.0', id, method: 'tools/call', params: { name: tool, arguments: { id: name } } }, '2025-11-25'));
+  };
+
+  const retired = await call(11, 'perfect-playlist');
+  assert.ok(!retired.result.isError, JSON.stringify(retired));
+  const text = JSON.stringify(retired.result);
+  assert.match(text, /perfect-playlist left the Uppercut Labs skills catalog in 2\.0\.0\. It ships with Perfect Playlist: python -m pip install perfect-playlist\. Details: https:\/\/starter\.uppercut-labs\.com\/skills\/perfect-playlist/);
+  assert.doesNotMatch(text, /Nothing was installed|Unknown skill/);
+  const data = JSON.parse(retired.result.content[0].text).result;
+  assert.equal(data.kind, 'retired');
+  assert.equal(data.pointer, 'perfect-playlist');
+  assert.equal(data.retiredIn, '2.0.0');
+  assert.equal(data.install[0].kind, 'pypi');
+
+  const unknown = await call(12, 'no-such-skill');
+  assert.ok(unknown.result?.isError || unknown.error, JSON.stringify(unknown));
+});
