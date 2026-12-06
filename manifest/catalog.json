@@ -38,7 +38,7 @@
       "summary": "Turn a rough idea into an implementation-ready build pack through structured design grilling and specification.",
       "category": "plan",
       "order": 3,
-      "version": "1.2.0",
+      "version": "1.3.0",
       "relatedSkills": [
         "quick-build",
         "task-execution-prompt"
