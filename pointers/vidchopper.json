@@ -35,7 +35,7 @@
     },
     {
       "kind": "repository",
-      "text": "Copy the three vidchopper skill folders into your agent's skills folder",
+      "text": "Copy the three vidchopper skill folders into your agent’s skills folder",
       "url": "https://github.com/devin-thomas/vid-chopper/blob/main/packaging/agent-skills/README.md"
     }
   ],

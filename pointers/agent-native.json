@@ -21,7 +21,7 @@
     },
     {
       "kind": "repository",
-      "text": "Copy the skill/agent-native folder (SKILL.md and references/) into your agent's skills folder; the npm package carries it under node_modules/@uppercut-labs/agent-native/skill/agent-native/",
+      "text": "Copy the skill/agent-native folder (SKILL.md and references/) into your agent’s skills folder; the npm package carries it under node_modules/@uppercut-labs/agent-native/skill/agent-native/",
       "url": "https://github.com/uppercut-labs/agent-native/blob/main/docs/for-agents.md"
     }
   ],
