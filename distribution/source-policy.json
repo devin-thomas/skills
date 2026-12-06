@@ -2,12 +2,7 @@
   "schemaVersion": 2,
   "description": "Where catalog skills that are not a top-level <id>/ folder of this repository come from, and which other repositories a dvn.json resource may name. An external skill keeps the commit the last release pinned (manifest/catalog.lock.json); the release command never moves it, so upstream changes never block a release.",
   "catalogRepository": "devin-thomas/skills",
-  "external": {
-    "vidchopper-cli": {
-      "repository": "devin-thomas/vid-chopper",
-      "path": ".agents/skills/vidchopper-cli/"
-    }
-  },
+  "external": {},
   "resourceRepositories": [
     "devin-thomas/starter-pack"
   ]

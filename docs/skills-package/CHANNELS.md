@@ -45,7 +45,7 @@ its object type through the source provider. Reject unsupported source refs inst
 
 ## Allowed sources
 
-The current owned catalog references `devin-thomas/skills`, `devin-thomas/starter-pack`, and `devin-thomas/vid-chopper`.
+The current owned catalog's skills all come from `devin-thomas/skills`; a `dvn.json` may also name files in `devin-thomas/starter-pack`.
 Approve those source identities and their public skill subtrees in distribution policy. Only catalog-selected skill
 roots and explicitly declared supporting resources may be included. Reject a manifest pointing outside the allowed
 identity/path set even when it says `ownedBy: devin-thomas` or `public: true`.

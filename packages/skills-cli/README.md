@@ -96,6 +96,6 @@ For package consumers, the `./agent-native` export supplies a scoped capability 
 
 ## Source and release boundary
 
-The catalog is authored in the repository's `manifest/skills.json`. The bundled snapshot is compiled from pinned commits in three reviewed public source repositories. The package and approved bundled skill snapshots use [MIT](LICENSE); the [notice](NOTICE.md) records Starter Pack and VidChopper sources and the limits of the Starter Pack permission. Only public skills are bundled; the package contains no private skills and depends on none.
+The catalog is authored in the repository's `manifest/catalog.json`, and the bundle is compiled from the skill folders of the release commit in `devin-thomas/skills`. The package and approved bundled skill snapshots use [MIT](LICENSE); the [notice](NOTICE.md) records the sources and the limits of the Starter Pack permission. Only public skills are bundled; the package contains no private skills and depends on none.
 
 Each release is accepted by the repository's local [release gate](../../distribution/README.md#release-gate), which tests the exact tarball later uploaded to npm and GitHub. The gate verifies source and package behavior only. It does not prove a skill is registered or discovered in a particular host; native host results are recorded separately in the [release record](../../docs/skills-package/RELEASE.md), and hosts without recorded results are unverified.

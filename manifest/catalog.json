@@ -353,29 +353,6 @@
       "prerequisites": []
     },
     {
-      "id": "vidchopper-cli",
-      "title": "VidChopper CLI",
-      "summary": "Plan, review, export, and verify local video chapter clips with VidChopperCLI and ChapterFiles on Windows and Apple Silicon macOS.",
-      "category": "specialized",
-      "order": 2,
-      "version": "1.2.0",
-      "relatedSkills": [],
-      "prerequisites": [
-        {
-          "platform": "windows",
-          "reason": "Supported on Windows 10/11 x64"
-        },
-        {
-          "platform": "macos",
-          "reason": "Supported on macOS 15+ Apple Silicon"
-        },
-        {
-          "application": "VidChopperCLI 1.2.0",
-          "reason": "Verified against VidChopperCLI 1.2.0 / schema 1 / skill-contract 1"
-        }
-      ]
-    },
-    {
       "id": "desktop-app",
       "title": "Desktop App",
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
@@ -416,16 +393,6 @@
           "reason": "Uses watch-this-video for the video evidence"
         }
       ]
-    },
-    {
-      "id": "perfect-playlist",
-      "title": "Perfect Playlist",
-      "summary": "Build exact Spotify playlists using the Perfect Playlist CLI with structured music selection.",
-      "category": "specialized",
-      "order": 6,
-      "version": "1.1.0",
-      "relatedSkills": [],
-      "prerequisites": []
     },
     {
       "id": "claude-api-features",

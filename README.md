@@ -43,7 +43,6 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Turn a video into a skill | [watch-this](watch-this/SKILL.md) | A tested, reusable skill built from a video's evidence; requires watch-this-video |
 | Make screen footage readable on a phone | [mobile-readability-check](mobile-readability-check/SKILL.md) | Phone-size frames and measured text heights for each screen shot, with recapture requests for the ones that fail |
 | Build or repair PWA behavior | [pwa-development](pwa-development/SKILL.md) | Install, offline, update, and recovery behavior with platform evidence |
-| Make or inspect an exact Spotify playlist | [perfect-playlist](perfect-playlist/SKILL.md) | Deterministic selected-track workflow; requires its CLI and Spotify access for service operations |
 
 Quick Build and Grill to Build are alternative starting points, not mandatory consecutive interviews. Use a sweep when an app exists; add a showcase when requested. Repeated execution and specialist tools are optional. See each skill's README where supplied for examples and dependencies.
 

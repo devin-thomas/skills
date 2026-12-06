@@ -31,7 +31,7 @@ It refuses any commit but the one that brought the `Release <version>` commit on
 
 Then run `npm run sync-skills -- <version>` in `devin-thomas/starter-pack` and `devin-thomas/starter-pack-v2`.
 
-External skills (listed in [`source-policy.json`](source-policy.json) `external`, today only `vidchopper-cli`) keep the commit the last release pinned. The release never moves them, so their upstream changes never block it. `--source-repo owner/repo=PATH` uses a local checkout of such a repository instead of a fresh clone.
+External skills (listed in [`source-policy.json`](source-policy.json) `external`, which is empty while every skill lives in this repository) keep the commit the last release pinned. The release never moves them, so their upstream changes never block it. `--source-repo owner/repo=PATH` uses a local checkout of such a repository instead of a fresh clone.
 
 ## The distribution artifact
 
