@@ -29,7 +29,7 @@ $utf8 = New-Object Text.UTF8Encoding $false
 $cargo = @"
 [package]
 name = "$Name"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 
 [dependencies]

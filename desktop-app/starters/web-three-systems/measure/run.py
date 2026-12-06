@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["uppercut-windows-window-capture==0.1.0"]
+# dependencies = ["uppercut-windows-window-capture==1.0.0"]
 # ///
 """Measure the app in its development shell: start-up, displayed frames, memory, idle CPU.
 

@@ -18,13 +18,13 @@ int main(int argc, char **argv) {
   int events = 0;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--capabilities") == 0) {
-      fputs("{\"schema\":\"example-placeholder\",\"schema_version\":\"1.0\",\"tool\":\"example-tool\",\"tool_version\":\"0.0.0\",\"events\":[]}\n", stdout);
+      fputs("{\"schema\":\"example-placeholder\",\"schema_version\":\"1.0\",\"tool\":\"example-tool\",\"tool_version\":\"1.0.0\",\"events\":[]}\n", stdout);
       return 0;
     }
     if (strcmp(argv[i], "--events") == 0) events = 1;
   }
   if (events) {
-    fputs("{\"type\":\"hello\",\"seq\":0,\"t_ms\":0,\"schema\":\"example-events\",\"schema_version\":\"1.0\",\"tool\":\"example-tool\",\"tool_version\":\"0.0.0\",\"pid\":0}\n", stdout);
+    fputs("{\"type\":\"hello\",\"seq\":0,\"t_ms\":0,\"schema\":\"example-events\",\"schema_version\":\"1.0\",\"tool\":\"example-tool\",\"tool_version\":\"1.0.0\",\"pid\":0}\n", stdout);
     fputs("{\"type\":\"error\",\"seq\":1,\"t_ms\":0,\"code\":\"INTERNAL\",\"message\":\"this is the placeholder tool\",\"details\":{}}\n", stdout);
   } else {
     fputs("example-tool: this is the placeholder; build the real tool\n", stderr);
