@@ -324,6 +324,78 @@ export function externalResources(bytes) {
   }));
 }
 
+/**
+ * Every catalog skill's dvn.json names its own folder's files by their git blob ids. Files it
+ * names in other repositories are compared with that repository's default branch for skills this
+ * release adds or changes, and a difference fails the release. For the other skills the same
+ * comparison runs and a difference is reported as drift, which never fails a release: it says a
+ * file the skill names (for example a Starter Pack page) changed after the skill's last release.
+ */
+export function verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }) {
+  const bundled = new Set(catalog.skills.map(({ id }) => id));
+  const problems = [];
+  const external = new Set();
+  const skipped = [];
+  const drift = [];
+  let resources = 0;
+  for (const entry of catalog.skills) {
+    const skill = skills.get(entry.id);
+    const declarationFile = skill.files.get('dvn.json');
+    if (!declarationFile) continue;
+    const bytes = readBlobs(skill.root, [declarationFile.blob]).get(declarationFile.blob);
+    const declaration = JSON.parse(bytes.toString('utf8'));
+    if (declaration.skillName !== entry.id) problems.push(`${entry.id}: declaration skillName ${declaration.skillName}`);
+    if (declaration.skillBlobSha !== skill.files.get('SKILL.md').blob) problems.push(`${entry.id}: skillBlobSha ${declaration.skillBlobSha} != ${skill.files.get('SKILL.md').blob}`);
+    for (const resource of declaration.resources ?? []) {
+      resources += 1;
+      const relativePath = `${resource.root ? `${resource.root}/` : ''}${resource.path}`;
+      if (!resource.repository) {
+        const actual = skill.files.get(relativePath)?.blob;
+        if (actual !== resource.gitBlobSha) problems.push(`${entry.id}: local resource ${relativePath} is ${actual || 'missing'}, declared ${resource.gitBlobSha}`);
+      }
+    }
+    const others = externalResources(bytes);
+    if (!others.length) {
+      // nothing in other repositories
+    } else if (skill.source.commit) {
+      skipped.push(entry.id);
+    } else if (!changedIds.has(entry.id)) {
+      skipped.push(entry.id);
+      for (const resource of others) {
+        if (!policy.resourceRepositories.includes(resource.repository)) continue;
+        try {
+          const root = provide(resource.repository);
+          const ref = record.sources[resource.repository].compareRef;
+          const current = spawnSync('git', ['rev-parse', `${ref}:${resource.path}`], { cwd: root, encoding: 'utf8' }).stdout.trim();
+          if (current !== resource.blob) drift.push(`${entry.id}: ${resource.repository}/${resource.path} is ${current || 'missing'} on ${ref}, declared ${resource.blob}`);
+        } catch (error) {
+          drift.push(`${entry.id}: ${resource.repository}/${resource.path} could not be compared (${error.message.split('\n')[0]})`);
+        }
+      }
+    } else {
+      for (const resource of others) {
+        if (!policy.resourceRepositories.includes(resource.repository)) { problems.push(`${entry.id}: resource repository ${resource.repository} is not listed in distribution/source-policy.json`); continue; }
+        const root = provide(resource.repository);
+        const ref = record.sources[resource.repository].compareRef;
+        const current = spawnSync('git', ['rev-parse', `${ref}:${resource.path}`], { cwd: root, encoding: 'utf8' }).stdout.trim();
+        if (current !== resource.blob) problems.push(`${entry.id}: ${resource.repository}/${resource.path} is ${current || 'missing'} on ${ref}, declared ${resource.blob}`);
+      }
+    }
+    for (const dependency of declaration.dependencies ?? []) {
+      const [namespace, id] = String(dependency.canonicalId).split('/');
+      if (namespace === 'private') problems.push(`${entry.id}: public bundle depends on ${dependency.canonicalId}`);
+      else if (namespace === 'public') {
+        if (!bundled.has(id)) problems.push(`${entry.id}: dependency ${dependency.canonicalId} is not bundled`);
+      } else external.add(dependency.canonicalId);
+    }
+  }
+  if (problems.length) throw new Error(problems.join('\n'));
+  const driftLine = drift.length
+    ? `; drift in unchanged skills, not blocking (${drift.length}): ${drift.join(' | ')}`
+    : '; drift in unchanged skills: none';
+  return `${resources} resources; unchanged skills compared with other repositories for drift only: ${skipped.join(', ') || 'none'}${driftLine}; external stage references: ${[...external].sort().join(', ') || 'none'}`;
+}
+
 // ---------------------------------------------------------------------------
 // skill trees
 

@@ -14,7 +14,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   checkReleaseRules, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, lastReleaseTag, NOTES_INTRO_END,
-  previousRelease, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, versionMentions, writeVersionMentions,
+  previousRelease, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, verifyDeclarations, versionMentions, writeVersionMentions,
 } from '../distribution/release-lib.mjs';
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -121,6 +121,92 @@ test('release notes are written from the lock diff under the marker, with a plac
   assert.match(written, /Skills changed: `g` 1\.2\.0 to 1\.3\.0/);
   assert.ok(written.indexOf('## 2.0.0') < written.indexOf('## 1.7.0'));
   assert.match(extractReleaseNotes(written, '2.0.0'), /Skills added: `n` 1\.0\.0/);
+});
+
+// ---------------------------------------------------------------------------
+// The release gate's declaration check for files a skill names in other repositories. Two
+// throwaway Git repositories stand in for the skill's repository and the other one; nothing is
+// fetched. The gate fails a release only when verifyDeclarations throws.
+
+const SITE = 'owner/site';
+const SITE_FILE = 'content/page.md';
+
+function declarationFixture(t, { siteText }) {
+  const parent = mkdtempSync(join(tmpdir(), 'uppercut-skills-declaration-test-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const git = (cwd, args, input) => {
+    const result = spawnSync('git', ['-c', 'user.name=Gate Test', '-c', 'user.email=gate-test@example.invalid', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8', input });
+    assert.equal(result.status, 0, `git ${args.join(' ')}: ${result.stderr}`);
+    return result.stdout.trim();
+  };
+  const skillRoot = join(parent, 'skills');
+  const siteRoot = join(parent, 'site');
+  for (const directory of [skillRoot, siteRoot]) {
+    mkdirSync(directory);
+    git(directory, ['init', '--quiet']);
+  }
+  mkdirSync(join(siteRoot, 'content'));
+  writeFileSync(join(siteRoot, SITE_FILE), siteText);
+  git(siteRoot, ['add', '--', SITE_FILE]);
+  git(siteRoot, ['commit', '--quiet', '-m', 'site']);
+
+  const skillBlob = gitBlobId(Buffer.from('skill\n'));
+  const declared = gitBlobId(Buffer.from('declared\n'));
+  const declaration = Buffer.from(`${JSON.stringify({
+    schemaVersion: 1, skillName: 'demo', skillBlobSha: skillBlob, auditComplete: true,
+    resources: [{ key: 'page', path: 'page.md', root: 'content', repository: SITE, gitBlobSha: declared }],
+  }, null, 2)}\n`);
+  const declarationBlob = git(skillRoot, ['hash-object', '-w', '--stdin'], declaration.toString());
+  assert.equal(declarationBlob, gitBlobId(declaration));
+  const skills = new Map([['demo', {
+    root: skillRoot,
+    source: { repository: 'devin-thomas/skills', path: 'demo/' },
+    files: files({ 'SKILL.md': skillBlob, 'dvn.json': declarationBlob }),
+  }]]);
+  const current = git(siteRoot, ['rev-parse', `HEAD:${SITE_FILE}`]);
+  const verify = ({ changed, provide = () => siteRoot }) => verifyDeclarations({
+    catalog: { skills: [skill('demo', '1.0.0')] },
+    policy: { resourceRepositories: [SITE] },
+    skills,
+    changedIds: new Set(changed ? ['demo'] : []),
+    provide,
+    record: { sources: { [SITE]: { compareRef: 'HEAD' } } },
+  });
+  return { verify, declared, current };
+}
+
+test('an unchanged skill whose named file differs on the other repository is reported as drift and passes', (t) => {
+  const { verify, declared, current } = declarationFixture(t, { siteText: 'newer\n' });
+  assert.notEqual(current, declared);
+  const detail = verify({ changed: false });
+  assert.match(detail, /unchanged skills compared with other repositories for drift only: demo/);
+  assert.ok(detail.includes(`drift in unchanged skills, not blocking (1): demo: ${SITE}/${SITE_FILE} is ${current} on HEAD, declared ${declared}`), detail);
+});
+
+test('an unchanged skill whose named file matches reports no drift', (t) => {
+  const { verify, declared } = declarationFixture(t, { siteText: 'declared\n' });
+  const detail = verify({ changed: false });
+  assert.match(detail, /; drift in unchanged skills: none;/);
+  assert.ok(!detail.includes(declared), 'no blob ids are listed when nothing drifted');
+});
+
+test('an unchanged skill whose other repository cannot be fetched is reported as could not be compared and passes', (t) => {
+  const { verify } = declarationFixture(t, { siteText: 'declared\n' });
+  const detail = verify({ changed: false, provide: () => { throw new Error('could not clone owner/site: offline'); } });
+  assert.ok(detail.includes(`drift in unchanged skills, not blocking (1): demo: ${SITE}/${SITE_FILE} could not be compared (could not clone owner/site: offline)`), detail);
+});
+
+test('a changed skill whose named file differs on the other repository fails the gate', (t) => {
+  const { verify, declared, current } = declarationFixture(t, { siteText: 'newer\n' });
+  assert.throws(() => verify({ changed: true }), (error) => {
+    assert.ok(error.message.includes(`demo: ${SITE}/${SITE_FILE} is ${current} on HEAD, declared ${declared}`), error.message);
+    return true;
+  });
+});
+
+test('a changed skill whose named file matches passes the gate', (t) => {
+  const { verify } = declarationFixture(t, { siteText: 'declared\n' });
+  assert.doesNotThrow(() => verify({ changed: true }));
 });
 
 // ---------------------------------------------------------------------------
