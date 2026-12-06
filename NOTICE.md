@@ -16,6 +16,9 @@ The npm bundle also contains `vidchopper-cli` copied from a pinned revision of
 in `manifest/catalog.lock.json`. See the [package notice](packages/skills-cli/NOTICE.md)
 for the exact sources and scope of the release permission.
 
+The "Talk to a beginner" section of `starter-pack` and `computer-setup` adapts the wait-what skill by Matt
+Pocock (https://github.com/mattpocock/skills), which is MIT licensed, Copyright (c) 2026 Matt Pocock.
+
 The MIT grant in the package license covers the approved npm bundle. The
 skills in the `beta/` folder are MIT licensed under
 [their own license](https://github.com/devin-thomas/skills/blob/beta/beta/LICENSE),

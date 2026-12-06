@@ -25,6 +25,9 @@ Devin Thomas. `claude-api-features` and `claude-api-usage` summarize Anthropic's
 2026-11-17; that documentation belongs to Anthropic, each card links its source page, and no page is reproduced
 beyond brief quotes and short snippets.
 
+The "Talk to a beginner" section of `starter-pack` and `computer-setup` adapts the wait-what skill by Matt
+Pocock ([mattpocock/skills](https://github.com/mattpocock/skills)), which is MIT licensed, Copyright (c) 2026 Matt Pocock.
+
 The original Starter Pack repository retains its own restrictive rights notice.
 The package permission above applies to the two included skill snapshots; it
 does not relicense the rest of that application, course, curriculum, templates,

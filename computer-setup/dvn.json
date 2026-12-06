@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "computer-setup",
-  "skillBlobSha": "a63880bd3be0d88732050229dece9dc2c480df39",
+  "skillBlobSha": "ae30ca8427349202827d43c0b72c58d4b82c273c",
   "auditComplete": true,
   "resources": [
     {
       "key": "requirements",
       "path": "workbench-steps.json",
-      "gitBlobSha": "b40dd39bc97d1b12a77e8c2b7e660043bc50cdde",
+      "gitBlobSha": "4a51aeaade5591a40abb70f726361633991ee296",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "content"
@@ -63,7 +63,7 @@
     {
       "key": "setup-manifest",
       "path": "computer-setup.manifest.json",
-      "gitBlobSha": "a745fd3ed9a54304c96d1f96f886f79748d59bb7",
+      "gitBlobSha": "24a377025f7397459d7b2fd803ed190b828138a2",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
