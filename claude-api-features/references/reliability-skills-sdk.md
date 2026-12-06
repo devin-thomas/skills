@@ -1,6 +1,6 @@
 # reliability skills sdk: Claude API features
 
-Built from the Claude docs on 2026-11-17. Each card was checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
+Last checked against the live Claude docs pages on 2026-12-06: page paths, model lists, beta header names, platform statuses and the deprecation and fast-mode facts. Each card was first checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
 
 ## Feature index
 
@@ -47,7 +47,7 @@ Messages API: set container with skill_ids (pptx, xlsx, docx or pdf for pre-buil
 
 ### Models
 
-All models. Docs say "Agent Skills are available on every model." The frontmatter supportedModels list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+All models. Docs say "Agent Skills are available on every model." The frontmatter supportedModels list: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -372,7 +372,7 @@ inference_geo "us" costs 1.1x the standard rate across all token categories (inp
 
 ### Cannot combine with
 
-- Requests with inference_geo on Claude Opus 4.5, Sonnet 4.5, Haiku 4.5 or earlier return HTTP 400.
+- Requests with inference_geo on models earlier than Claude 4.6 (Opus 4.5, Haiku 4.5 and older) return HTTP 400.
 - inference_geo not in the workspace allowed_inference_geos returns HTTP 400.
 - inference_geo is not available through the OpenAI SDK compatibility endpoint (not stated in docs: exact error code for this case).
 - Bedrock, Google Cloud (Google managed) and Microsoft Foundry: inference_geo is not applicable; the page does not give an error for sending it there (not stated in docs).
@@ -393,7 +393,7 @@ inference_geo "us" costs 1.1x the standard rate across all token categories (inp
 ### Use when
 
 - A contract or compliance rule requires model inference to stay in the US (for example, a HIPAA or data-residency requirement), so each request needs inference_geo "us".
-- A request returns HTTP 400 with an inference_geo error on Opus 4.5, Sonnet 4.5 or Haiku 4.5: this feature applies and the model must move to 4.6 or later, or the parameter removed.
+- A request returns HTTP 400 with an inference_geo error on Opus 4.5, Haiku 4.5 or another model earlier than 4.6: this feature applies and the model must move to 4.6 or later, or the parameter removed.
 - A workspace must block non-US inference for all keys: set allowed_inference_geos ["us"] and default_inference_geo "us" in workspace settings.
 - A Batch API job where some requests must run in the US: set inference_geo per batch request.
 - Managed Agents sessions must run inference in one geography: pin inference_geo on the agent model config, with a per-session override at creation.
@@ -451,7 +451,7 @@ SDK tracing: install the SDK and register a tracer provider (page sdk). API trac
 
 ### Models
 
-All models (beta on every model). Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+All models (beta on every model). Frontmatter lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -531,7 +531,7 @@ Console: open the organization's OpenTelemetry settings page (platform.claude.co
 
 ### Models
 
-Listed as all models, includes claude-fable-5-2, claude-mythos-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929 and earlier 5.x versions ("beta on every model"). Spans are not emitted for the OpenAI-compatible endpoint.
+Listed as all models, includes claude-fable-5-2, claude-mythos-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101 and earlier 5.x versions ("beta on every model"). Spans are not emitted for the OpenAI-compatible endpoint.
 
 ### Cost impact
 
@@ -632,7 +632,7 @@ Upgrade the SDK (pip install --upgrade anthropic), register an OpenTelemetry Tra
 
 ### Models
 
-Beta on every model; supportedModels lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Beta on every model; supportedModels lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -739,7 +739,7 @@ Client-side only, no request field: pass a function in the client constructor, e
 
 ### Models
 
-The page's featureMetadata lists these as supported: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Middleware runs in the SDK, so it does not depend on the model.
+The page's featureMetadata lists these as supported: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Middleware runs in the SDK, so it does not depend on the model.
 
 ### Cost impact
 
@@ -819,7 +819,7 @@ Always on
 
 ### Models
 
-claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929
+claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101
 
 ### Cost impact
 
@@ -911,7 +911,7 @@ Add Swift package ClaudeForFoundationModels, import it with FoundationModels, pa
 
 ### Models
 
-Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Model IDs are `ClaudeModel` values (constants mirror API IDs, e.g. `.opus5` is `claude-opus-5`); IDs not compiled in need explicit capabilities.
+Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Model IDs are `ClaudeModel` values (constants mirror API IDs, e.g. `.opus5` is `claude-opus-5`); IDs not compiled in need explicit capabilities.
 
 ### Cost impact
 
@@ -991,7 +991,7 @@ Point the OpenAI client at base_url="https://api.anthropic.com/v1/" with a Claud
 
 ### Models
 
-Every model listed in the page's supportedModels: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. The Availability section says it is available on every model.
+Every model listed in the page's supportedModels: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. The Availability section says it is available on every model.
 
 ### Cost impact
 

@@ -4,7 +4,7 @@
 
 - Official client tooling: the `ant` CLI, Python and TypeScript SDKs (retries, timeouts, httpx2, request IDs), SDK middleware, and the OpenAI SDK compatibility layer.
 - Claude Platform release notes: prices, cache read price cuts, automatic caching, cache diagnostics, fast mode, refusal billing, removed parameters, tokenizer inflation, message threads, compaction, usage analytics.
-- Evidence status: this file began as a release-note digest read by a single reader. The price table, cache read multipliers, the 300k batch header model list, automatic caching platform support, fast mode status and the sampling-parameter rule were re-checked against about-claude/pricing.md, build-with-claude/batch-processing.md, prompt-caching.md, fast-mode.md and api/migration-2026-10-21.md on 2026-11-17 and corrected. Other numbers are still single-reader; where a release note is superseded, the current page is named inline.
+- Evidence status: this file began as a release-note digest read by a single reader. The price table, cache read multipliers, the 300k batch header model list, automatic caching platform support, fast mode status and the sampling-parameter rule were re-checked against about-claude/pricing.md, build-with-claude/batch-processing.md, prompt-caching.md, fast-mode.md and api/migration-2026-10-21.md on 2026-12-06 and corrected. Other numbers are still single-reader; where a release note is superseded, the current page is named inline.
 - Other-language SDK samples were stripped from the source, so some details (for example the TypeScript timeout formula) are absent.
 
 ## Recognize the opportunity

@@ -8,7 +8,7 @@ Accepted inputs (files or folders, searched recursively for *.json, *.jsonl, *.n
 Duplicate records of the same message id are counted once.
 
 Prices come from ../references/prices.json (USD per million tokens, verified against the docs pricing
-page on 2026-11-17). Models not in the file are reported with tokens only. Cost is an estimate:
+page on 2026-12-06). Models not in the file are reported with tokens only. Cost is an estimate:
 it ignores fast mode, data residency, tool/web-search/code-execution charges and tokenizer differences.
 
 Usage:

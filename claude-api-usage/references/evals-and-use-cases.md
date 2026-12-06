@@ -6,7 +6,7 @@
 - Worked monthly cost arithmetic, Haiku 5.5 long-prompt price tiers, batching, and the 30 percent tokenizer inflation.
 - Use-case guides: ticket routing, support chat, content moderation, legal summarization, commerce agents.
 - Prompt caching is only mentioned in passing in these guides; see the prompt-caching reference for the real mechanics.
-- Status note: every claim here comes from a single reader of the docs (none cross-verified, none disputed). Prices are as printed in the guides on 2026-11-17; re-check before budgeting.
+- Status note: every claim here comes from a single reader of the docs (none cross-verified, none disputed). Prices are as printed in the guides on 2026-12-06; re-check before budgeting.
 
 ## Recognize the opportunity
 - Every ticket, comment or short item goes to an Opus or Sonnet model for a label or short structured answer: use Haiku 5.5 with effort low (see Model tiering).
@@ -157,7 +157,7 @@ Example uses `max_tokens=16000` and default model `claude-opus-5-5`.
 - Stage writes with server-generated IDs; cart writes accept only product IDs a tool returned in that session. Require approval outside the chat (always-ask permission policy on Managed Agents): "An approval typed in chat approves nothing."
 
 ## Gotchas
-- Stale model ID: the moderation guide's samples hardcode `claude-haiku-4-5-20251001` ("Using the Haiku model for lower costs") while its cost math uses Haiku 5.5 prices. model-deprecations lists the 4.5 ID as Active, retirement "Not sooner than October 15, 2026" (already past as of 2026-11-17). Change to `claude-haiku-5-5` and re-verify output and prices.
+- Stale model ID: the moderation guide's samples hardcode `claude-haiku-4-5-20251001` ("Using the Haiku model for lower costs") while its cost math uses Haiku 5.5 prices. model-deprecations lists the 4.5 ID as Active, retirement "Not sooner than October 15, 2026" (already past as of 2026-12-06). Change to `claude-haiku-5-5` and re-verify output and prices.
 - Visible reasoning prompt: the ticket-routing prompt with `<reasoning>` tags is written for Haiku 5.5 at low effort. On Fable 5.2 (`claude-fable-5-2`), 5.1, 5, Opus 5.5, Opus 5 and Sonnet 5.5, ask for the intent plus a one-sentence summary and keep reasoning in thinking blocks (refusals-and-fallback, "Keep reasoning in thinking blocks"). Moving a chain-of-thought prompt to a larger model can cause refusals or odd output.
 - Tokenizer inflation: Claude 4.7 and later models (and Claude Mythos Preview) produce about 30 percent more tokens for the same text than earlier models. Earlier models about 3.5 English chars/token; guides use 3.5 (moderation) and about 2.8 (legal sample). Char-based estimates are rough: use the token counting endpoint with the exact model.
 - Temperature 0 is not fully deterministic, on first-party and third-party clouds. Do not build exact-match tests, dedupe or snapshot tests on raw model text.

@@ -1,6 +1,6 @@
 # tools server and mcp: Claude API features
 
-Built from the Claude docs on 2026-11-17. Each card was checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
+Last checked against the live Claude docs pages on 2026-12-06: page paths, model lists, beta header names, platform statuses and the deprecation and fast-mode facts. Each card was first checked against its docs page by three Haiku verifiers, and fields they disagreed on were decided by Sonnet. Unstable features (beta, preview, Managed Agents) were read by Sonnet.
 
 ## Feature index
 
@@ -143,7 +143,7 @@ Beta header mcp-client-2025-11-20 (SDK: betas=["mcp-client-2025-11-20"] on clien
 
 ### Models
 
-Beta on every model. Listed: claude-fable-5-2/5-1/5, claude-mythos-5-2/5-1/5, claude-mythos-preview, claude-opus-5-5/5, claude-sonnet-5-5/5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8/4-7/4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929
+Beta on every model. Listed: claude-fable-5-2/5-1/5, claude-mythos-5-2/5-1/5, claude-mythos-preview, claude-opus-5-5/5, claude-sonnet-5-5/5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8/4-7/4-6, claude-sonnet-4-6, claude-opus-4-5-20251101
 
 ### Cost impact
 
@@ -245,7 +245,7 @@ Create a tunnel in Claude Console (or API), deploy cloudflared + proxy (Helm or 
 
 ### Models
 
-Page says research preview on every model; lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929.
+Page says research preview on every model; lists claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101.
 
 ### Cost impact
 
@@ -338,7 +338,7 @@ Add {"type": "code_execution_20260120", "name": "code_execution"} to tools, and 
 
 ### Models
 
-Per the page's supportedModels and Messages API table: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Claude Haiku 4.5 accepts the tool version but does not support programmatic calling. Check capabilities.code_execution.supported from the Models API.
+Per the page's supportedModels and Messages API table: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Claude Haiku 4.5 accepts the tool version but does not support programmatic calling. Check capabilities.code_execution.supported from the Models API.
 
 ### Cost impact
 
@@ -437,7 +437,7 @@ Add a tool entry {"type": "tool_search_tool_regex_20251119", "name": "tool_searc
 
 ### Models
 
-Every model in the page's compatibility table: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929 (deprecated), claude-haiku-4-5-20251001. Claude Opus 4.1 and earlier do not support it. The page also lists claude-mythos-preview in supportedModels.
+Every model in the page's compatibility table: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929 (the page still lists it, but the model was retired on the Claude API on 2026-11-30), claude-haiku-4-5-20251001. Claude Opus 4.1 and earlier do not support it. The page also lists claude-mythos-preview in supportedModels.
 
 ### Cost impact
 
@@ -542,7 +542,7 @@ Add {"type": "web_fetch_20260318", "name": "web_fetch"} to the tools array of a 
 
 ### Models
 
-Page lists supportedModels: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Availability section says every model. Dynamic filtering needs Claude 4.6 or later or Claude Mythos Preview. Mythos Preview is on Claude API and Microsoft Foundry only.
+Page lists supportedModels: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Availability section says every model. Dynamic filtering needs Claude 4.6 or later or Claude Mythos Preview. Mythos Preview is on Claude API and Microsoft Foundry only.
 
 ### Cost impact
 
@@ -643,7 +643,7 @@ Add to tools: {"type": "web_search_20250305", "name": "web_search"} (or web_sear
 
 ### Models
 
-Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Dynamic filtering: Claude 4.6 and later and Claude Mythos Preview. Check capabilities.server_tools.web_search.supported in the Models API.
+Page lists: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Dynamic filtering: Claude 4.6 and later and Claude Mythos Preview. Check capabilities.server_tools.web_search.supported in the Models API.
 
 ### Cost impact
 
@@ -734,7 +734,7 @@ Add to tools: {"type": "code_execution_20250825", "name": "code_execution"}. Use
 
 ### Models
 
-Every supported model accepts all three tool versions. Listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101, claude-sonnet-4-5-20250929. Exception: on Claude Haiku 4.5, programmatic tool calling and REPL state persistence are unavailable, so newer versions behave like code_execution_20250825.
+Every supported model accepts all three tool versions. Listed: claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-mythos-preview, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-haiku-4-5-20251001, claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-5-20251101. Exception: on Claude Haiku 4.5, programmatic tool calling and REPL state persistence are unavailable, so newer versions behave like code_execution_20250825.
 
 ### Cost impact
 

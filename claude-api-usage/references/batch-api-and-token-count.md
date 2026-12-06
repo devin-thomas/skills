@@ -136,7 +136,7 @@ Tool versions: `web_search_20260318`, `web_fetch_20260318` (also `20260309`, `20
 ## Model IDs
 
 - Current IDs: `claude-fable-5-2` (most ambitious work), `claude-opus-5-5` (long-running agents), `claude-sonnet-5-5` (coding and agents), `claude-haiku-5-5` (fastest, high-volume).
-- `claude-sonnet-4-5` and `claude-sonnet-4-5-20250929`: end-of-life November 30, 2026; migrate to `claude-sonnet-5-5`.
+- `claude-sonnet-4-5` and `claude-sonnet-4-5-20250929`: retired on the Claude API on November 30, 2026, so requests return an error; migrate to `claude-sonnet-5-5`.
 - `claude-mythos-preview`: deprecated 2026-06-09 per about-claude/model-deprecations.md, retirement date "to be announced" (the batch API schema text says June 30, 2026, which the deprecations page does not confirm). Migrate to `claude-mythos-5`; do not assume it is already retired or still available.
 - `claude-mythos-5-2` is listed as current with no deprecation notice. The deprecations page shows it Active, with retirement not sooner than November 9, 2027.
 

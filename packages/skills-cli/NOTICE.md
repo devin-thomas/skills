@@ -21,7 +21,7 @@ and the Material Symbols that `material-design` fetches stay under Google's Apac
 dedicated to the public domain under CC0 1.0. `browser-verification` is MIT licensed, Copyright (c) 2026
 Uppercut Labs; `request-trace`, `rescue` and `credential-handoff` are MIT licensed, Copyright (c) 2026
 Devin Thomas. `claude-api-features` and `claude-api-usage` summarize Anthropic's public documentation as of
-2026-11-17; that documentation belongs to Anthropic, each card links its source page, and no page is reproduced
+2026-12-06; that documentation belongs to Anthropic, each card links its source page, and no page is reproduced
 beyond brief quotes and short snippets.
 
 The "Talk to a beginner" section of `starter-pack` and `computer-setup` adapts the wait-what skill by Matt

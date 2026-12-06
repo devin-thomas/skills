@@ -397,7 +397,7 @@
     {
       "id": "claude-api-features",
       "title": "Claude API Features",
-      "summary": "Find which Claude API and Managed Agents features replace hand-written code, with status, exact enable syntax, supported models, limits and incompatibilities, from the docs as of 2026-11-17.",
+      "summary": "Find which Claude API and Managed Agents features replace hand-written code, with status, exact enable syntax, supported models, limits and incompatibilities, from the docs as of 2026-12-06.",
       "category": "specialized",
       "order": 7,
       "version": "1.0.0",
@@ -414,7 +414,7 @@
     {
       "id": "claude-api-usage",
       "title": "Claude API Usage",
-      "summary": "Audit code that calls the Claude API for wasted usage and pick the fixes: prompt caching, Batch, effort, model choice and context management, with prices as of 2026-11-17.",
+      "summary": "Audit code that calls the Claude API for wasted usage and pick the fixes: prompt caching, Batch, effort, model choice and context management, with prices as of 2026-12-06.",
       "category": "specialized",
       "order": 8,
       "version": "1.0.0",

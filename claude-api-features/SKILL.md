@@ -1,13 +1,13 @@
 ---
 name: claude-api-features
-description: Catalog of Claude API and Managed Agents features with status, exact enable syntax, supported models, limits, incompatibilities and recognition triggers, so the right feature gets used instead of hand-rolled code. Use when designing or reviewing anything that calls the Claude API or Agent SDK and a feature might replace custom code (structured outputs, strict tools, tool search, programmatic tool calling, advisor tool, compaction, context editing, memory, Files API, citations, PDFs, vision, batch, effort, fast mode, task budgets, MCP connector, web search/fetch, code execution, Managed Agents, skills, OpenTelemetry), when a feature's beta header, model support or platform availability is in question, or when asked "can the API do X". Pairs with claude-api-usage (cost audits); this skill answers what exists and how to turn it on. Docs as of 2026-11-17.
+description: Catalog of Claude API and Managed Agents features with status, exact enable syntax, supported models, limits, incompatibilities and recognition triggers, so the right feature gets used instead of hand-rolled code. Use when designing or reviewing anything that calls the Claude API or Agent SDK and a feature might replace custom code (structured outputs, strict tools, tool search, programmatic tool calling, advisor tool, compaction, context editing, memory, Files API, citations, PDFs, vision, batch, effort, fast mode, task budgets, MCP connector, web search/fetch, code execution, Managed Agents, skills, OpenTelemetry), when a feature's beta header, model support or platform availability is in question, or when asked "can the API do X". Pairs with claude-api-usage (cost audits); this skill answers what exists and how to turn it on. Docs as of 2026-12-06.
 ---
 
 # Claude API features
 
 The API gained many features that replace code people still write by hand: JSON parsing and retry loops, tool loops, summarizers, retry-on-refusal middleware, tool catalogs pasted into every request. Each feature has a card with its status (stable, beta, research preview), the exact way to enable it, which models and platforms support it, limits, what it cannot be combined with, and the signs in a workload or codebase that say it applies.
 
-The cards describe a platform newer than most model training data (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, API version 2026-10-21). Read the card; do not answer from memory. Each card's `Docs page:` path sits under `https://platform.claude.com/docs/en/` (add `.md` for the page's markdown). The cards state facts as of 2026-11-17, the date they were built from those pages.
+The cards describe a platform newer than most model training data (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, API version 2026-10-21). Read the card; do not answer from memory. Each card's `Docs page:` path sits under `https://platform.claude.com/docs/en/` (add `.md` for the page's markdown). The cards state facts as of 2026-12-06, the day they were last checked against those pages.
 
 ## Procedure
 
