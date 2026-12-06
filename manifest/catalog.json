@@ -381,7 +381,7 @@
       "summary": "Build or improve a fast, measured desktop app: SwiftUI on macOS, a Rust utility on Windows, or an Electron content app over a bundled tool on all three systems.",
       "category": "specialized",
       "order": 3,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "relatedSkills": [
         "style",
         "branded-sign-in"

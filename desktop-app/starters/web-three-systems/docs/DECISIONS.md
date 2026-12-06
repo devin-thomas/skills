@@ -76,7 +76,7 @@ Owner, 2026-11-21. Code every app had been copying comes from published packages
 
 ## D-019 The control channel, memory reading and line reader are packages too
 
-The control channel is `@uppercut-labs/electron-control-channel` (`electron/control.ts` names the app's command flags), the memory reading is `@uppercut-labs/electron-private-memory` (`electron/memory.ts` gives it the budget and ceiling), and the bounded line reader is `createLineReader` from `@uppercut-labs/electron-child-process-runner` 0.2.0. `scripts/control.cjs` is built from `scripts/control.ts` with the package bundled in, so installed checks still run it with no `node_modules`. `test/kit-only.test.ts` holds all three.
+The control channel is `@uppercut-labs/electron-control-channel` (`electron/control.ts` names the app's command flags), the memory reading is `@uppercut-labs/electron-private-memory` (`electron/memory.ts` gives it the budget and ceiling), and the bounded line reader is `createLineReader` from `@uppercut-labs/electron-child-process-runner` 1.x. `scripts/control.cjs` is built from `scripts/control.ts` with the package bundled in, so installed checks still run it with no `node_modules`. `test/kit-only.test.ts` holds all three.
 
 ## D-020 Desktop apps are dark by default
 
