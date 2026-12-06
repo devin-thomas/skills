@@ -7,14 +7,14 @@
 // Run: node --test tests/release-command.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  checkReleaseRules, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, NOTES_INTRO_END,
-  readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, versionMentions, writeVersionMentions,
+  checkReleaseRules, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, lastReleaseTag, NOTES_INTRO_END,
+  previousRelease, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, versionMentions, writeVersionMentions,
 } from '../distribution/release-lib.mjs';
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -176,17 +176,32 @@ test('the command refuses a version below 1.0.0 and one not greater than the las
   assert.equal(fixture.status(), '');
 });
 
+// A skill whose catalog version still equals the one in the last release (above 1.0.0, so it can be lowered),
+// so that editing its folder is a change the release rules must refuse. A skill bumped since the last release
+// would pass, so the test must not name one.
+function skillAtReleasedVersion() {
+  const tag = lastReleaseTag(root);
+  if (!tag) return 'style';
+  const previous = previousRelease(root, tag);
+  const catalog = JSON.parse(readFileSync(join(root, 'manifest', 'catalog.json'), 'utf8'));
+  const entry = catalog.skills.find((skill) => previous.skills.get(skill.id)?.version === skill.version
+    && compareVersions(skill.version, '1.0.0') > 0 && existsSync(join(root, skill.id, 'SKILL.md')));
+  assert.ok(entry, 'no skill is still at its last released version');
+  return entry.id;
+}
+
 test('the command refuses a changed skill folder without a higher version, and a lowered version', (t) => {
   const fixture = cloneFixture(t);
-  fixture.edit('style/SKILL.md', (text) => `${text}\nOne more line.\n`, 'edit style');
+  const id = skillAtReleasedVersion();
+  fixture.edit(`${id}/SKILL.md`, (text) => `${text}\nOne more line.\n`, `edit ${id}`);
   const before = fixture.head();
-  assertRefused(fixture, fixture.release('9.0.0'), /style: its folder changed since v[\d.]+ but its version is still/);
+  assertRefused(fixture, fixture.release('9.0.0'), new RegExp(`REFUSED ${id}: its folder changed since v[0-9.]+ but its version is still`, 'm'));
   assert.equal(fixture.head(), before);
   assert.equal(fixture.status(), '', 'a refusal writes no file');
 
   fixture.run(['reset', '--quiet', '--hard', 'HEAD~1']);
-  fixture.edit('manifest/catalog.json', (text) => text.replace(/("id": "style",[\s\S]*?"version": ")[^"]+(")/, '$11.0.0$2'), 'lower style');
-  assertRefused(fixture, fixture.release('9.0.0'), /style: version went down from [\d.]+ to 1\.0\.0/);
+  fixture.edit('manifest/catalog.json', (text) => text.replace(new RegExp(`("id": "${id}",[^]*?"version": ")[^"]+(")`), '$11.0.0$2'), `lower ${id}`);
+  assertRefused(fixture, fixture.release('9.0.0'), new RegExp(`REFUSED ${id}: version went down from [0-9.]+ to 1[.]0[.]0`, 'm'));
   assert.equal(fixture.status(), '');
 });
 

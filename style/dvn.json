@@ -69,7 +69,7 @@
     {
       "key": "dart-flutter",
       "path": "dart-flutter.md",
-      "gitBlobSha": "582ee101d6848ceb4eb966ffb396632d51e2198b",
+      "gitBlobSha": "87b422d27da1379805cb9f021b03ca098d795ad1",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
