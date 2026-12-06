@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
 import { parseArgs } from '../../dist/cli/args.js';
 import { main } from '../../dist/cli/main.js';
@@ -303,4 +305,44 @@ test('a GitHub-channel root that update does not select still resolves from the 
   const outcome = await run(newerBundle(), project, ['add', 'execute-task']);
   assert.equal(outcome.exitCode, 0, outcome.text);
   assert.equal(readState(project).rootChannels['no-useless-copy'], 'bundled');
+});
+
+
+test('update never deletes a file outside the retired skill own folder, even when a receipt names it with the right hash', async (t) => {
+  for (const place of ['outside the install directory', 'in another skill folder']) {
+    const project = makeProject(t);
+    const victim = place === 'outside the install directory' ? join(project, 'victim.txt') : skillFile(project, 'no-useless-copy/SKILL.md');
+    const victimBytes = place === 'outside the install directory' ? 'not a skill file\n' : null;
+    restoreInstall(project, (state) => {
+      if (victimBytes !== null) writeFileSync(victim, victimBytes);
+      const bytes = readFileSync(victim);
+      state.skills['perfect-playlist'].files[victim] = { sha256: createHash('sha256').update(bytes).digest('hex'), executable: false };
+    });
+    const before = readFileSync(victim);
+    const outcome = await run(newerBundle(), project, ['update']);
+    assert.notEqual(outcome.exitCode, 0, place);
+    assert.match(outcome.text, /escapes installation target/, place);
+    assert.deepEqual(readFileSync(victim), before, place);
+    assertFixtureUntouched(project);
+    assert.deepEqual(readState(project).roots, fixture.state.roots, place);
+  }
+});
+
+test('update refuses to touch a retired root whose file was replaced by a symlink, and leaves the link target alone', async (t) => {
+  const project = makeProject(t);
+  restoreInstall(project);
+  const outside = join(project, 'outside.txt');
+  writeFileSync(outside, 'keep me\n');
+  const target = skillFile(project, 'perfect-playlist/dvn.json');
+  rmSync(target);
+  try { symlinkSync(outside, target); } catch (error) {
+    if (error?.code === 'EPERM' || error?.code === 'EACCES') return t.skip('symlinks need a privilege this account lacks');
+    throw error;
+  }
+  const outcome = await run(newerBundle(), project, ['update']);
+  assert.notEqual(outcome.exitCode, 0);
+  assert.match(outcome.text, /symlink/i);
+  assert.equal(readFileSync(outside, 'utf8'), 'keep me\n');
+  assert.equal(existsSync(skillFile(project, 'perfect-playlist/SKILL.md')), true);
+  assert.deepEqual(readState(project).roots, fixture.state.roots);
 });

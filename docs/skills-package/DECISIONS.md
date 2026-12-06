@@ -41,7 +41,7 @@ Consequences: referenced owned product/curriculum entries need full resource and
 Revisit when: the user asks for a general-purpose installer.
 
 ## D06 — Bundled stable plus remembered GitHub channel
-Status: accepted by user; precise channel semantics are derived here.
+Status: accepted by user; precise channel semantics are derived here. Superseded in 2.0.0: the GitHub channel was removed and every install uses the bundled snapshot.
 Context: skill text can change much faster than installer code.
 Decision: default to a packaged stable snapshot; `--latest` / `--channel github` resolves allowed source refs to immutable
 revisions once, installs that snapshot, and saves the channel. Subsequent update follows it.

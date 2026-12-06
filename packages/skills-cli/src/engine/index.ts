@@ -79,23 +79,26 @@ export async function planRetiredRoots(request: InstallRequest, ports: EnginePor
   const stillNeeded = resolveManagedStateClosure(state.roots.filter((id) => !retiredIds.has(id)), state.skills);
   for (const root of roots) {
     const owned = [...resolveManagedStateClosure([root], state.skills)].filter((id) => !stillNeeded.has(id));
-    const rootEdited = await hasLocalChanges(request, ports, state.skills[root]!);
+    const rootEdited = await hasLocalChanges(request, ports, root, state.skills[root]!);
     plan.outcomes.push({ skillId: root, action: rootEdited ? 'kept' : 'removed' });
     for (const id of owned) {
       if (plan.dropIds.includes(id)) continue;
       plan.dropIds.push(id);
       if (rootEdited) continue;
       const receipt = state.skills[id]!;
-      if (id !== root && await hasLocalChanges(request, ports, receipt)) continue;
+      if (id !== root && await hasLocalChanges(request, ports, id, receipt)) continue;
       for (const path of Object.keys(receipt.files)) if (await ports.fs.readFile(path) !== undefined) plan.deletePaths.push(path);
     }
   }
   return plan;
 }
 
-async function hasLocalChanges(request: InstallRequest, ports: EnginePorts, receipt: ManagedSkillReceipt): Promise<boolean> {
+/** True when a file of the skill differs from its receipt. A receipt path outside the skill's own folder is an error, so update never deletes it. */
+async function hasLocalChanges(request: InstallRequest, ports: EnginePorts, skillId: string, receipt: ManagedSkillReceipt): Promise<boolean> {
+  const skillFolder = resolve(request.target.installDir, skillId);
   for (const [path, fileReceipt] of Object.entries(receipt.files)) {
     assertWithinBoundary(path, request.target.installDir);
+    assertWithinBoundary(path, skillFolder);
     await ports.fs.assertSafePath(path, request.target.installDir);
     const bytes = await ports.fs.readFile(path);
     if (bytes !== undefined && hash(bytes) !== fileReceipt.sha256) return true;

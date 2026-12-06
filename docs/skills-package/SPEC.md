@@ -25,13 +25,13 @@ or in JSON. Do not print an interactive package-plan screen that requires accept
 | `list` | Show the selected catalog; include installed status. No host required for catalog-only reads. |
 | `show <id>` | Show purpose, included resources, content provenance, and any external runtime/access requirements. |
 | `add <id...>` | Install explicit roots plus transitive skill dependencies. Repeated identical add is a no-op. |
-| `update [id...]` | Update selected managed roots, or all managed roots at the selected scope, using saved channels. |
+| `update [id...]` | Update selected managed roots, or all managed roots at the selected scope, from the catalog bundled in the installer. It removes an installed retired skill whose files are unchanged and keeps an edited one unmanaged (see the [CLI guide](../../packages/skills-cli/README.md#retired-skills-and-pointer-entries)). |
 | `remove <id...>` | Remove selected explicit roots and unmodified, owned dependencies no longer required anywhere in scope. |
 | `doctor` | Read-only diagnosis of managed files, conflicts, dependencies, host evidence, and source receipts. |
 
 Shared flags: `--host codex|claude|cursor|antigravity|grokbot|grokcli`, `--project <directory>`, `--global`,
-`--latest`, `--channel bundled|github`, `--json`, `--verbose`, `--dry-run`, and `--help`.
-`--latest` is an alias for `--channel github`; contradictory channel flags fail before writes.
+`--channel bundled`, `--json`, `--verbose`, `--dry-run`, and `--help`.
+`--latest` and `--channel github` were removed in 2.0.0: both exit with status 2 and print the removal message before any write.
 `--project` and `--global` conflict. Bare project scope resolves to the current Git worktree root, or CWD
 outside Git; an explicit `--project` directory is used exactly. Do not initialize Git.
 
@@ -61,9 +61,8 @@ mentions them. They remain runtime requirements reported by `show`/`doctor` wher
 
 ### Sources and channels
 
-Use [CHANNELS](CHANNELS.md). A new default install uses the packaged stable snapshot; a GitHub-channel install
-pins current allowed source revisions and remembers that choice. A later `update` follows the saved channel.
-A content-only change must not require a new npm installer release for GitHub-channel consumers.
+Use [CHANNELS](CHANNELS.md). Every install uses the snapshot bundled in the installer version that runs; a newer
+snapshot arrives with a newer installer. `update` reads a 1.x install receipt that names the removed GitHub channel as bundled.
 No arbitrary URL, repo, branch, filesystem source, or private repository is accepted as skill input in v1.
 
 ### Files, ownership, and state
