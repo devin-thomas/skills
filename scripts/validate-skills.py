@@ -1,8 +1,18 @@
-"""Validate skill entry points and local Markdown references without dependencies."""
+"""Validate skill entry points and local Markdown references.
+
+Frontmatter is parsed with a strict YAML loader (PyYAML, see requirements-dev.txt), so an entry
+point that a strict parser rejects, such as an unquoted description holding a colon and a space,
+fails here.
+"""
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+
+try:
+    import yaml
+except ImportError:
+    sys.exit('validate-skills.py needs PyYAML: python3 -m pip install -r requirements-dev.txt')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from invocability import RULE as INVOCABLE_RULE, skill_violations  # noqa: E402
@@ -20,31 +30,40 @@ for entry in skills:
         errors.append(f'{entry.relative_to(root).as_posix()}: missing frontmatter')
         continue
 
-    fields = match.group(1)
-    name_match = re.search(r'^name:\s*(.+)$', fields, re.M)
-    description_match = re.search(r'^description:\s*(.+)$', fields, re.M)
+    rel = entry.relative_to(root).as_posix()
+    try:
+        fields = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as error:
+        errors.append(f'{rel}: frontmatter is not valid YAML: ' + ' '.join(str(error).split()))
+        continue
+    if not isinstance(fields, dict):
+        errors.append(f'{rel}: frontmatter is not a mapping')
+        continue
 
-    if not name_match:
-        errors.append(f'{entry.relative_to(root).as_posix()}: missing name')
+    name = fields.get('name')
+    description = fields.get('description')
+
+    if not isinstance(name, str) or not name.strip():
+        errors.append(f'{rel}: missing name (a string)')
     else:
-        name = name_match.group(1).strip()
+        name = name.strip()
         if name != entry.parent.name:
-            errors.append(f'{entry.relative_to(root).as_posix()}: folder/name mismatch')
+            errors.append(f'{rel}: folder/name mismatch')
         if len(name) > 64:
-            errors.append(f'{entry.relative_to(root).as_posix()}: name exceeds 64 characters')
+            errors.append(f'{rel}: name exceeds 64 characters')
         if not skill_name_pattern.fullmatch(name):
-            errors.append(f'{entry.relative_to(root).as_posix()}: name must use lowercase letters, digits, and hyphens')
+            errors.append(f'{rel}: name must use lowercase letters, digits, and hyphens')
         if xml_tag_pattern.search(name):
-            errors.append(f'{entry.relative_to(root).as_posix()}: name must not contain XML tags')
+            errors.append(f'{rel}: name must not contain XML tags')
 
-    if not description_match:
-        errors.append(f'{entry.relative_to(root).as_posix()}: missing description')
+    if not isinstance(description, str) or not description.strip():
+        errors.append(f'{rel}: missing description (a string)')
     else:
-        description = description_match.group(1).strip()
+        description = description.strip()
         if len(description) > 1024:
-            errors.append(f'{entry.relative_to(root).as_posix()}: description exceeds 1024 characters')
+            errors.append(f'{rel}: description exceeds 1024 characters')
         if xml_tag_pattern.search(description):
-            errors.append(f'{entry.relative_to(root).as_posix()}: description must not contain XML tags')
+            errors.append(f'{rel}: description must not contain XML tags')
 
     if len(text.splitlines()) >= 500:
         errors.append(f'{entry.relative_to(root).as_posix()}: entry point needs progressive disclosure')

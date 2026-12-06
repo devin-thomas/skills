@@ -62,5 +62,37 @@ class ValidateSkills(unittest.TestCase):
             self.assertIn('Every skill must stay model-invocable', result.stderr)
 
 
+class StrictFrontmatter(unittest.TestCase):
+    def run_validator(self, text):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'scripts').mkdir()
+            for name in ('validate-skills.py', 'invocability.py'):
+                (root / 'scripts' / name).write_text((ROOT / 'scripts' / name).read_text(encoding='utf-8'), encoding='utf-8')
+            skill = root / 'alpha' / 'SKILL.md'
+            skill.parent.mkdir()
+            skill.write_text(text, encoding='utf-8')
+            return subprocess.run([sys.executable, str(root / 'scripts' / 'validate-skills.py')], capture_output=True, text=True)
+
+    def test_unquoted_colon_in_description_fails_with_path_and_message(self):
+        result = self.run_validator('---\nname: alpha\ndescription: a: b\n---\n\nBody.\n')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('alpha/SKILL.md: frontmatter is not valid YAML:', result.stderr)
+        self.assertIn('mapping values are not allowed here', result.stderr)
+
+    def test_quoted_form_passes(self):
+        result = self.run_validator('---\nname: alpha\ndescription: "a: b"\n---\n\nBody.\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_block_scalar_description_passes(self):
+        result = self.run_validator('---\nname: alpha\ndescription: >\n  a: b\n  and more\n---\n\nBody.\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_non_string_description_fails(self):
+        result = self.run_validator('---\nname: alpha\ndescription: 12\n---\n\nBody.\n')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('alpha/SKILL.md: missing description (a string)', result.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()
