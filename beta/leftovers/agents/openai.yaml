@@ -1,0 +1,6 @@
+interface:
+  display_name: "Leftovers"
+  short_description: "Ledger what a turn leaves hanging and keep replies to outcomes"
+  default_prompt: "Use $leftovers to put everything this turn leaves hanging in the LEFTOVERS.md ledger, one disposition per row, and report outcomes only."
+policy:
+  allow_implicit_invocation: true
