@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "skillName": "claude-workflow-authoring",
+  "skillBlobSha": "eaf33660ce0cb2e3ff1cc8624f85ab62a8a2df96",
+  "auditComplete": true,
+  "resources": [
+    {
+      "key": "acceptance-gates",
+      "path": "references/acceptance-gates.md",
+      "gitBlobSha": "7d2a16de36ff6d6697ad41f6b6e8f238f6eccd18",
+      "required": "optional"
+    },
+    {
+      "key": "agent-contracts",
+      "path": "references/agent-contracts.md",
+      "gitBlobSha": "c26478ed5cdb8e38e76765983fc35a78003bb79d",
+      "required": "optional"
+    },
+    {
+      "key": "worked-example",
+      "path": "references/worked-example.md",
+      "gitBlobSha": "c9810ee5221fd6b767795355c45f5c0622458eb8",
+      "required": "optional"
+    },
+    {
+      "key": "lint-workflow",
+      "path": "scripts/lint_workflow.py",
+      "gitBlobSha": "889406c6e66788abe4c16746e56d6ab33f5cf964",
+      "required": "optional"
+    },
+    {
+      "key": "validate-artifacts",
+      "path": "scripts/validate_artifacts.py",
+      "gitBlobSha": "174fc263b4dd927344ac0d31d1b09108c5e27611",
+      "required": "optional"
+    },
+    {
+      "key": "artifact-manifest-example",
+      "path": "templates/artifact-manifest.example.json",
+      "gitBlobSha": "be818dbccfec83d8255f0f925c7a33ad10f04143",
+      "required": "optional"
+    },
+    {
+      "key": "test-helpers",
+      "path": "tests/test_helpers.py",
+      "gitBlobSha": "20c12fe82edc915751bf4074d0ff5509507471d4",
+      "required": "optional"
+    }
+  ],
+  "stages": [],
+  "dependencies": []
+}

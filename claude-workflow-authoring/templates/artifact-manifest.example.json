@@ -1,0 +1,74 @@
+{
+  "schema_version": "1",
+  "name": "Example research mission: target artifact manifest",
+  "status": "template_not_actual_run",
+  "notes": "A sample of every manifest file type that scripts/validate_artifacts.py checks. Replace each path with the artifacts the real brief requires, derived from its requirement ledger, and adjust paths to the approved runtime before launch. Presence and syntax checks alone cannot verify technical truth.",
+  "files": [
+    {
+      "path": "tracks/01-topic-a.md",
+      "type": "markdown",
+      "min_bytes": 250
+    },
+    {
+      "path": "tracks/02-topic-b.md",
+      "type": "markdown",
+      "min_bytes": 250,
+      "contains": [
+        "## Sources opened"
+      ]
+    },
+    {
+      "path": "deliverables/01-summary.md",
+      "type": "markdown",
+      "min_bytes": 250
+    },
+    {
+      "path": "deliverables/02-catalog.json",
+      "type": "json",
+      "min_bytes": 15,
+      "required_keys": [
+        "entries"
+      ]
+    },
+    {
+      "path": "deliverables/03-matrix.csv",
+      "type": "csv",
+      "min_rows": 2,
+      "required_columns": [
+        "id",
+        "status"
+      ]
+    },
+    {
+      "path": "artifacts/check_trace.py",
+      "type": "text",
+      "min_bytes": 150
+    },
+    {
+      "path": "artifacts/trace_fixture.csv",
+      "type": "csv",
+      "min_rows": 2
+    },
+    {
+      "path": "artifacts/README.md",
+      "type": "markdown",
+      "min_bytes": 150
+    },
+    {
+      "path": "ledger/claims.json",
+      "type": "json",
+      "min_bytes": 20,
+      "required_keys": [
+        "claims"
+      ]
+    },
+    {
+      "path": "coverage/requirements.json",
+      "type": "json",
+      "min_bytes": 20,
+      "required_keys": [
+        "requirements"
+      ]
+    }
+  ]
+}

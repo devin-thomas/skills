@@ -1,0 +1,8 @@
+requirement_id,source_location,requirement_text,priority,owner,expected_artifacts,verification_method,status,source_or_check_evidence,notes
+R000,BRIEF:mission,Translate the full user mission into leaf-level requirements,mandatory,lead,out/coverage/requirements.json,manual-source-crosswalk,not_started,,Expand this template before authoring
+R001,BRIEF:operating-instructions,Independent research tracks use inspectable primary sources,mandatory,research,out/tracks/,source-registry-and-coverage-check,not_started,,One row per research-track bullet point required
+R002,BRIEF:research-standards,Every substantive finding has confidence and provenance,mandatory,all,out/ledger/claims.json,claim-registry-reconciliation,not_started,,No top-N truncation of established claims
+R003,BRIEF:cross-agent-synthesis,Conflicts adjudicated or explicitly contested,mandatory,adjudicator,out/ledger/claims.json,verdict-ledger-review,not_started,,Use primary source locators
+R004,BRIEF:final-deliverables,Every requested final artifact exists and meets content requirements,mandatory,writers,out/deliverables/,manifest-and-semantic-review,not_started,,Expand into each deliverable and its subcriteria
+R005,BRIEF:engineering-deliverable,Provide usable scripts and fixtures rather than only an index of them,mandatory,engineering,out/artifacts/,artifact-parse-and-tests,not_started,,Derived from a brief request for durable source files
+R006,BRIEF:success-criterion,Show engineer-applicability or declare test not run,mandatory,QA,out/validation/report.json,representative-fixture-review,not_started,,Use a legally usable example only

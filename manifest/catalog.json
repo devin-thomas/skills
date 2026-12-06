@@ -475,6 +475,23 @@
           "reason": "Extracts phone-size frames from a render or screen capture"
         }
       ]
+    },
+    {
+      "id": "claude-workflow-authoring",
+      "title": "Claude Workflow Authoring",
+      "summary": "Design, audit and repair Claude Code dynamic workflow scripts against a brief, with a requirement ledger, phase barriers, an evidence registry, artifact checks and an honest final outcome. Adds to the built-in workflow-authoring skill.",
+      "category": "specialized",
+      "order": 10,
+      "version": "1.0.0",
+      "relatedSkills": [
+        "subagent-orchestration"
+      ],
+      "prerequisites": [
+        {
+          "application": "Python 3",
+          "reason": "Runs the bundled workflow linter, artifact checker and tests"
+        }
+      ]
     }
   ],
   "retired": [
