@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { parseArgs } from '../../dist/cli/args.js';
@@ -364,6 +364,43 @@ test('update leaves no empty folder behind a removed retired root, and keeps a f
   assert.equal(existsSync(join(installed, 'no-useless-copy')), true);
   assert.equal(readFileSync(keptNote, 'utf8'), 'my notes\n');
   assert.equal(existsSync(installed), true, 'the install directory is never removed');
+});
+
+test('an empty folder of the user inside a removed skill stays, and so does the skill folder that holds it', async (t) => {
+  const project = makeProject(t);
+  restoreInstall(project);
+  const mine = skillFile(project, 'perfect-playlist/mine');
+  mkdirSync(mine);
+  const outcome = await run(newerBundle(), project, ['update']);
+  assert.equal(outcome.exitCode, 0, outcome.text);
+  assert.equal(existsSync(mine), true, 'a folder the installer did not empty is never removed');
+  for (const path of SKILL_FILES('perfect-playlist')) assert.equal(existsSync(skillFile(project, path)), false, path);
+});
+
+test('remove leaves no empty folder behind the skill it removes and keeps the install directory', async (t) => {
+  const project = makeProject(t);
+  restoreInstall(project);
+  const removed = await run(newerBundle(), project, ['remove', 'perfect-playlist']);
+  assert.equal(removed.exitCode, 0, removed.text);
+  assert.equal(existsSync(join(installDirectory(project), 'perfect-playlist')), false);
+  assert.equal(existsSync(skillFile(project, 'no-useless-copy/SKILL.md')), true);
+  assert.equal(existsSync(installDirectory(project)), true);
+});
+
+test('a folder that cannot be removed stays and the update still succeeds', async (t) => {
+  if (process.platform === 'win32' || process.getuid?.() === 0) return t.skip('needs POSIX permissions that bind the current account');
+  const project = makeProject(t);
+  restoreInstall(project);
+  const installed = installDirectory(project);
+  chmodSync(installed, 0o555);
+  let outcome;
+  try { outcome = await run(newerBundle(), project, ['update']); }
+  finally { chmodSync(installed, 0o755); }
+  assert.equal(outcome.exitCode, 0, outcome.text);
+  assert.match(outcome.text, /Removed perfect-playlist/);
+  for (const path of SKILL_FILES('perfect-playlist')) assert.equal(existsSync(skillFile(project, path)), false, path);
+  assert.equal(existsSync(join(installed, 'perfect-playlist')), true, 'the folder its parent will not let go of stays');
+  assert.deepEqual(readState(project).roots, ['no-useless-copy']);
 });
 
 test('an extra file in a removed skill keeps its own folder and every folder above it up to the skill folder', async (t) => {

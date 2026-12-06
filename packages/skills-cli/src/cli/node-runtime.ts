@@ -460,8 +460,11 @@ function createNodePorts(statePath: string, installDir: string, projectScoped: b
         await rmdir(absolute);
         return true;
       } catch (error) {
+        // Removing an emptied folder is tidying after the commit: a folder that is missing, refilled, in use
+        // (Windows answers EBUSY or EPERM while a shell or window has it open) or not removable stays.
         const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
-        if (code === 'ENOENT' || code === 'ENOTEMPTY' || code === 'EEXIST') return false;
+        if (code === 'ENOENT' || code === 'ENOTEMPTY' || code === 'EEXIST' || code === 'ENOTDIR'
+          || code === 'EBUSY' || code === 'EPERM' || code === 'EACCES') return false;
         throw error;
       }
     },
