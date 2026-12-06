@@ -43,13 +43,27 @@ On Linux, replace `shasum -a 256 -c` with `sha256sum -c`. The checksum must veri
 
 ## Versions and content channels
 
-Three different things carry versions:
+Two different things carry versions:
 
-- **Installer version**: the npm package version, such as `@uppercut-labs/skills@1.7.0`. It fixes the CLI code and the bundled snapshot inside it. `npx @uppercut-labs/skills@latest` means the newest installer on npm.
-- **Bundled channel** (default): each skill is installed from the snapshot compiled into that installer, pinned to the source commit recorded in `manifest/skills.json`. It needs no network after the package is installed, and it never refreshes itself from GitHub. A newer bundled snapshot arrives only with a newer installer version.
-- **GitHub channel** (`--latest` or `--channel github`): opt-in. It resolves the current allowed GitHub source revisions, records them, and remembers the channel for that skill's later `update`. A failed GitHub fetch reports the error; it never falls back to the bundle.
+- **Installer version**: the npm package version, such as `@uppercut-labs/skills@1.7.0`. It fixes the CLI code and the skill snapshot compiled into it. `npx @uppercut-labs/skills@latest` means the newest installer on npm.
+- **Skill content**: every skill installs from the snapshot bundled in the installer you run. It needs no network after the package is installed and never refreshes itself from GitHub. A newer snapshot arrives only with a newer installer, so `npx @uppercut-labs/skills@latest update` is how an install gets the newest skills.
 
-So `--latest` (newest skill content) and `@latest` (newest installer) are independent. Bundled skills derived from other repositories, such as Starter Pack, can lag their maintained source until a new installer is released; the release record names each pinned source version.
+2.0.0 removed the GitHub content channel. `--latest` and `--channel github` exit with status 2 and print `--latest was removed in 2.0.0. Each installer version carries its own pinned catalog; run npx @uppercut-labs/skills@latest update to get the newest skills.` `--channel bundled` is still accepted and changes nothing. `update` reads an install receipt that names the GitHub channel as bundled and rewrites it on the roots it refreshes.
+
+### Retired skills and pointer entries
+
+A skill that moved into its product's own repository is retired: its id leaves the catalog, and a pointer entry (one file per product in `pointers/`) says where it went and how to install it. 2.0.0 retires `perfect-playlist` (now shipped with Perfect Playlist) and `vidchopper-cli` (now shipped with VidChopper). The installer reads the retired ids and pointer entries from the bundle:
+
+| Command | What it does for a retired id |
+| --- | --- |
+| `add <id...>` | Writes nothing for any id in the command, prints `<id> left the Uppercut Labs skills catalog in <version>. It ships with <product>: <install>. Details: <url>` on stderr for each retired id and `Nothing was installed.`, and exits 2 with error code `retired-skill`. |
+| `update` | Removes an installed retired root whose files match its install receipt, prints `Removed <id>: ...` with the product's install step, then updates every other root. A retired root with a locally changed file keeps its files, is no longer managed or updated, and prints `Kept <id> because its files were changed locally; ...`. Exit status 0 when the rest succeeds. |
+| `list` | Lists catalog skills, then `Ships with its product:` and one `<pointer id>  <title>  <install>` line per pointer entry. `--json` keeps `data` as the catalog skills and adds a `pointers` array. |
+| `show <id>` | Prints the retired id's line and exits 0. |
+| `doctor` | Reports an installed retired root as a warning, not a problem: `Retired skill installed: <id> (ships with <product>; run update to remove the unchanged copy)`. |
+| `remove <id>` | Unchanged: it works from the managed state alone. |
+
+`add` of another skill leaves an installed retired root as it is, and no command prints `Unknown or missing prerequisite skill` for a retired id. Details for each retired id are at `https://starter.uppercut-labs.com/skills/<id>`.
 
 Use `--host codex|claude|grok-build|antigravity|grokbot` to select one host. Without `--host`, a noninteractive `add` refuses and writes nothing. `--global` selects user scope. Antigravity global installs also require `--surface ide|cli`. Grok Bot's project route writes `.agents/skills`. Grok Build (formerly Cursor) writes `.agents/skills` in the project or `~/.agents/skills` for the user, the roots both its desktop app and its `grok` CLI read. The older `cursor` (`.cursor/skills`) and `grokcli` (`.grok/skills`) hosts still work so existing installs can update or be removed.
 

@@ -7,7 +7,7 @@ manifest/skills.json + canonical public source directories
                  |
        validated bundle compiler
                  |
-    bundled stable / pinned GitHub snapshot
+    bundled snapshot
                  |
   resolver -> dependency closure -> transaction service
                  |                       |

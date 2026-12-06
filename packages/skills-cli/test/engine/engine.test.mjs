@@ -279,3 +279,79 @@ test('mixed-channel shared dependency conflict stops before any writes', async (
   assert.deepEqual(states.get(request.stateKey), beforeState);
   assert.equal(journals.has(request.stateKey), false);
 });
+
+function retiredEngineFixture() {
+  const { request, ports, files, states, journals } = fixture();
+  const sweep = skill('surface-sweep');
+  const showcase = skill('surface-sweep-showcase', [{ skillId: 'surface-sweep' }]);
+  const consumer = skill('execute-task-cycles', [{ skillId: 'surface-sweep' }]);
+  const catalogOf = (...entries) => {
+    const snapshot = { version: '1.0.0', categories: ['plan', 'build', 'specialized'], skills: entries };
+    const skills = Object.fromEntries(entries.map((entry) => {
+      const bytes = Buffer.from(`# ${entry.id}\n`);
+      return [entry.id, { sourceRevision: revision, files: [{ path: 'SKILL.md', contentBase64: bytes.toString('base64'), sha256: digest(bytes) }] }];
+    }));
+    return { snapshot, bundle: { schemaVersion: '1.0.0', manifest: snapshot, skills } };
+  };
+  const before = catalogOf(sweep, showcase, consumer);
+  const after = catalogOf(sweep, consumer);
+  const withBefore = { ...request, ...before, sources: { bundled: before }, channel: 'bundled' };
+  const withAfter = { ...request, ...after, sources: { bundled: after }, channel: 'bundled', retiredIds: ['surface-sweep-showcase'] };
+  const path = (id) => join(resolve(request.target.installDir), id, 'SKILL.md');
+  return { withBefore, withAfter, ports, files, states, journals, path };
+}
+
+test('update removes a retired root with the dependency only it needed, and keeps one a root still needs', async () => {
+  const { withBefore, withAfter, ports, files, states, journals, path } = retiredEngineFixture();
+  await installSkills({ ...withBefore, requestedIds: ['surface-sweep-showcase', 'execute-task-cycles'] }, ports);
+  const result = await updateSkills({ ...withAfter, requestedIds: [] }, ports);
+  assert.deepEqual(result.retired, [{ skillId: 'surface-sweep-showcase', action: 'removed' }]);
+  assert.equal(files.has(path('surface-sweep-showcase')), false);
+  assert.equal(files.has(path('surface-sweep')), true, 'execute-task-cycles still needs it');
+  assert.deepEqual(states.get(withAfter.stateKey).roots, ['execute-task-cycles']);
+  assert.deepEqual(Object.keys(states.get(withAfter.stateKey).skills).sort(), ['execute-task-cycles', 'surface-sweep']);
+  assert.equal(journals.has(withAfter.stateKey), false);
+
+  const alone = retiredEngineFixture();
+  await installSkills({ ...alone.withBefore, requestedIds: ['surface-sweep-showcase'] }, alone.ports);
+  const removed = await updateSkills({ ...alone.withAfter, requestedIds: [] }, alone.ports);
+  assert.deepEqual(removed.retired, [{ skillId: 'surface-sweep-showcase', action: 'removed' }]);
+  assert.equal(alone.files.size, 0);
+  assert.deepEqual(alone.states.get(alone.withAfter.stateKey).skills, {});
+});
+
+test('update keeps a changed retired root and what only it needed, unmanaged and untouched', async () => {
+  const { withBefore, withAfter, ports, files, states, path } = retiredEngineFixture();
+  await installSkills({ ...withBefore, requestedIds: ['surface-sweep-showcase'] }, ports);
+  files.set(path('surface-sweep-showcase'), Buffer.from('local edit'));
+  const result = await updateSkills({ ...withAfter, requestedIds: [] }, ports);
+  assert.deepEqual(result.retired, [{ skillId: 'surface-sweep-showcase', action: 'kept' }]);
+  assert.deepEqual(result.changes, [{ action: 'unmanaged', skillId: 'surface-sweep-showcase' }]);
+  assert.equal(Buffer.from(files.get(path('surface-sweep-showcase'))).toString(), 'local edit');
+  assert.equal(files.has(path('surface-sweep')), true);
+  assert.deepEqual(states.get(withAfter.stateKey), { version: 1, roots: [], rootChannels: {}, skills: {} });
+});
+
+test('a failed update restores a retired root it was removing', async () => {
+  const { withBefore, withAfter, ports, files, states, path } = retiredEngineFixture();
+  await installSkills({ ...withBefore, requestedIds: ['surface-sweep-showcase', 'execute-task-cycles'] }, ports);
+  const stateBefore = structuredClone(states.get(withAfter.stateKey));
+  const save = ports.state.save;
+  let failures = 1;
+  ports.state.save = async (key, state) => { if (failures-- > 0) throw new Error('disk full'); return save(key, state); };
+  await assert.rejects(updateSkills({ ...withAfter, requestedIds: [] }, ports), /disk full/);
+  assert.equal(Buffer.from(files.get(path('surface-sweep-showcase'))).toString(), '# surface-sweep-showcase\n');
+  assert.deepEqual(states.get(withAfter.stateKey), stateBefore);
+});
+
+test('add carries an installed retired root through untouched and refuses to request one', async () => {
+  const { withBefore, withAfter, ports, files, states, path } = retiredEngineFixture();
+  await installSkills({ ...withBefore, requestedIds: ['surface-sweep-showcase'] }, ports);
+  const retiredReceipt = structuredClone(states.get(withAfter.stateKey).skills['surface-sweep-showcase']);
+  const result = await installSkills({ ...withAfter, requestedIds: ['execute-task-cycles'] }, ports);
+  assert.deepEqual(result.state.roots, ['surface-sweep-showcase', 'execute-task-cycles']);
+  assert.deepEqual(result.state.skills['surface-sweep-showcase'], retiredReceipt);
+  assert.equal(files.has(path('surface-sweep-showcase')), true);
+  assert.ok(result.state.skills['execute-task-cycles']);
+  await assert.rejects(installSkills({ ...withAfter, requestedIds: ['surface-sweep-showcase'] }, ports), /Retired skill cannot be installed/);
+});

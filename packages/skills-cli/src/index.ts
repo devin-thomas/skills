@@ -1,4 +1,4 @@
-export { parseArgs, CliUsageError } from './cli/args.js';
+export { parseArgs, CliUsageError, RemovedOptionError, LATEST_REMOVED_MESSAGE } from './cli/args.js';
 export type { CliCommand, CliInvocation, CliOptions } from './cli/args.js';
 export { formatResult, resultEnvelope } from './cli/output.js';
 export type { SkillsResult, ResultOutcome } from './cli/output.js';

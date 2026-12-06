@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { materializeSkill, resolveClosure, validateCatalog } from '../../dist/catalog/index.js';
-import { loadGitHubBundle } from '../../dist/catalog/github.js';
+import { materializeSkill, readBundledCatalog, resolveClosure, validateCatalog } from '../../dist/catalog/index.js';
+import { catalogBundle as generatedBundle } from '../../dist/generated/bundle.js';
+import { readRetiredCatalog, retiredAddMessage } from '../../dist/catalog/retired.js';
 
 const revision = 'a'.repeat(40);
 function skill(id, prerequisites = [], relatedSkills = []) {
@@ -38,38 +39,61 @@ test('materialization verifies the complete bundled file digest', () => {
   assert.throws(() => materializeSkill(entry, bundle), /hash mismatch/i);
 });
 
-test('GitHub source pins a repository once and materializes matching commit blobs', async () => {
-  const quickBuild = skill('quick-build');
-  const noUselessCopy = skill('no-useless-copy');
-  const manifest = { version: '1.0.0', categories: ['plan', 'build', 'specialized', 'fun'], skills: [quickBuild, noUselessCopy] };
-  const contents = new Map([
-    ['manifest/skills.json', Buffer.from(JSON.stringify(manifest))],
-    ['quick-build/SKILL.md', Buffer.from('# Quick Build\n')],
-    ['no-useless-copy/SKILL.md', Buffer.from('# No Useless Copy\n')],
-  ]);
-  const gitBlobSha = (bytes) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
-  const entries = [...contents].map(([path, bytes]) => ({ path, type: 'blob', mode: '100644', size: bytes.length, sha: gitBlobSha(bytes) }));
-  let commitRequests = 0;
-  const fakeFetch = async (input) => {
-    const url = new URL(input);
-    if (url.hostname === 'api.github.com' && url.pathname.endsWith('/commits/main')) {
-      commitRequests += 1;
-      return Response.json({ sha: 'c'.repeat(40), commit: { tree: { sha: 'd'.repeat(40) } } });
-    }
-    if (url.hostname === 'api.github.com' && url.pathname.includes('/git/trees/')) {
-      return Response.json({ sha: 'd'.repeat(40), tree: entries, truncated: false });
-    }
-    if (url.hostname === 'raw.githubusercontent.com') {
-      const path = decodeURIComponent(url.pathname.split('/').slice(4).join('/'));
-      const bytes = contents.get(path);
-      if (!bytes) return new Response('', { status: 404 });
-      return new Response(bytes);
-    }
-    return new Response('', { status: 404 });
+test('the default policy approves the VidChopper repository and the Perfect Playlist folder while the bundle still carries them', () => {
+  const base = { version: '1.0.0', categories: ['plan', 'build', 'specialized'] };
+  const vidChopper = { ...skill('vidchopper-cli'), sourceRepo: 'devin-thomas/vid-chopper', sourcePath: '.agents/skills/vidchopper-cli/SKILL.md' };
+  validateCatalog({ ...base, skills: [vidChopper] });
+  validateCatalog({ ...base, skills: [skill('perfect-playlist')] });
+  assert.throws(() => validateCatalog({ ...base, skills: [{ ...skill('quick-build'), sourceRepo: 'devin-thomas/other' }] }), /Unapproved source repository: devin-thomas\/other/);
+});
+
+test('the committed bundle passes the default policy, so a CLI built from it starts', () => {
+  const catalog = readBundledCatalog(generatedBundle);
+  assert.ok(catalog.skills.length > 0);
+  assert.equal(readRetiredCatalog(generatedBundle, catalog).retired.size, 0);
+});
+
+test('a catalog with the three schema 2 categories is valid and an unknown category is not', () => {
+  const skills = [skill('quick-build')];
+  validateCatalog({ version: '1.0.0', categories: ['plan', 'build', 'specialized'], skills });
+  validateCatalog({ version: '1.0.0', categories: ['plan', 'build', 'specialized', 'fun'], skills });
+  assert.throws(() => validateCatalog({ version: '1.0.0', categories: ['plan', 'build'], skills }), /categories/);
+  assert.throws(() => validateCatalog({ version: '1.0.0', categories: ['plan', 'build', 'specialized', 'games'], skills }), /categories/);
+});
+
+const pointer = (id, text = 'pip install thing') => ({
+  id, title: `Product ${id}`, summary: 'A product.', homepage: 'https://example.com',
+  skills: [{ id, repository: 'owner/repo', path: 'SKILL.md', dvnSelector: null, hostedUrl: null }],
+  install: [{ kind: 'pypi', text, url: 'https://example.com/install' }, { kind: 'repository', text: 'second step', url: 'https://example.com/two' }],
+  replaces: [],
+});
+
+test('retired ids and pointers are read from the bundle, with the first install step and the details URL', () => {
+  const snapshot = { version: '1.0.0', categories: ['plan', 'build', 'specialized'], skills: [skill('quick-build')] };
+  const bundle = {
+    schemaVersion: '1.0.0', manifest: snapshot, skills: {},
+    retired: [{ id: 'old-skill', retiredIn: '2.0.0', pointer: 'old-product' }],
+    pointers: [pointer('old-product', 'pip install old-product'), pointer('other')],
   };
-  const bundle = await loadGitHubBundle(['quick-build', 'no-useless-copy'], { fetch: fakeFetch });
-  assert.equal(commitRequests, 1);
-  assert.equal(bundle.resolvedSourceRevisions['devin-thomas/skills'], 'c'.repeat(40));
-  assert.equal(materializeSkill(quickBuild, bundle).sourceRevision, 'c'.repeat(40));
-  assert.equal(Object.keys(bundle.skills).length, 2);
+  const read = readRetiredCatalog(bundle, snapshot);
+  const notice = read.retired.get('old-skill');
+  assert.equal(notice.install, 'pip install old-product');
+  assert.equal(notice.url, 'https://starter.uppercut-labs.com/skills/old-skill');
+  assert.deepEqual(read.pointers.map(({ id }) => id), ['old-product', 'other']);
+  assert.equal(retiredAddMessage([notice]), [
+    'old-skill left the Uppercut Labs skills catalog in 2.0.0. It ships with Product old-product: pip install old-product. Details: https://starter.uppercut-labs.com/skills/old-skill',
+    'Nothing was installed.',
+  ].join('\n'));
+  assert.equal(readRetiredCatalog({ schemaVersion: '1.0.0', manifest: snapshot, skills: {} }, snapshot).retired.size, 0);
+});
+
+test('an id the catalog still lists is not retired, and malformed retired data is refused', () => {
+  const snapshot = { version: '1.0.0', categories: ['plan', 'build', 'specialized'], skills: [skill('quick-build')] };
+  const base = { schemaVersion: '1.0.0', manifest: snapshot, skills: {}, pointers: [pointer('product')] };
+  assert.equal(readRetiredCatalog({ ...base, retired: [{ id: 'quick-build', retiredIn: '2.0.0', pointer: 'product' }] }, snapshot).retired.size, 0);
+  assert.throws(() => readRetiredCatalog({ ...base, retired: [{ id: 'old', retiredIn: '2.0.0', pointer: 'missing' }] }, snapshot), /missing pointer entry/);
+  assert.throws(() => readRetiredCatalog({ ...base, retired: [{ id: 'old', retiredIn: '0.9.0', pointer: 'product' }] }, snapshot), /retired-skill entry is invalid/);
+  assert.throws(() => readRetiredCatalog({ ...base, retired: [{ id: 'old', retiredIn: '2.0.0', pointer: 'product' }, { id: 'old', retiredIn: '2.0.0', pointer: 'product' }] }, snapshot), /Duplicate retired skill/);
+  assert.throws(() => readRetiredCatalog({ ...base, pointers: [pointer('product'), pointer('product')], retired: [] }, snapshot), /Duplicate pointer entry/);
+  assert.throws(() => readRetiredCatalog({ ...base, pointers: [{ ...pointer('product'), install: [] }], retired: [] }, snapshot), /pointer entry is invalid/);
 });

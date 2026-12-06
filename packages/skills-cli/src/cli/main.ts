@@ -1,16 +1,26 @@
-import { parseArgs, CliUsageError } from './args.js';
+import { parseArgs, CliUsageError, RemovedOptionError } from './args.js';
 import { HELP_TEXT } from './help.js';
 import { formatResult } from './output.js';
 import { runCli } from './node-runtime.js';
+import type { CatalogBundle } from '../catalog/types.js';
 
-export async function main(argv: readonly string[] = process.argv.slice(2)): Promise<void> {
+/** Replaceable for tests: the bundle the command reads and the two streams it writes. */
+export type MainIo = {
+  readonly catalogBundle?: CatalogBundle;
+  readonly stdout?: { write(text: string): unknown };
+  readonly stderr?: { write(text: string): unknown };
+};
+
+export async function main(argv: readonly string[] = process.argv.slice(2), io: MainIo = {}): Promise<void> {
+  const stdout = io.stdout ?? process.stdout;
+  const stderr = io.stderr ?? process.stderr;
   try {
     const invocation = parseArgs(argv);
     if (invocation.command === 'help') {
-      process.stdout.write(HELP_TEXT);
+      stdout.write(HELP_TEXT);
       return;
     }
-    const { catalogBundle } = await import('../generated/bundle.js');
+    const catalogBundle = io.catalogBundle ?? (await import('../generated/bundle.js')).catalogBundle;
     if (invocation.command === 'serve-mcp') {
       const { startLoopbackMcpServer } = await import('../mcp/index.js');
       const server = await startLoopbackMcpServer({ bundle: catalogBundle, ...(invocation.options.port === undefined ? {} : { port: invocation.options.port }) });
@@ -24,16 +34,23 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
       return;
     }
     const { result, exitCode } = await runCli(invocation, { catalogBundle });
-    process.stdout.write(`${formatResult(result, invocation.options.json)}\n`);
+    // A retired id is refused on stderr; every other result, failures included, stays on stdout as in 1.x.
+    const stream = result.error?.code === 'retired-skill' && !invocation.options.json ? stderr : stdout;
+    stream.write(`${formatResult(result, invocation.options.json)}\n`);
     process.exitCode = exitCode;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (error instanceof CliUsageError) {
-      process.stderr.write(`${message}\nRun uppercut-skills --help for usage.\n`);
+    if (error instanceof RemovedOptionError) {
+      stderr.write(`${message}\n`);
       process.exitCode = 2;
       return;
     }
-    process.stderr.write(`${message}\n`);
+    if (error instanceof CliUsageError) {
+      stderr.write(`${message}\nRun uppercut-skills --help for usage.\n`);
+      process.exitCode = 2;
+      return;
+    }
+    stderr.write(`${message}\n`);
     process.exitCode = 1;
   }
 }

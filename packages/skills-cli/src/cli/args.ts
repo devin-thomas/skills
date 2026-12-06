@@ -3,8 +3,7 @@ export type CliOptions = {
   readonly host?: 'codex' | 'claude' | 'grok-build' | 'cursor' | 'antigravity' | 'grokbot' | 'grokcli';
   readonly project?: string;
   readonly global: boolean;
-  readonly latest: boolean;
-  readonly channel?: 'bundled' | 'github';
+  readonly channel?: 'bundled';
   readonly json: boolean;
   readonly verbose: boolean;
   readonly dryRun: boolean;
@@ -27,14 +26,24 @@ export class CliUsageError extends Error {
   }
 }
 
+/** The message for `--latest` and `--channel github`, which 2.0.0 removed. */
+export const LATEST_REMOVED_MESSAGE = '--latest was removed in 2.0.0. Each installer version carries its own pinned catalog; run npx @uppercut-labs/skills@latest update to get the newest skills.';
+
+/** A removed option. It exits 2 like a usage error but prints only its message, with no usage hint. */
+export class RemovedOptionError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'RemovedOptionError';
+  }
+}
+
 export function parseArgs(argv: readonly string[]): CliInvocation {
   const positionals: string[] = [];
   const options: {
     host?: NonNullable<CliOptions['host']>;
     project?: string;
     global: boolean;
-    latest: boolean;
-    channel?: 'bundled' | 'github';
+    channel?: 'bundled';
     json: boolean;
     verbose: boolean;
     dryRun: boolean;
@@ -43,7 +52,6 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
     port?: number;
   } = {
     global: false,
-    latest: false,
     json: false,
     verbose: false,
     dryRun: false,
@@ -62,7 +70,7 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
       continue;
     }
     if (arg === '--global') options.global = true;
-    else if (arg === '--latest') options.latest = true;
+    else if (arg === '--latest') throw new RemovedOptionError(LATEST_REMOVED_MESSAGE);
     else if (arg === '--json') options.json = true;
     else if (arg === '--verbose') options.verbose = true;
     else if (arg === '--dry-run') options.dryRun = true;
@@ -78,8 +86,9 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
         options.host = value as NonNullable<CliOptions['host']>;
       }
       else if (arg === '--project') options.project = value;
-      else if (arg === '--channel' && (value === 'bundled' || value === 'github')) options.channel = value;
-      else if (arg === '--channel') throw new CliUsageError(`Unsupported channel "${value}"; use bundled or github`);
+      else if (arg === '--channel' && value === 'github') throw new RemovedOptionError(LATEST_REMOVED_MESSAGE);
+      else if (arg === '--channel' && value === 'bundled') options.channel = value;
+      else if (arg === '--channel') throw new CliUsageError(`Unsupported channel "${value}"; use bundled`);
       else if (arg === '--surface' && (value === 'ide' || value === 'cli')) options.surface = value;
       else if (arg === '--surface') throw new CliUsageError(`Unsupported surface "${value}"; use ide or cli`);
       else if (arg === '--port') {
@@ -93,7 +102,6 @@ export function parseArgs(argv: readonly string[]): CliInvocation {
   }
 
   if (options.global && options.project !== undefined) throw new CliUsageError('--project and --global cannot be used together');
-  if (options.latest && options.channel === 'bundled') throw new CliUsageError('--latest conflicts with --channel bundled');
   if (options.surface && options.host !== 'antigravity') throw new CliUsageError('--surface applies to --host antigravity only');
   if (options.noDependencies && positionals[0] !== 'add') throw new CliUsageError('--no-dependencies applies to add only');
 
