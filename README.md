@@ -46,6 +46,8 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 
 Quick Build and Grill to Build are alternative starting points, not mandatory consecutive interviews. Use a sweep when an app exists; add a showcase when requested. Repeated execution and specialist tools are optional. See each skill's README where supplied for examples and dependencies.
 
+Skills that belong to a product are kept in that product's repository, not here. [`pointers/`](pointers) has one file for each (Perfect Playlist, VidChopper, Cappy, EditBay and Agent Native) with where its skills live and how to install it; the installer's `list` prints the same names under "Ships with its product".
+
 ## Install and invoke
 
 Ask the active skill-capable agent to install the selected skill for its own supported host. Include declared required sibling skills automatically; do not ask the user to identify or approve each dependency. For example:
