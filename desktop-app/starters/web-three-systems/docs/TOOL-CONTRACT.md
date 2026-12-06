@@ -14,7 +14,7 @@ This is a tiny example so the untouched starter builds, tests and audits. Replac
 ## Capabilities
 
 ```json
-{"schema":"example-capabilities","schema_version":"1.0","tool":"example-tool","tool_version":"0.1.0","events":[1],"features":["events","stdin-control"]}
+{"schema":"example-capabilities","schema_version":"1.0","tool":"example-tool","tool_version":"1.0.0","events":[1],"features":["events","stdin-control"]}
 ```
 
 The adapter accepts schema `example-capabilities` with major 1 and `events` including 1. Anything else (no answer within 10 s, not JSON, another schema such as the placeholder's `example-placeholder`) is a damaged installation. Unknown fields are ignored. The answer is cached by the binaries' size and modified time.

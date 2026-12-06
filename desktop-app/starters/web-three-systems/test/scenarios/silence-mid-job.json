@@ -6,7 +6,7 @@
     "schema": "example-events",
     "schema_version": "1.0",
     "tool": "example-tool",
-    "tool_version": "0.1.0"
+    "tool_version": "1.0.0"
    }
   },
   {

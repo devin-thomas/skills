@@ -59,7 +59,7 @@ export function createFakeBridge(storagePrefix: string): DesktopBridge {
         tool:
           fixture === 'damaged'
             ? { state: 'damaged', code: 'TOOL_NOT_FOUND', details: 'TOOL_NOT_FOUND\nNo runnable example-tool was found (stand-in).' }
-            : { state: 'ready', code: null, details: 'example-tool 0.1.0 (stand-in)' },
+            : { state: 'ready', code: null, details: 'example-tool 1.0.0 (stand-in)' },
       };
     },
     setTheme() {},

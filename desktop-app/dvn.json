@@ -93,7 +93,7 @@
     {
       "key": "three-systems-readme",
       "path": "starters/web-three-systems/README.md",
-      "gitBlobSha": "8e4d7be6b4ae1d8f85e43292af86f8656e57b8f5",
+      "gitBlobSha": "1772986b80ec0f6edacb675f371b04df63a99757",
       "required": "stage",
       "stages": [
         "content-app",
