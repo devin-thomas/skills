@@ -1,5 +1,5 @@
 // Rebuild the generated installer files of the current Release commit from git objects:
-// packages/skills-cli/src/generated/bundle.ts and catalog.ts. `npm run release` writes them;
+// packages/skills-cli/src/generated/bundle.ts and version.ts. `npm run release` writes them;
 // this command only reproduces them, for review or to check a commit by hand.
 //
 //   node distribution/build-bundle.mjs [--check] [--source-repo owner/repo=/path/to/checkout ...]

@@ -2,7 +2,7 @@
 // Run by `npm run check`; offline.
 //
 // - packages/skills-cli/package.json is the package version. package-lock.json, the README install
-//   examples and the generated catalog module must say the same; `npm run release` writes them.
+//   examples and the generated version module must say the same; `npm run release` writes them.
 // - manifest/catalog.lock.json (written by the release command) is for that version, and no catalog
 //   skill's version is lower than the version the last release locked.
 // - The files SPEC section 17 lists for this repository state no catalog size, and name the package

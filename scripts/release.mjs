@@ -8,7 +8,7 @@
 //      whose folder changed since the last release without a higher version, and a lowered version;
 //   2. regenerates every skill's dvn.json hashes from git objects;
 //   3. writes manifest/catalog.lock.json;
-//   4. writes the bundle, the generated catalog module and the package version everywhere it appears;
+//   4. writes the bundle, the generated version module and the package version everywhere it appears;
 //   5. writes the release notes section in docs/skills-package/RELEASE.md from the lock diff;
 //   6. makes one commit, `Release <version>`, and runs the release gate on it (upstream changes
 //      in other repositories never block it). If the gate fails, the commit is undone.

@@ -4,7 +4,7 @@
 //   node distribution/release-gate.mjs --compare RECORD.json --artifact FILE.tgz | --npm VERSION
 //
 // Gate mode checks a Release commit made by `npm run release` (scripts/release.mjs) on a clean
-// checkout. It regenerates the lock, the bundle and the catalog module from git objects and
+// checkout. It regenerates the lock, the bundle and the version module from git objects and
 // requires them byte for byte, re-applies the release rules against the last release tag, packs
 // exactly one npm tarball and builds the distribution artifact, and runs every check against
 // those files. Skills that did not change since the last release are not compared with other
@@ -182,7 +182,7 @@ function runGate({ out, sourceRepos }) {
       return sha256(Buffer.from(text));
     });
 
-    check('bundle and catalog module regenerate byte-identically', () => {
+    check('bundle and version module regenerate byte-identically', () => {
       const bundle = buildBundle({ catalog, skills, pointers });
       if (bundle.text !== readFileSync(join(repositoryRoot, BUNDLE_PATH), 'utf8')) throw new Error(`${BUNDLE_PATH} differs from a fresh build of manifest/catalog.json`);
       const module = buildVersionModule({ packageVersion: version, catalog, pointers });
