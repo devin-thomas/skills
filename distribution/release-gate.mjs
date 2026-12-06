@@ -170,6 +170,7 @@ function runGate({ out, sourceRepos }) {
       ['freshness tests', python, ['tests/test-freshness.py']],
       ['grill artifact contract', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_grill_artifact_contract.py']],
       ['agent-cli contract', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_agent_cli_contract.py']],
+      ['dvn declaration hashes', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_dvn_declarations.py']],
       ['PWA helpers', process.execPath, ['--test', 'tests/pwa-helpers.test.mjs']],
       ['model invocability rules', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_invocability.py']],
       ['model invocability bundle check', process.execPath, ['--test', 'tests/invocability.test.mjs']],
