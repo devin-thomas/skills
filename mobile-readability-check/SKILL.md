@@ -47,7 +47,7 @@ Flag a shot when any of these is true:
 | `small-text` | The text the narration is about is under 28 px cap height on the 1080 x 1920 frame (under about 10 pt on a phone), or you can't read it in the 390 px frame |
 | `mobile-layout` | The page is a website or web app that has a responsive or mobile layout (open it at 390 px wide to check) |
 | `composition` | The shot would sit better as a phone: a tall page, a single column, an app people use on phones, or a Short where the desktop card leaves dead space |
-| `safe-zone` | Something the narration points at falls outside the 9:16 safe zone of the platform it will be posted to. Example values for a 1080 x 1920 frame: x 120-888, y 288-1248, and below y 840 keep to x 120-800, clear of the like and comment buttons |
+| `safe-zone` | Something the narration points at falls outside the 9:16 safe zone of the platform it will be posted to. These numbers are example values for a 1080 x 1920 frame; replace them with the target platform's own safe-zone numbers. Example: x 120-888, y 288-1248, and below y 840 keep to x 120-800, clear of the like and comment buttons |
 
 Don't flag a shot when the content has no mobile version (a desktop IDE, a terminal, a native Mac or Windows app, a
 Claude or ChatGPT desktop window), when it is a deliberate wide establishing shot, or when the point is the desktop
@@ -60,7 +60,7 @@ Done when every row has a verdict: keep, punch-in, card, or recapture.
 
 ## 4. Write the requests
 
-For every recapture, add an entry to `<video workspace>/recapture/requests.json`:
+For every recapture, add an entry to `<video workspace>/recapture/requests.json`. This file is the skill's output: it states what to re-record, for whatever person or tool records the phone clips next. The skill records nothing itself.
 
 ```json
 {

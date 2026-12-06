@@ -412,74 +412,23 @@ A run has no price of its own. Its agents' tokens bill like the session's other 
 ### Example
 
 ```python
-import anthropic
-client = anthropic.Anthropic()
-
 open_runs: dict[str, str] = {}  # workflow_run_id -> run name
-phase_names: dict[tuple[str, str], str] = {}  # (run ID, phase ID) -> phase name
 
-# Open the stream first, then send the user message
+# Open the stream first, then send the user message that asks for the work.
 with client.beta.sessions.events.stream(session_id) as stream:
-    client.beta.sessions.events.send(
-        session_id,
-        events=[
-            {
-                "type": "user.message",
-                "content": [
-                    {
-                        "type": "text",
-                        "text": "Which contracts in /contracts have a change-of-control clause?",
-                    },
-                ],
-            },
-        ],
-    )
+    client.beta.sessions.events.send(session_id, events=[...])
 
     for event in stream:
         match event.type:
             case "workflow_run.created":
                 open_runs[event.workflow_run_id] = event.name
-                for phase in event.phases:
-                    phase_names[event.workflow_run_id, phase.id] = phase.name
-                print(f"Run started: {event.name}")
-            case "workflow_run.phase_started":
-                phase_id = event.workflow_run_phase_id
-                key = (event.workflow_run_id, phase_id)
-                print(f"  Phase: {phase_names.get(key, phase_id)}")
             case "workflow_run.status_ended":
-                name = open_runs.pop(event.workflow_run_id, event.workflow_run_id)
-                print(f"Run ended: {name} ({event.result.type})")
-            case "agent.custom_tool_use":
-                # Answer when the event arrives. A run's thread can wait on your
-                # client while the session stays running.
-                result = call_tool(event.name, event.input)
-                try:
-                    client.beta.sessions.events.send(
-                        session_id,
-                        events=[
-                            {
-                                "type": "user.custom_tool_result",
-                                "custom_tool_use_id": event.id,
-                                "content": [{"type": "text", "text": result}],
-                            },
-                        ],
-                    )
-                except anthropic.BadRequestError as error:
-                    # The server refuses a result that comes too late, after it
-                    # archived the call's thread. Keep following the run.
-                    print(f"  Answer to {event.name} refused: {error.message}")
-            case "session.status_idle":
-                # Done when every run has ended and the agent has finished its turn
-                if not open_runs and event.stop_reason.type == "end_turn":
-                    break
-                # An idle with requires_action waits on your client, so keep reading.
-                # On any other stop reason, print it and stop.
-                if event.stop_reason.type not in ("end_turn", "requires_action"):
-                    print(f"Session idle: {event.stop_reason.type}")
-                    break
-            case "session.status_terminated":
-                break
+                open_runs.pop(event.workflow_run_id, None)
+            # Also handled on the page: workflow_run.phase_started, and
+            # agent.custom_tool_use, which you answer as it arrives.
 ```
+
+The page's full example also tracks phase names and answers custom tool calls; read it at the Docs page above.
 
 ### Source
 

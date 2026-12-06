@@ -25,8 +25,9 @@ The standalone `browser-verification` instructions are MIT licensed under
 ([request-trace](request-trace/LICENSE), [rescue](rescue/LICENSE), [credential-handoff](credential-handoff/LICENSE)),
 Copyright (c) 2026 Devin Thomas.
 
-The `claude-api-features` and `claude-api-usage` references summarize Anthropic's public documentation as of
-2026-11-17 and link each page they draw on. That documentation keeps its owner's terms.
+The `claude-api-features` and `claude-api-usage` references are summaries of Anthropic's public documentation as of
+2026-11-17. That documentation belongs to Anthropic and keeps its terms; each card links the page it draws on, and the
+references reproduce no page beyond brief quotes and short snippets.
 
 The standalone `branded-sign-in` guidance is also MIT licensed under
 [its own license](branded-sign-in/LICENSE). No provider artwork is distributed by it.

@@ -31,7 +31,7 @@
     {
       "key": "managed-agents-orchestration",
       "path": "references/managed-agents-orchestration.md",
-      "gitBlobSha": "2f7bafdb98cc340f11828be92eacf736f5dea6d3",
+      "gitBlobSha": "df55a6c22378811591b4057b700b064f22a7bf10",
       "required": "optional"
     },
     {
