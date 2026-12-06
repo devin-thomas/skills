@@ -7,6 +7,11 @@ import type {
   MaterializedSkill,
 } from './types.js';
 
+// Skills of the catalog repository are top-level folders named after their id (`<id>/SKILL.md`),
+// so they need no list here: adding a skill to manifest/catalog.json is the only edit. Other
+// repositories are approved by the prefixes below.
+const CATALOG_REPOSITORY = 'devin-thomas/skills';
+
 const DEFAULT_POLICY: Required<CatalogPolicy> = {
   approvedRepositories: new Set([
     'devin-thomas/skills',
@@ -14,13 +19,6 @@ const DEFAULT_POLICY: Required<CatalogPolicy> = {
     'devin-thomas/vid-chopper',
   ]),
   approvedPrefixes: {
-    'devin-thomas/skills': [
-      'execute-task/', 'execute-task-cycles/', 'grill-to-build/', 'long-horizon-dashboard/',
-      'no-useless-copy/', 'perfect-playlist/', 'pwa-development/', 'quick-build/', 'style/',
-      'surface-sweep/', 'surface-sweep-showcase/', 'task-execution-prompt/', 'branded-sign-in/', 'agent-cli/', 'immutable-reports/', 'agent-prompt/', 'kits/',
-      'review-page/', 'desktop-app/', 'watch-this-video/', 'watch-this/', 'better-ui/', 'claude-artifact-workflows/', 'subagent-orchestration/',
-      'material-design/', 'prerender-for-agents/',
-    ],
     'devin-thomas/starter-pack': ['public/skills/'],
     'devin-thomas/vid-chopper': ['.agents/skills/'],
   },
@@ -64,8 +62,11 @@ export function validateCatalog(snapshot: CatalogSnapshot, policy: CatalogPolicy
     }
     if (!entry.public || entry.recommendationOnly) throw new Error(`Skill is not distributable: ${entry.id}`);
     if (!effectivePolicy.approvedRepositories.has(entry.sourceRepo)) throw new Error(`Unapproved source repository: ${entry.sourceRepo}`);
-    const prefixes = effectivePolicy.approvedPrefixes[entry.sourceRepo] ?? [];
-    if (typeof entry.sourcePath !== 'string' || !entry.sourcePath.endsWith('/SKILL.md') || !prefixes.some((prefix) => entry.sourcePath.startsWith(prefix))) {
+    const prefixes = effectivePolicy.approvedPrefixes[entry.sourceRepo];
+    const approvedPath = entry.sourceRepo === CATALOG_REPOSITORY && !prefixes
+      ? entry.sourcePath === `${entry.id}/SKILL.md`
+      : (prefixes ?? []).some((prefix) => entry.sourcePath.startsWith(prefix));
+    if (typeof entry.sourcePath !== 'string' || !entry.sourcePath.endsWith('/SKILL.md') || !approvedPath) {
       throw new Error(`Unapproved source path for ${entry.id}: ${entry.sourcePath}`);
     }
     if (!isSafeRelativePath(entry.sourcePath)) throw new Error(`Unsafe source path for ${entry.id}`);

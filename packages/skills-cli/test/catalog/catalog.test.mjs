@@ -97,3 +97,15 @@ test('an id the catalog still lists is not retired, and malformed retired data i
   assert.throws(() => readRetiredCatalog({ ...base, pointers: [pointer('product'), pointer('product')], retired: [] }, snapshot), /Duplicate pointer entry/);
   assert.throws(() => readRetiredCatalog({ ...base, pointers: [{ ...pointer('product'), install: [] }], retired: [] }, snapshot), /pointer entry is invalid/);
 });
+
+test('the catalog repository approves any skill in its own top-level folder, and nothing else', () => {
+  const base = { version: '1.0.0', categories: ['plan', 'build', 'specialized'] };
+  // A skill added to manifest/catalog.json needs no installer change.
+  validateCatalog({ ...base, skills: [skill('a-skill-added-later')] });
+  const elsewhere = { ...skill('a-skill-added-later'), sourcePath: 'another-folder/SKILL.md' };
+  assert.throws(() => validateCatalog({ ...base, skills: [elsewhere] }), /Unapproved source path for a-skill-added-later/);
+  const nested = { ...skill('a-skill-added-later'), sourcePath: 'a-skill-added-later/nested/SKILL.md' };
+  assert.throws(() => validateCatalog({ ...base, skills: [nested] }), /Unapproved source path for a-skill-added-later/);
+  const outside = { ...skill('a-skill-added-later'), sourceRepo: 'someone/else' };
+  assert.throws(() => validateCatalog({ ...base, skills: [outside] }), /Unapproved source repository: someone\/else/);
+});
