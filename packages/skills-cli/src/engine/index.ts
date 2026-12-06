@@ -10,6 +10,7 @@ import type {
   TransactionJournal,
   ManagedSkillReceipt,
   OperationResult,
+  RetiredRootOutcome,
 } from './types.js';
 
 const EMPTY_STATE: InstallState = { version: 1, roots: [], rootChannels: {}, skills: {} };
@@ -21,14 +22,17 @@ export async function installSkills(request: InstallRequest, ports: EnginePorts)
     validateRequest(request);
     await recoverInterruptedTransaction(request, ports);
     const previous = await loadState(ports, request.stateKey);
-  const roots = [...new Set([...previous.roots, ...request.requestedIds])];
+    const retiredIds = new Set(request.retiredIds ?? []);
+    for (const id of request.requestedIds) if (retiredIds.has(id)) throw new Error(`Retired skill cannot be installed: ${id}`);
+    const roots = [...new Set([...previous.roots, ...request.requestedIds])];
     const rootChannels = { ...previous.rootChannels };
     for (const id of request.requestedIds) rootChannels[id] = request.channel ?? rootChannels[id] ?? 'bundled';
     const includeDependencies = request.includeDependencies !== false;
     const addedDependencyIds = includeDependencies ? [] : resolveClosure(request.snapshot, request.requestedIds)
       .filter((entry) => !request.requestedIds.includes(entry.id) && !previous.skills[entry.id])
       .map((entry) => entry.id);
-    const result = await applyDesiredRoots(request, ports, previous, roots, rootChannels, request.requestedIds, includeDependencies);
+    const heldRetired = previous.roots.filter((id) => retiredIds.has(id));
+    const result = await applyDesiredRoots(request, ports, previous, roots, rootChannels, request.requestedIds, includeDependencies, { heldRetired });
     return includeDependencies || !addedDependencyIds.length ? result : { ...result, outcome: 'degraded' };
   });
 }
@@ -41,11 +45,62 @@ export async function updateSkills(request: InstallRequest, ports: EnginePorts):
     const selected = request.requestedIds.length ? request.requestedIds : previous.roots;
     if (!selected.length) throw new Error('No managed roots are installed');
     for (const id of selected) if (!previous.roots.includes(id)) throw new Error(`Cannot update unmanaged root: ${id}`);
-    const rootChannels = { ...previous.rootChannels };
-    for (const id of selected) if (request.channel) rootChannels[id] = request.channel;
-    const roots = [...previous.roots];
-    return applyDesiredRoots(request, ports, previous, roots, rootChannels, selected);
+    const retired = await planRetiredRoots(request, ports, previous);
+    const retiredRoots = new Set(retired.roots);
+    const rootChannels = Object.fromEntries(Object.entries(previous.rootChannels).filter(([id]) => !retiredRoots.has(id)));
+    for (const id of selected) if (request.channel && !retiredRoots.has(id)) rootChannels[id] = request.channel;
+    const roots = previous.roots.filter((id) => !retiredRoots.has(id));
+    return applyDesiredRoots(request, ports, previous, roots, rootChannels, selected.filter((id) => !retiredRoots.has(id)), true, { retired });
   });
+}
+
+export interface RetiredRootPlan {
+  /** Retired roots in the install state. */
+  roots: string[];
+  /** One outcome per retired root. */
+  outcomes: RetiredRootOutcome[];
+  /** Managed skills that stop being managed, the retired roots and dependencies only they needed. */
+  dropIds: string[];
+  /** Files to delete: those of every dropped skill whose root is removed. */
+  deletePaths: string[];
+}
+
+/**
+ * Decides, from the install receipts alone, what `update` does with each retired root: a root whose
+ * files all match their receipt is removed with the dependencies only it needed; a root with a
+ * locally changed file is kept, unmanaged and no longer updated. Writes nothing.
+ */
+export async function planRetiredRoots(request: InstallRequest, ports: EnginePorts, previous?: InstallState): Promise<RetiredRootPlan> {
+  const state = previous ?? await loadState(ports, request.stateKey);
+  const retiredIds = new Set(request.retiredIds ?? []);
+  const roots = state.roots.filter((id) => retiredIds.has(id));
+  const plan: RetiredRootPlan = { roots, outcomes: [], dropIds: [], deletePaths: [] };
+  if (!roots.length) return plan;
+  const stillNeeded = resolveManagedStateClosure(state.roots.filter((id) => !retiredIds.has(id)), state.skills);
+  for (const root of roots) {
+    const owned = [...resolveManagedStateClosure([root], state.skills)].filter((id) => !stillNeeded.has(id));
+    const rootEdited = await hasLocalChanges(request, ports, state.skills[root]!);
+    plan.outcomes.push({ skillId: root, action: rootEdited ? 'kept' : 'removed' });
+    for (const id of owned) {
+      if (plan.dropIds.includes(id)) continue;
+      plan.dropIds.push(id);
+      if (rootEdited) continue;
+      const receipt = state.skills[id]!;
+      if (id !== root && await hasLocalChanges(request, ports, receipt)) continue;
+      for (const path of Object.keys(receipt.files)) if (await ports.fs.readFile(path) !== undefined) plan.deletePaths.push(path);
+    }
+  }
+  return plan;
+}
+
+async function hasLocalChanges(request: InstallRequest, ports: EnginePorts, receipt: ManagedSkillReceipt): Promise<boolean> {
+  for (const [path, fileReceipt] of Object.entries(receipt.files)) {
+    assertWithinBoundary(path, request.target.installDir);
+    await ports.fs.assertSafePath(path, request.target.installDir);
+    const bytes = await ports.fs.readFile(path);
+    if (bytes !== undefined && hash(bytes) !== fileReceipt.sha256) return true;
+  }
+  return false;
 }
 
 export async function removeSkills(request: InstallRequest, ports: EnginePorts): Promise<OperationResult> {
@@ -89,18 +144,32 @@ async function applyDesiredRoots(
   rootChannels: Record<string, SourceChannel>,
   rootsBeingChanged: string[],
   includeDependencies = true,
+  retiredRoots: { heldRetired?: string[]; retired?: RetiredRootPlan } = {},
 ): Promise<OperationResult> {
-  const assignments = resolveChannelAssignments(request, roots, rootChannels);
+  const held = retiredRoots.heldRetired ?? [];
+  const retired = retiredRoots.retired;
+  // The skills `update` drops (retired roots) no longer count as installed while planning the others.
+  const dropped = new Set(retired?.dropIds ?? []);
+  const installed: Record<string, ManagedSkillReceipt> = Object.fromEntries(Object.entries(previous.skills).filter(([id]) => !dropped.has(id)));
+  const planRoots = roots.filter((id) => !held.includes(id));
+  const assignments = resolveChannelAssignments(request, planRoots, rootChannels);
   const closure = includeDependencies
     ? [...assignments.values()]
-    : [...assignments.values()].filter(({ entry }) => roots.includes(entry.id) || !!previous.skills[entry.id]);
+    : [...assignments.values()].filter(({ entry }) => planRoots.includes(entry.id) || !!installed[entry.id]);
   const desiredIds = new Set(closure.map(({ entry }) => entry.id));
   const newSkills: Record<string, ManagedSkillReceipt> = {};
+  // `add` leaves an installed retired root and what it needs exactly as it is; `update` cleans it up.
+  for (const id of resolveManagedStateClosure(held, installed)) {
+    newSkills[id] = installed[id]!;
+    desiredIds.add(id);
+  }
   const writes = new Map<string, { bytes: Uint8Array | undefined; executable?: boolean }>();
   const changes: OperationResult['changes'] = [];
+  for (const path of retired?.deletePaths ?? []) writes.set(path, { bytes: undefined });
+  for (const outcome of retired?.outcomes ?? []) changes.push({ action: outcome.action === 'removed' ? 'removed' : 'unmanaged', skillId: outcome.skillId });
 
   for (const { entry, channel, source } of closure) {
-    const prior = previous.skills[entry.id];
+    const prior = installed[entry.id];
     const shouldRefresh = rootsBeingChanged.some((root) => {
       const rootChannel = rootChannels[root] ?? request.channel ?? 'bundled';
       if (rootChannel !== channel) return false;
@@ -180,7 +249,7 @@ async function applyDesiredRoots(
     if (changed) changes.push({ action: prior ? 'updated' : 'installed', skillId: entry.id });
   }
 
-  for (const [id, prior] of Object.entries(previous.skills)) {
+  for (const [id, prior] of Object.entries(installed)) {
     if (desiredIds.has(id)) continue;
     for (const [path, receipt] of Object.entries(prior.files)) {
       assertWithinBoundary(path, request.target.installDir);
@@ -194,7 +263,8 @@ async function applyDesiredRoots(
   }
   const next: InstallState = { version: 1, roots, rootChannels, skills: newSkills };
   await commitFilesAndState([...writes].map(([path, change]) => ({ path, ...change })), ports, request.stateKey, previous, next, request.target.installDir);
-  return result(request, previous, next, changes, closure.map(({ entry }) => entry.id));
+  const outcome = result(request, previous, next, changes, closure.map(({ entry }) => entry.id));
+  return retired?.outcomes.length ? { ...outcome, retired: retired.outcomes } : outcome;
 }
 
 async function commitFilesAndState(

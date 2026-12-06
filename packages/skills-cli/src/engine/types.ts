@@ -35,6 +35,12 @@ export interface InstallRequest {
   channel?: SourceChannel;
   sources?: Partial<Record<SourceChannel, { snapshot: CatalogSnapshot; bundle: CatalogBundle }>>;
   includeDependencies?: boolean;
+  /**
+   * Ids that left the catalog (and are not in `snapshot`). `add` carries an installed retired root
+   * through untouched and refuses to request one; `update` removes the unchanged ones, keeps and
+   * unmanages the edited ones, then refreshes every other root.
+   */
+  retiredIds?: readonly string[];
 }
 
 export interface FileSystemPort {
@@ -89,6 +95,13 @@ export interface OperationResult {
   resolvedIds: string[];
   target: InstallTarget;
   channel?: SourceChannel;
-  changes: Array<{ action: 'installed' | 'updated' | 'removed'; skillId: string }>;
+  changes: Array<{ action: 'installed' | 'updated' | 'removed' | 'unmanaged'; skillId: string }>;
+  /** Retired roots `update` dealt with: `removed` when their files matched the receipt, `kept` when edited. */
+  retired?: RetiredRootOutcome[];
   state: InstallState;
+}
+
+export interface RetiredRootOutcome {
+  skillId: string;
+  action: 'removed' | 'kept';
 }

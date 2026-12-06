@@ -6,9 +6,12 @@ import { createInterface } from 'node:readline/promises';
 import { dirname, isAbsolute, join, parse, relative, resolve } from 'node:path';
 import type { CatalogBundle, SourceChannel } from '../catalog/types.js';
 import { readBundledCatalog, resolveSkill, resolveClosure } from '../catalog/index.js';
-import { loadGitHubBundle, loadGitHubCatalog } from '../catalog/github.js';
-import { installSkills, removeSkills, updateSkills } from '../engine/index.js';
-import type { EnginePorts, InstallState, InstallTarget, OperationResult, TransactionJournal } from '../engine/types.js';
+import {
+  readRetiredCatalog, retiredAddMessage, retiredDoctorLine, retiredKeptLine, retiredLine, retiredRemovedLine,
+  type RetiredCatalog, type RetiredNotice,
+} from '../catalog/retired.js';
+import { installSkills, planRetiredRoots, removeSkills, updateSkills } from '../engine/index.js';
+import type { EnginePorts, InstallRequest, InstallState, InstallTarget, OperationResult, TransactionJournal } from '../engine/types.js';
 import { resolveHostTarget, type HostId, type ResolveHostTargetOptions } from '../hosts/index.js';
 import { createSkillsCapabilityRegistry, type SkillsCapabilityContext, type SkillsCapabilityName } from '../agent-native/index.js';
 import type { CliInvocation } from './args.js';
@@ -23,15 +26,15 @@ const legacyHosts: readonly HostId[] = ['cursor', 'grokcli'];
 const processLocks = new Map<string, Promise<void>>();
 
 export async function runCli(invocation: CliInvocation, bundleModule: BundleModule, cwd = process.cwd(), homeDir = homedir()): Promise<RuntimeResult> {
-  let bundle = bundleModule.catalogBundle;
-  let catalog = readBundledCatalog(bundle);
-  const githubSelected = invocation.options.latest || invocation.options.channel === 'github';
-  if (githubSelected && invocation.command === 'list') {
-    try { catalog = await loadGitHubCatalog(); }
-    catch (error) { return failed(invocation, 'source-failure', error instanceof Error ? error.message : String(error), 4); }
-  } else if (githubSelected && invocation.command === 'show') {
-    try { bundle = await loadGitHubBundle(invocation.ids); catalog = structuredClone(bundle.manifest); }
-    catch (error) { return failed(invocation, 'source-failure', error instanceof Error ? error.message : String(error), 4); }
+  const bundle = bundleModule.catalogBundle;
+  const catalog = readBundledCatalog(bundle);
+  const retiredCatalog = readRetiredCatalog(bundle, catalog);
+  if (invocation.command === 'add') {
+    const refused = invocation.ids.filter((id) => retiredCatalog.retired.has(id));
+    if (refused.length) {
+      const notices = refused.map((id) => retiredCatalog.retired.get(id)!);
+      return failed(invocation, 'retired-skill', retiredAddMessage(notices), 2, { data: { retired: notices.map(retiredRecord) } });
+    }
   }
   const publicNames = ['catalog.list', 'catalog.show'] as const;
   const publicContext: SkillsCapabilityContext = {
@@ -44,6 +47,8 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
       'catalog.list': () => catalog.skills.map(({ id, title, summary, category }) => ({ id, title, summary, category, installed: 'unknown' })),
       'catalog.show': (input) => {
         const id = readIds(input)[0]!;
+        const notice = retiredCatalog.retired.get(id);
+        if (notice) return retiredRecord(notice);
         const entry = resolveSkill(catalog, id);
         const content = bundle.skills[id];
         return {
@@ -58,7 +63,11 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
   if (invocation.command === 'list') {
     const execution = await createSkillsCapabilityRegistry(publicContext, publicNames).execute('catalog.list', {});
     if (execution.kind === 'failure') return failed(invocation, execution.reason, 'Catalog listing failed.', 1);
-    return complete(invocation, { requestedIds: [], resolvedIds: [], outcome: 'complete', data: execution.value });
+    const pointers = retiredCatalog.pointers.map((pointer) => ({
+      id: pointer.id, title: pointer.title, summary: pointer.summary, homepage: pointer.homepage,
+      install: pointer.install[0]!.text, replaces: pointer.replaces,
+    }));
+    return complete(invocation, { requestedIds: [], resolvedIds: [], outcome: 'complete', data: execution.value, pointers });
   }
   if (invocation.command === 'show') {
     const handle = createSkillsCapabilityRegistry(publicContext, publicNames);
@@ -97,38 +106,13 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
   }
 
   const statePath = statePathFor(target, physicalHomeDir);
-  const ports = createNodePorts(statePath, target.installDir, target.scope === 'project');
+  const ports = readLegacyChannelsAsBundled(createNodePorts(statePath, target.installDir, target.scope === 'project'));
   const stateKey = statePath;
-  const bundledBundle = bundle;
-  const bundledCatalog = catalog;
-  const overrideChannel = invocation.options.latest ? 'github' : invocation.options.channel;
-  const channel: SourceChannel | undefined = invocation.command === 'update' ? overrideChannel : overrideChannel ?? 'bundled';
-  const currentState = invocation.command === 'add' || invocation.command === 'update' ? await ports.state.load(stateKey) : undefined;
-  const sources: Partial<Record<SourceChannel, { snapshot: typeof catalog; bundle: CatalogBundle }>> = {
-    bundled: { snapshot: bundledCatalog, bundle: bundledBundle },
-  };
-  if (invocation.command === 'add' || invocation.command === 'update') {
-    const roots = [...new Set([...(currentState?.roots ?? []), ...invocation.ids])];
-    const rootChannels = { ...currentState?.rootChannels };
-    const selectedRoots = invocation.command === 'update' && !invocation.ids.length ? roots : invocation.ids;
-    for (const id of selectedRoots) {
-      if (channel) rootChannels[id] = channel;
-      else rootChannels[id] ??= 'bundled';
-    }
-    const githubRoots = roots.filter((id) => rootChannels[id] === 'github');
-    if (githubRoots.length) {
-      try {
-        const githubBundle = await loadGitHubBundle(githubRoots);
-        sources.github = { snapshot: structuredClone(githubBundle.manifest), bundle: githubBundle };
-      } catch (error) {
-        return failed(invocation, 'source-failure', error instanceof Error ? error.message : String(error), 4, { host, scope });
-      }
-    }
-    if (channel === 'github' && sources.github) {
-      bundle = sources.github.bundle;
-      catalog = sources.github.snapshot;
-    }
-  }
+  // The bundled snapshot is the only content source. A 1.x receipt that names the GitHub channel is read as bundled.
+  const channel: SourceChannel = 'bundled';
+  const sources: Partial<Record<SourceChannel, { snapshot: typeof catalog; bundle: CatalogBundle }>> = { bundled: { snapshot: catalog, bundle } };
+  const retiredIds = [...retiredCatalog.retired.keys()];
+  const engineRequest = (requestedIds: string[]): InstallRequest => ({ requestedIds, snapshot: catalog, bundle, sources, target, stateKey, channel, retiredIds });
   try {
     const capByCommand: Record<'add' | 'update' | 'remove' | 'doctor', SkillsCapabilityName> = {
       add: 'installation.add', update: 'installation.update', remove: 'installation.remove', doctor: 'installation.doctor',
@@ -139,7 +123,7 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
       scope: { host, kind: scope, rootPath: target.rootPath },
       caller: { kind: 'authenticated', subject: 'local-cli', scopes: ['skills:read', 'skills:write', 'skills:remove'] },
       authorization: { authorize: (request) => request.identity.name === allowedCapability && request.access.kind === 'protected' },
-      sourcePolicy: { ...(channel ? { channel } : { channels: Object.keys(sources) }), bundleSchema: bundle.schemaVersion },
+      sourcePolicy: { channel, bundleSchema: bundle.schemaVersion },
       nativeRegistration: { evidence: 'unverified' },
       operations: {
         'installation.plan': async (input) => {
@@ -149,35 +133,20 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
             : invocation.command === 'add' ? [...new Set([...(state?.roots ?? []), ...ids])]
               : invocation.command === 'remove' ? (state?.roots ?? []).filter((id) => !ids.includes(id))
                 : [...ids];
-          const prior = new Set(Object.keys(state?.skills ?? {}));
-          const desiredChannels = { ...state?.rootChannels };
-          if (invocation.command === 'add' || invocation.command === 'update') {
-            for (const id of invocation.command === 'update' && !ids.length ? roots : ids) {
-              if (channel) desiredChannels[id] = channel;
-              else desiredChannels[id] ??= 'bundled';
-            }
-          }
-          const assignments = new Map<string, SourceChannel>();
-          for (const root of roots) {
-            const rootChannel = desiredChannels[root] ?? 'bundled';
-            const source = sources[rootChannel];
-            if (!source) throw new Error(`Missing content source for ${rootChannel} root ${root}`);
-            for (const entry of resolveClosure(source.snapshot, [root])) {
-              const priorChannel = assignments.get(entry.id);
-              if (priorChannel && priorChannel !== rootChannel) throw new Error(`Conflicting content channels for shared skill ${entry.id}: ${priorChannel} and ${rootChannel}`);
-              assignments.set(entry.id, rootChannel);
-            }
-          }
-          const closure = [...assignments.keys()];
+          // A retired root is not planned: `update` removes or keeps it, and `add` leaves it alone.
+          const activeRoots = roots.filter((id) => !retiredCatalog.retired.has(id));
+          const prior = new Set(Object.keys(state?.skills ?? {}).filter((id) => !retiredCatalog.retired.has(id)));
+          const closure = resolveClosure(catalog, activeRoots).map((entry) => entry.id);
           const resolvedIds = invocation.command === 'add' && invocation.options.noDependencies
-            ? [...new Set([...roots, ...prior])]
+            ? [...new Set([...activeRoots, ...prior])]
             : closure;
-          return { requestedIds: ids, resolvedIds, target, ...(channel ? { channel } : {}), changes: [], dryRun: true };
+          const retired = invocation.command === 'update' ? (await planRetiredRoots(engineRequest(ids), ports, state)).outcomes : [];
+          return { requestedIds: ids, resolvedIds, target, channel, changes: [], dryRun: true, ...(retired.length ? { retired } : {}) };
         },
-        'installation.inspect': async () => diagnose(catalog, target, stateKey, ports),
-        'installation.doctor': async () => diagnose(catalog, target, stateKey, ports),
-        'installation.add': (input) => captureOperation(() => installSkills({ requestedIds: readIds(input), snapshot: catalog, bundle, sources, target, stateKey, ...(channel ? { channel } : {}), includeDependencies: !invocation.options.noDependencies }, ports)),
-        'installation.update': (input) => captureOperation(() => updateSkills({ requestedIds: readIds(input), snapshot: catalog, bundle, sources, target, stateKey, ...(channel ? { channel } : {}) }, ports)),
+        'installation.inspect': async () => diagnose(catalog, retiredCatalog, target, stateKey, ports),
+        'installation.doctor': async () => diagnose(catalog, retiredCatalog, target, stateKey, ports),
+        'installation.add': (input) => captureOperation(() => installSkills({ ...engineRequest(readIds(input)), includeDependencies: !invocation.options.noDependencies }, ports)),
+        'installation.update': (input) => captureOperation(() => updateSkills(engineRequest(readIds(input)), ports)),
         'installation.remove': (input) => captureOperation(() => removeSkills({ requestedIds: readIds(input), snapshot: catalog, bundle, target, stateKey }, ports)),
       },
     };
@@ -197,14 +166,19 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
     if (invocation.options.dryRun) {
       return complete(invocation, {
         requestedIds: operation.requestedIds, resolvedIds: operation.resolvedIds, host, scope,
-        ...(channel ? { channel } : {}), outcome: 'complete', data: operation, discovery: { status: 'unverified' },
+        channel, outcome: 'complete', data: operation, discovery: { status: 'unverified' },
       });
     }
+    const warnings = 'warnings' in operation && Array.isArray(operation.warnings) ? operation.warnings.map(String) : [];
+    const notices = (operation.retired ?? []).flatMap(({ skillId, action }) => {
+      const notice = retiredCatalog.retired.get(skillId);
+      return notice ? [action === 'removed' ? retiredRemovedLine(notice) : retiredKeptLine(notice)] : [];
+    });
     return complete(invocation, {
       command: invocation.command, requestedIds: operation.requestedIds ?? invocation.ids,
       resolvedIds: operation.resolvedIds ?? [], host, scope, ...(operation.channel ? { channel: operation.channel } : {}),
       outcome: 'healthy' in operation && operation.healthy === false ? 'degraded' : operation.outcome ?? 'complete', data: operation,
-      discovery: { status: 'unverified' },
+      discovery: { status: 'unverified' }, notices, warnings,
     });
   } catch (error) {
     return failed(invocation, 'operation-failed', error instanceof Error ? error.message : String(error), 1, { host, scope });
@@ -264,19 +238,24 @@ function readIds(input: unknown): string[] {
   return [...value];
 }
 
-async function diagnose(catalog: ReturnType<typeof readBundledCatalog>, target: InstallTarget, stateKey: string, ports: EnginePorts) {
+async function diagnose(catalog: ReturnType<typeof readBundledCatalog>, retiredCatalog: RetiredCatalog, target: InstallTarget, stateKey: string, ports: EnginePorts) {
   const state = await ports.state.load(stateKey);
-  if (!state) return { healthy: true, installed: [], target, discovery: { status: 'unverified' } };
+  if (!state) return { healthy: true, installed: [], warnings: [], target, discovery: { status: 'unverified' } };
   const problems: string[] = [];
-  for (const id of state.roots) {
+  // A retired root is a warning, not a problem: `update` removes it or leaves it unmanaged.
+  const retiredRoots = state.roots.filter((id) => retiredCatalog.retired.has(id));
+  const warnings = retiredRoots.map((id) => retiredDoctorLine(retiredCatalog.retired.get(id)!));
+  const activeRoots = state.roots.filter((id) => !retiredCatalog.retired.has(id));
+  for (const id of activeRoots) {
     try { resolveSkill(catalog, id); }
     catch (error) { problems.push(error instanceof Error ? error.message : String(error)); }
   }
   const required = new Set<string>();
-  try { for (const entry of resolveClosure(catalog, state.roots)) required.add(entry.id); }
+  try { for (const entry of resolveClosure(catalog, activeRoots)) required.add(entry.id); }
   catch (error) { problems.push(error instanceof Error ? error.message : String(error)); }
   for (const id of required) if (!state.skills[id]) problems.push(`Required managed skill is missing: ${id}`);
   for (const [id, skill] of Object.entries(state.skills)) {
+    if (retiredCatalog.retired.has(id)) continue;
     for (const [path, receipt] of Object.entries(skill.files)) {
       const bytes = await ports.fs.readFile(path);
       if (!bytes) problems.push(`Missing managed file: ${path}`);
@@ -284,7 +263,7 @@ async function diagnose(catalog: ReturnType<typeof readBundledCatalog>, target: 
     }
     if (!catalog.skills.some((entry) => entry.id === id)) problems.push(`Unknown installed skill: ${id}`);
   }
-  return { healthy: problems.length === 0, installed: Object.keys(state.skills), roots: state.roots, problems, target, discovery: { status: 'unverified' } };
+  return { healthy: problems.length === 0, installed: Object.keys(state.skills), roots: state.roots, problems, warnings, target, discovery: { status: 'unverified' } };
 }
 
 async function selectHost(
@@ -334,6 +313,7 @@ function complete(invocation: CliInvocation, value: {
   command?: string; requestedIds: readonly string[]; resolvedIds: readonly string[];
   host?: string; scope?: 'project' | 'global'; channel?: 'bundled' | 'github';
   outcome: SkillsResult['outcome']; data?: unknown; discovery?: SkillsResult['discovery'];
+  pointers?: readonly unknown[]; notices?: readonly string[]; warnings?: readonly string[];
 }): RuntimeResult {
   const result = resultEnvelope({
     command: value.command ?? invocation.command, outcome: value.outcome,
@@ -342,17 +322,48 @@ function complete(invocation: CliInvocation, value: {
     ...(value.channel ? { channel: value.channel } : {}),
     ...(value.discovery ? { discovery: value.discovery } : {}),
     ...(value.data === undefined ? {} : { data: value.data }),
+    ...(value.pointers ? { pointers: value.pointers } : {}),
+    ...(value.notices?.length ? { notices: value.notices } : {}),
+    ...(value.warnings?.length ? { warnings: value.warnings } : {}),
   });
   return { result, exitCode: result.outcome === 'complete' || result.outcome === 'unchanged' ? 0 : result.outcome === 'degraded' ? 7 : 1 };
 }
 
-function failed(invocation: CliInvocation, code: string, message: string, exitCode: number, extra: { candidates?: readonly string[]; host?: string; scope?: 'project' | 'global'; target?: unknown } = {}): RuntimeResult {
+function failed(invocation: CliInvocation, code: string, message: string, exitCode: number, extra: { candidates?: readonly string[]; host?: string; scope?: 'project' | 'global'; target?: unknown; data?: unknown } = {}): RuntimeResult {
   const result = resultEnvelope({
     command: invocation.command, outcome: 'failed', requestedIds: invocation.ids, resolvedIds: [],
     ...(extra.host ? { host: extra.host } : {}), ...(extra.scope ? { scope: extra.scope } : {}),
     error: { code, message }, warnings: extra.candidates ? [`Candidates: ${extra.candidates.join(', ')}`] : [],
+    ...(extra.data === undefined ? {} : { data: extra.data }),
   });
   return { result, exitCode };
+}
+
+/** What `show` returns for a retired id and `add` lists in its JSON error: the pointer's install steps and the printed line. */
+function retiredRecord(notice: RetiredNotice) {
+  return {
+    kind: 'retired', id: notice.id, retiredIn: notice.retiredIn, title: notice.pointer.title, summary: notice.pointer.summary,
+    pointer: notice.pointer.id, homepage: notice.pointer.homepage, install: notice.pointer.install, url: notice.url,
+    message: retiredLine(notice),
+  };
+}
+
+/**
+ * A 1.x install may name the removed GitHub channel on a root. The only content source left is the bundle, so
+ * every root reads as bundled; `update` rewrites the receipts of the roots it refreshes.
+ */
+function readLegacyChannelsAsBundled(ports: EnginePorts): EnginePorts {
+  return {
+    ...ports,
+    state: {
+      ...ports.state,
+      async load(key: string): Promise<InstallState | undefined> {
+        const state = await ports.state.load(key);
+        if (!state) return state;
+        return { ...state, rootChannels: Object.fromEntries(Object.keys(state.rootChannels).map((id) => [id, 'bundled' as const])) };
+      },
+    },
+  };
 }
 
 function statePathFor(target: InstallTarget, homeDir: string): string {

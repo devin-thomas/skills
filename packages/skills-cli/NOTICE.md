@@ -24,8 +24,7 @@ dedicated to the public domain under CC0 1.0.
 The original Starter Pack repository retains its own restrictive rights notice.
 The package permission above applies to the two included skill snapshots; it
 does not relicense the rest of that application, course, curriculum, templates,
-or other source files. The optional `--latest` channel fetches source at a later
-revision; that fetched content is subject to the source's terms at that revision.
+or other source files.
 
 References to third-party applications, services, and brands in skills do not
 include those products or grant rights to their trademarks. Runtime dependencies

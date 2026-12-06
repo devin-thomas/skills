@@ -3,6 +3,9 @@
 > **Status:** design specification written for the 0.1.0 installer. The commands below are the original planning
 > examples. For current behavior, use the [CLI guide](../../packages/skills-cli/README.md#versions-and-content-channels)
 > and the [release record](RELEASE.md).
+>
+> The GitHub channel described below was removed in 2.0.0: `--latest` and `--channel github` now exit with status 2,
+> and `update` reads a GitHub-channel install receipt as bundled. Each installer version carries its own pinned catalog.
 
 ## Two versions, two meanings
 

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { startLoopbackMcpServer } from '../../dist/mcp/index.js';
+import { startLoopbackMcpServer as startServer } from '../../dist/mcp/index.js';
+import { catalogBundle } from '../support/bundle.mjs';
+
+const startLoopbackMcpServer = (options = {}) => startServer({ bundle: catalogBundle, ...options });
 
 async function post(url, message, protocolVersion) {
   return fetch(url, {
