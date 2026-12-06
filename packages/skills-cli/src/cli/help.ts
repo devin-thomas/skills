@@ -21,6 +21,7 @@ Options:
   --json                 Emit one versioned JSON result
   --verbose              Include detailed operation output
   --help                 Show this help
+  --version              Print the installer version
 
 MCP catalog server:
   serve-mcp binds to 127.0.0.1 and exposes only catalog.list and catalog.show at /mcp.

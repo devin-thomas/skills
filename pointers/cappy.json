@@ -16,8 +16,8 @@
   "install": [
     {
       "kind": "npm",
-      "text": "npm install --global @uppercut-labs/cappy",
-      "url": "https://github.com/uppercut-labs/cappy#using-the-cli"
+      "text": "npm install --save-dev @uppercut-labs/cappy",
+      "url": "https://docs.uppercut-labs.com/cappy/"
     },
     {
       "kind": "repository",

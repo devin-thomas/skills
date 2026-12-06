@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { chmod, lstat, mkdir, open, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { chmod, lstat, mkdir, open, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { createInterface } from 'node:readline/promises';
 import { dirname, isAbsolute, join, parse, relative, resolve } from 'node:path';
@@ -80,7 +80,7 @@ export async function runCli(invocation: CliInvocation, bundleModule: BundleModu
     return complete(invocation, { requestedIds: invocation.ids, resolvedIds: invocation.ids, outcome: 'complete', data: shown });
   }
 
-  if (invocation.command === 'serve-mcp' || invocation.command === 'help') {
+  if (invocation.command === 'serve-mcp' || invocation.command === 'help' || invocation.command === 'version') {
     return failed(invocation, 'invalid-command', 'This command is handled by the package entrypoint.', 2);
   }
   const scope = invocation.options.global ? 'global' : 'project';
@@ -451,6 +451,19 @@ function createNodePorts(statePath: string, installDir: string, projectScoped: b
         throw error;
       }
       await rm(absolute, { force: true });
+    },
+    async removeEmptyDirectory(path: string) {
+      const absolute = await assertSafePath(path);
+      try {
+        const metadata = await lstat(absolute);
+        if (metadata.isSymbolicLink() || !metadata.isDirectory()) return false;
+        await rmdir(absolute);
+        return true;
+      } catch (error) {
+        const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+        if (code === 'ENOENT' || code === 'ENOTEMPTY' || code === 'EEXIST') return false;
+        throw error;
+      }
     },
     async assertSafePath(path: string, boundary: string) {
       const absolute = resolve(path);

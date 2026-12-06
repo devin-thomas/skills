@@ -51,6 +51,8 @@ export interface FileSystemPort {
   writeFile(path: string, bytes: Uint8Array, options?: { executable?: boolean }): Promise<void>;
   mkdir(path: string): Promise<void>;
   remove(path: string): Promise<void>;
+  /** Remove `path` when it is a real, empty directory. Returns whether it was removed; a folder that holds anything, or is missing, stays and answers false. */
+  removeEmptyDirectory(path: string): Promise<boolean>;
 }
 
 export interface StatePort {

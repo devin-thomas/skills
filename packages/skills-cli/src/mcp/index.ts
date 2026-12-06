@@ -30,7 +30,14 @@ export async function startLoopbackMcpServer(options: LoopbackMcpOptions = {}): 
     sourcePolicy: { mode: 'bundled-only', repository: 'public-catalog' },
     nativeRegistration: {},
     operations: {
-      'catalog.list': () => catalog.skills.map(({ id, title, summary, category }) => ({ id, title, summary, category })),
+      // The skills, then the products that ship their own skills: the command line's "Ships with its product" section.
+      'catalog.list': () => [
+        ...catalog.skills.map(({ id, title, summary, category }) => ({ kind: 'skill', id, title, summary, category })),
+        ...retiredCatalog.pointers.map((pointer) => ({
+          kind: 'pointer', id: pointer.id, title: pointer.title, summary: pointer.summary, homepage: pointer.homepage,
+          install: pointer.install[0]!.text, replaces: pointer.replaces,
+        })),
+      ],
       'catalog.show': (input) => {
         const id = readSkillId(input);
         const notice = retiredCatalog.retired.get(id);

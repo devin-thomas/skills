@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { join, resolve, sep } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { materializeSkill, resolveClosure, validateCatalog } from '../catalog/index.js';
 import type { CatalogBundle, CatalogEntry, CatalogSnapshot, SourceChannel } from '../catalog/types.js';
 import type {
@@ -135,6 +135,7 @@ export async function removeSkills(request: InstallRequest, ports: EnginePorts):
       }
     }
     await commitFilesAndState(deletes.map((path) => ({ path, bytes: undefined })), ports, request.stateKey, previous, next, request.target.installDir);
+    await removeEmptyFolders(request, ports, deletes);
     return result(request, previous, next, changes, roots);
   });
 }
@@ -266,6 +267,7 @@ async function applyDesiredRoots(
   }
   const next: InstallState = { version: 1, roots, rootChannels, skills: newSkills };
   await commitFilesAndState([...writes].map(([path, change]) => ({ path, ...change })), ports, request.stateKey, previous, next, request.target.installDir);
+  await removeEmptyFolders(request, ports, [...writes].filter(([, change]) => change.bytes === undefined).map(([path]) => path));
   const outcome = result(request, previous, next, changes, closure.map(({ entry }) => entry.id));
   return retired?.outcomes.length ? { ...outcome, retired: retired.outcomes } : outcome;
 }
@@ -342,6 +344,30 @@ async function commitFilesAndState(
     }
     if (rollbackErrors.length) throw new AggregateError([error, ...rollbackErrors], 'Installation failed and rollback was incomplete');
     throw error;
+  }
+}
+
+/**
+ * After files were removed, removes the folders they left empty, innermost first. It goes no higher
+ * than the folder of the skill the file belonged to, and it never removes a folder that still holds
+ * anything, so a file the installer did not write keeps its folder. Runs after the commit: the
+ * folders are not part of the transaction and a skipped one costs nothing.
+ */
+async function removeEmptyFolders(request: InstallRequest, ports: EnginePorts, removedPaths: readonly string[]): Promise<void> {
+  const installDir = resolve(request.target.installDir);
+  const folders = new Set<string>();
+  for (const path of removedPaths) {
+    const absolute = resolve(path);
+    if (!absolute.startsWith(installDir + sep)) continue;
+    const skillFolder = join(installDir, absolute.slice(installDir.length + 1).split(sep)[0]!);
+    for (let folder = dirname(absolute); folder === skillFolder || folder.startsWith(skillFolder + sep); folder = dirname(folder)) {
+      folders.add(folder);
+      if (folder === skillFolder) break;
+    }
+  }
+  for (const folder of [...folders].sort((left, right) => right.length - left.length)) {
+    await ports.fs.assertSafePath(folder, request.target.installDir);
+    await ports.fs.removeEmptyDirectory(folder);
   }
 }
 

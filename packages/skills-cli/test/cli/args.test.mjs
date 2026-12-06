@@ -24,6 +24,13 @@ test('--latest and --channel github are removed and name the replacement', () =>
   assert.doesNotMatch(HELP_TEXT, /--latest|github/i);
 });
 
+test('--version asks for the installer version, wherever it stands in the command', () => {
+  assert.equal(parseArgs(['--version']).command, 'version');
+  assert.equal(parseArgs(['list', '--version']).command, 'version');
+  assert.equal(parseArgs(['--version', '--json']).options.json, true);
+  assert.match(HELP_TEXT, /--version\s+Print the installer version/);
+});
+
 test('accepts the opt-in loopback MCP command and validates its port', () => {
   assert.equal(parseArgs(['serve-mcp', '--port', '0']).options.port, 0);
   assert.throws(() => parseArgs(['serve-mcp', '--port', '65536']), CliUsageError);

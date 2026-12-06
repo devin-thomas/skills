@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { parseArgs } from '../../dist/cli/args.js';
 import { main } from '../../dist/cli/main.js';
@@ -119,7 +119,7 @@ test('list shows catalog skills, a blank line, then the pointer entries', async 
   assert.equal(lines[header - 1], '');
   assert.deepEqual(lines.slice(header + 1), [
     'agent-native  Agent Native  npm install @uppercut-labs/agent-native',
-    'cappy  Cappy  npm install --global @uppercut-labs/cappy',
+    'cappy  Cappy  npm install --save-dev @uppercut-labs/cappy',
     'editbay  EditBay  claude plugin marketplace add devin-thomas/editbay, then claude plugin install editbay@editbay',
     'perfect-playlist  Perfect Playlist  python -m pip install perfect-playlist',
     `vidchopper  VidChopper  ${VIDCHOPPER_INSTALL}`,
@@ -345,4 +345,34 @@ test('update refuses to touch a retired root whose file was replaced by a symlin
   assert.equal(readFileSync(outside, 'utf8'), 'keep me\n');
   assert.equal(existsSync(skillFile(project, 'perfect-playlist/SKILL.md')), true);
   assert.deepEqual(readState(project).roots, fixture.state.roots);
+});
+
+test('update leaves no empty folder behind a removed retired root, and keeps a folder that holds a file of the user', async (t) => {
+  const project = makeProject(t);
+  restoreInstall(project);
+  const installed = installDirectory(project);
+  const subfolders = [...new Set(SKILL_FILES('perfect-playlist').map((path) => path.split('/').slice(0, -1).join('/')).filter((folder) => folder.includes('/')))];
+  assert.ok(subfolders.length > 0, 'the fixture has a subfolder to leave empty');
+  const keptNote = skillFile(project, 'vidchopper-cli/mine/notes.txt');
+  mkdirSync(dirname(keptNote), { recursive: true });
+  writeFileSync(keptNote, 'my notes\n');
+
+  const outcome = await run(newerBundle(), project, ['update']);
+  assert.equal(outcome.exitCode, 0, outcome.text);
+  for (const folder of subfolders) assert.equal(existsSync(join(installed, ...folder.split('/'))), false, folder);
+  assert.equal(existsSync(join(installed, 'perfect-playlist')), false, 'the skill folder goes with its last file');
+  assert.equal(existsSync(join(installed, 'no-useless-copy')), true);
+  assert.equal(readFileSync(keptNote, 'utf8'), 'my notes\n');
+  assert.equal(existsSync(installed), true, 'the install directory is never removed');
+});
+
+test('an extra file in a removed skill keeps its own folder and every folder above it up to the skill folder', async (t) => {
+  const project = makeProject(t);
+  restoreInstall(project);
+  const note = skillFile(project, 'perfect-playlist/agents/notes.txt');
+  writeFileSync(note, 'mine\n');
+  const outcome = await run(newerBundle(), project, ['update']);
+  assert.equal(outcome.exitCode, 0, outcome.text);
+  assert.equal(readFileSync(note, 'utf8'), 'mine\n');
+  for (const path of SKILL_FILES('perfect-playlist')) assert.equal(existsSync(skillFile(project, path)), false, path);
 });
