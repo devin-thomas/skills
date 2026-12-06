@@ -75,9 +75,9 @@ A source string may be empty for a *failed* attempt, but **a supported verdict w
 
 Do not flatten ledger records into `id | status | claim | notes` if downstream agents need sources, version, disagreements, or proof. Preserve machine-readable JSON at a stable path and optionally generate a human-readable Markdown view.
 
-## Workflow skeleton (illustrative; recheck API details)
+## Workflow skeleton (illustrative; signatures per the built-in skill)
 
-**Use barriers between stages**. The following is a design sketch, not an executable standalone workflow; `researchAgent(...)`, `validatorAgent(...)`, etc. represent tool-capable `agent(...)` calls whose schemas you must define.
+**Each barrier below exists because a gate needs every result of the stage before it.** Stages without such a gate chain as `pipeline` stages, as the built-in workflow-authoring skill describes. The following is a design sketch, not an executable standalone workflow; `researchAgent(...)`, `validatorAgent(...)`, etc. represent tool-capable `agent(...)` calls whose schemas you must define.
 
 ```js
 export const meta = {
@@ -122,7 +122,7 @@ assertGate(outputCheck, 'All artifacts')
 return { outcome: 'complete', researchCheck, outputCheck, ledgerSummary: summarize(ledger) }
 ```
 
-**Important:** The helper names shown are conceptual user-defined *pure JavaScript* functions. The orchestration **may not** perform its own filesystem checks; `validatorAgent` needs actual file tools, and its report needs deterministic checks and paths. This sketch does not contain repair rounds, exception trapping, or all needed schemas. Add them for production. Avoid `pipeline(items, worker, onEachResult)` unless that exact signature is verified against the installed runtime.
+**Important:** The helper names shown are conceptual user-defined *pure JavaScript* functions. The orchestration **may not** perform its own filesystem checks; `validatorAgent` needs actual file tools, and its report needs deterministic checks and paths. This sketch does not contain repair rounds, exception trapping, or all needed schemas. Add them for production. Take every signature, including `pipeline` stage callbacks, from the built-in skill rather than from this sketch.
 
 ## Output acceptance and independent checks
 

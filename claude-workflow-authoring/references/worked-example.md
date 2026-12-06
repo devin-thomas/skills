@@ -6,7 +6,7 @@ The case is a static inspection of a research workflow against its brief: twelve
 
 | ID | Where it shows | Failure mode or risk | Required preventive action |
 |---|---|---|---|
-| P01 | Verification stage | `pipeline(...)` receives a third callback that schedules verification. Current public documentation illustrates a two-argument call. Whether the installed runtime supports that callback is **unverified**, and the callback controls a critical phase. | Check the bundled authoring skill and the runtime signature. Prefer an explicit `await pipeline(...)` for research, then a **separate** `await pipeline(...)` for verification. Test on a fixture. |
+| P01 | Verification stage | Research and verification are chained as two stages of one `pipeline(...)`. That is valid runtime use, but a claim's verification can start before the other tracks' research has passed its gate, and the claim registry needs every track first. | Research in one awaited `pipeline(...)`, a gate over all of its results, then verification in a **separate** `pipeline(...)`. The barrier is justified because the gate needs every result at once. |
 | P02 | Worker prompts | Workers are told not to re-read the brief; the brief was reduced to manually selected prompts. | The lead reads the original brief in full and builds a leaf-level requirements ledger. Each worker receives its relevant exact IDs and acceptance rows. |
 | P03 | Claim selection | A constant caps verification at six claims per track, unknown claims are filtered out, extra claims are logged but not verified, and final outputs can still include unchecked findings. | All-material-claims registry. Never truncate silently. Mark excluded or unchecked claims and keep unverified ones out of established assertions. |
 | P04 | Verifier schema | `source` may be empty even for a `supported` verdict; verifier outputs need no opened-source locator, and the ledger loses source IDs. | Semantic validation before a claim counts as supported; source, revision and locator evidence and independent verdicts kept in JSON. |
@@ -31,7 +31,7 @@ These are **design strengths**, not proof that they executed successfully.
 
 ## Runtime documentation consulted at design time
 
-- https://code.claude.com/docs/en/workflows (the public example uses `pipeline(items, worker)`; check the exact installed runtime)
+- https://code.claude.com/docs/en/workflows (the public example shows a single-stage `pipeline(items, worker)`; the built-in skill documents the multi-stage form)
 - https://code.claude.com/docs/en/skills (supports `SKILL.md` with supporting scripts and references)
 
 This example must not cause an unrelated workflow to inherit its requirements. Every project gets its own brief-derived ledger and acceptance manifest.

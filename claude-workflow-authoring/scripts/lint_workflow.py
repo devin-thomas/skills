@@ -100,8 +100,6 @@ def lint(source: str):
         arity = call_arity(masked, opening)
         if arity is None:
             emit("LW010", "error", "Cannot balance pipeline() arguments; verify syntax.", match.start())
-        elif arity > 2:
-            emit("LW011", "warning", f"pipeline() has {arity} arguments; public docs illustrate two. Verify installed-runtime signature or split into explicit phases.", match.start())
 
     if re.search(r"\.filter\(\s*Boolean\s*\)", masked):
         m = re.search(r"\.filter\(\s*Boolean\s*\)", masked)

@@ -25,20 +25,22 @@ check = load_module("validate_artifacts")
 
 
 class WorkflowLintTests(unittest.TestCase):
-    def test_third_pipeline_argument_flagged(self):
-        source = "export const meta = {name:'x', description:'x'}\nconst v = await pipeline(items, x => agent(x), (r,x) => agent(r))\n"
+    def test_multi_stage_pipeline_is_valid(self):
+        # The built-in skill documents pipeline(items, stage1, stage2, ...): extra stages are not a finding.
+        source = "export const meta = {name:'x', description:'x'}\nconst v = await pipeline(items, x => agent(x), (r,x) => agent(r), (r,x,i) => agent(r))\n"
         ids = {finding["id"] for finding in lint.lint(source)}
-        self.assertIn("LW011", ids)
+        self.assertFalse({"LW010", "LW011"} & ids, ids)
 
-    def test_two_argument_pipeline_allowed(self):
+    def test_single_stage_pipeline_allowed(self):
         source = "export const meta = {name:'x',description:'x'}\nconst v = await pipeline(items, x => agent({foo: [1, 2], text: 'a,b'}))\n"
         ids = {finding["id"] for finding in lint.lint(source)}
-        self.assertNotIn("LW011", ids)
+        self.assertFalse({"LW010", "LW011"} & ids, ids)
 
-    def test_strings_with_fake_pipeline_ignored(self):
-        source = "export const meta = {name:'x',description:'x'}\nconst prompt = `pipeline(a,b,c)`;"
-        ids = {finding["id"] for finding in lint.lint(source)}
-        self.assertNotIn("LW011", ids)
+    def test_unbalanced_pipeline_is_an_error_and_strings_are_ignored(self):
+        broken = "export const meta = {name:'x',description:'x'}\nconst v = await pipeline(items, x => agent(x\n"
+        self.assertIn("LW010", {finding["id"] for finding in lint.lint(broken)})
+        quoted = "export const meta = {name:'x',description:'x'}\nconst prompt = `pipeline(a,b`;"
+        self.assertNotIn("LW010", {finding["id"] for finding in lint.lint(quoted)})
 
     def test_missing_phase_flagged(self):
         source = "export const meta = {name:'x', phases:[{title:'Research'}, {title:'Verify'}]}\nphase('Research')"
@@ -54,7 +56,7 @@ class WorkflowLintTests(unittest.TestCase):
             "return {summary: claims}",
         ])
         ids = {finding["id"] for finding in lint.lint(source)}
-        self.assertTrue({"LW011", "LW020", "LW021", "LW030", "LW050", "LW051"}.issubset(ids), ids)
+        self.assertTrue({"LW020", "LW021", "LW030", "LW050", "LW051"}.issubset(ids), ids)
 
     def test_gated_workflow_is_quiet(self):
         source = "\n".join([
