@@ -61,29 +61,29 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@uppercut-labs/app-icon-generator':
-        specifier: 0.1.0
-        version: 0.1.0(@types/node@25.0.0)
+        specifier: ^1.0.0
+        version: 1.0.0(@types/node@25.0.0)
       '@uppercut-labs/browser-qa-harness':
-        specifier: 0.1.0
-        version: 0.1.0(playwright-core@1.65.1)
+        specifier: ^1.0.0
+        version: 1.0.0(playwright-core@1.65.1)
       '@uppercut-labs/electron-bridge-test-double':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: ^1.0.0
+        version: 1.0.0
       '@uppercut-labs/electron-child-process-runner':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: ^1.0.0
+        version: 1.0.0
       '@uppercut-labs/electron-command-menu':
-        specifier: 0.1.0
-        version: 0.1.0(electron@45.3.2)
+        specifier: ^1.0.0
+        version: 1.0.0(electron@45.3.2)
       '@uppercut-labs/electron-control-channel':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: ^1.0.0
+        version: 1.0.0
       '@uppercut-labs/electron-private-memory':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: ^1.0.0
+        version: 1.0.0
       '@uppercut-labs/electron-qa-measurements':
-        specifier: 0.1.1
-        version: 0.1.1(electron@45.3.2)
+        specifier: ^1.0.0
+        version: 1.0.0(electron@45.3.2)
       '@vitejs/plugin-react':
         specifier: 6.3.0
         version: 6.3.0(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.2)(@babel/runtime@8.1.2)(rolldown@1.2.19)(vite@8.3.8(@types/node@25.0.0)(jiti@2.7.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@25.0.0)(jiti@2.7.0))
@@ -860,27 +860,27 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@uppercut-labs/app-icon-generator@0.1.0':
-    resolution: {integrity: sha512-XEMnKveqzfnALGOWVFb0fW5WxlfzvFdlRFLACwWLJOMN0sz2kzY5G+q1GYyrTuM0rQzvKjYRYVRgjMMKFePU0w==}
+  '@uppercut-labs/app-icon-generator@1.0.0':
+    resolution: {integrity: sha512-iZ12stPuWSpTFSh5N7niATlveyeU4jzMwFYRK8loKyMojXnjlPAtv/V5kPcWLKYkMjGmediK8Cm9Umd3uALFpw==}
     engines: {node: '>=18'}
     hasBin: true
 
-  '@uppercut-labs/browser-qa-harness@0.1.0':
-    resolution: {integrity: sha512-AjQc/VpOf6hZkpt9gy2rpGYdm9LpPIRLxYjxdAALCpfIPjGw+LmWe8rLeha/Qi3N5TPNS6F8KZDvlh/SdsVzBQ==}
+  '@uppercut-labs/browser-qa-harness@1.0.0':
+    resolution: {integrity: sha512-/W4v0/QtS5j0GsylTTPnOfKlZHDjVDI4WnLaLlNBXXtwFLFaJHAKmM2B4S0329NkU1cRExcX/pUgSHlBHMMTYw==}
     engines: {node: '>=18'}
     peerDependencies:
       playwright-core: '>=1.40.0'
 
-  '@uppercut-labs/electron-bridge-test-double@0.1.0':
-    resolution: {integrity: sha512-U8HDpXtBV0g+xFKc8i0K1HJsIucKXzDEmBwuhxshmMoqcX1CZsQk5Qe6uj3VzBgvUlPC22Ess4UuQO75Co5pAA==}
+  '@uppercut-labs/electron-bridge-test-double@1.0.0':
+    resolution: {integrity: sha512-AqsrzVxLlGbyJeM0kJODm3VxuaaaMdikHueh188K2vi0X7N/5IiuiIvJF7dgFVqIl/Xd0sfbWgxPWIcRQbVwPg==}
     engines: {node: '>=18'}
 
-  '@uppercut-labs/electron-child-process-runner@0.2.0':
-    resolution: {integrity: sha512-OTiWZc7tZ6sAxTw1gPZtWJIjZYEqnzPS0ilI6dRKaROGOxker4Y6nNFNXS53kTcI4T+Kfj2ivcJxw5lO4M3FZQ==}
+  '@uppercut-labs/electron-child-process-runner@1.0.0':
+    resolution: {integrity: sha512-6yx773wQjaOyrLHfCZolttsEOwMk8PvXcu3vDnpL7+wGJlqzliNb1r1N6ttN5n6PSn2Vxk98BwWoOyb5zQnlfQ==}
     engines: {node: '>=18'}
 
-  '@uppercut-labs/electron-command-menu@0.1.0':
-    resolution: {integrity: sha512-cM++BJo2Kmj5ysJpQTDVAXH0CwUZSg+FEb9JRs8JxAHgjUSizpIeFPY9icwMqN4hJdszIwEKHQqUiFskhtOtFg==}
+  '@uppercut-labs/electron-command-menu@1.0.0':
+    resolution: {integrity: sha512-DaXGWleSNOnO4efogfQ29zMSA9GWmuZBf0QGFTDH0Nm81Ay2eHZHg6BLHNbvpX5LFHXKbZeOkMLLEojQ29LoiQ==}
     engines: {node: '>=18'}
     peerDependencies:
       electron: '>=28'
@@ -888,16 +888,16 @@ packages:
       electron:
         optional: true
 
-  '@uppercut-labs/electron-control-channel@0.1.0':
-    resolution: {integrity: sha512-brraryZvzsjycX+MetKrhNrUxZFBduDhm0CHaEV57/RdP4HwzUN4aodTSTEwfPcV/uUhlA7YZL9KQR2sRSDgPA==}
+  '@uppercut-labs/electron-control-channel@1.0.0':
+    resolution: {integrity: sha512-E4SnERpu7shbV29qEw51Uo8GKDymQu9hx/qNQwSQ8g/lCVoJOTcxsxnguoPZW6GM28LESZqG1biERBa6RvvyJQ==}
     engines: {node: '>=18'}
 
-  '@uppercut-labs/electron-private-memory@0.1.0':
-    resolution: {integrity: sha512-hiU7lXV1K8uTHjqQUCplMpQcZHJD9DSFACy1wWjNkYI796rCr4Bqr5ChkLbnbig8HQqXjjJ2FHvxlVLqH8SZwQ==}
+  '@uppercut-labs/electron-private-memory@1.0.0':
+    resolution: {integrity: sha512-Jm7bxWQICU/hdwVs1fPkKNuAOVr3OJBu0GV+BltxwphSlKhnatmvzPiJr/HWY+ATz+IEIisq4wzun6weFikLKA==}
     engines: {node: '>=18'}
 
-  '@uppercut-labs/electron-qa-measurements@0.1.1':
-    resolution: {integrity: sha512-qwOchm30J9rKZnPDthYsJkZTddJNjRCgKUir16W8lvcuxfkTuSf6+e9hJxwCWJmx3+esgRe0VPGmSE1oMHEhCw==}
+  '@uppercut-labs/electron-qa-measurements@1.0.0':
+    resolution: {integrity: sha512-ESZvlhMXb+MhLSRzKS1/WrqiW+C3aliroAMp0LmgE98Q79L9TV8kofPGo95aNfowUhYqQ2TIvzDes4vAInzTAw==}
     engines: {node: '>=18'}
     peerDependencies:
       electron: '>=25'
@@ -905,8 +905,8 @@ packages:
       electron:
         optional: true
 
-  '@uppercut-labs/static-file-server@0.1.0':
-    resolution: {integrity: sha512-6qpJBolu/Uf0rA2KdLTzV2Y4jSeDZCAkD1KuhS0d1PLRxJVDmibEk+TG9GCKvBCmdSaPEVNcn9voZQv0RYwmng==}
+  '@uppercut-labs/static-file-server@1.0.1':
+    resolution: {integrity: sha512-22qQRmBI5NB/sIFoeyk5BISM6qGDKdLWbbALnVTVxrguN1fE190hfQMvbwQV0Z2MbEDgVSKPszNRSV2lt6zWvA==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -2066,34 +2066,34 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@uppercut-labs/app-icon-generator@0.1.0(@types/node@25.0.0)':
+  '@uppercut-labs/app-icon-generator@1.0.0(@types/node@25.0.0)':
     dependencies:
       sharp: 0.35.5(@types/node@25.0.0)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@uppercut-labs/browser-qa-harness@0.1.0(playwright-core@1.65.1)':
+  '@uppercut-labs/browser-qa-harness@1.0.0(playwright-core@1.65.1)':
     dependencies:
-      '@uppercut-labs/static-file-server': 0.1.0
+      '@uppercut-labs/static-file-server': 1.0.1
       playwright-core: 1.65.1
 
-  '@uppercut-labs/electron-bridge-test-double@0.1.0': {}
+  '@uppercut-labs/electron-bridge-test-double@1.0.0': {}
 
-  '@uppercut-labs/electron-child-process-runner@0.2.0': {}
+  '@uppercut-labs/electron-child-process-runner@1.0.0': {}
 
-  '@uppercut-labs/electron-command-menu@0.1.0(electron@45.3.2)':
+  '@uppercut-labs/electron-command-menu@1.0.0(electron@45.3.2)':
     optionalDependencies:
       electron: 45.3.2
 
-  '@uppercut-labs/electron-control-channel@0.1.0': {}
+  '@uppercut-labs/electron-control-channel@1.0.0': {}
 
-  '@uppercut-labs/electron-private-memory@0.1.0': {}
+  '@uppercut-labs/electron-private-memory@1.0.0': {}
 
-  '@uppercut-labs/electron-qa-measurements@0.1.1(electron@45.3.2)':
+  '@uppercut-labs/electron-qa-measurements@1.0.0(electron@45.3.2)':
     optionalDependencies:
       electron: 45.3.2
 
-  '@uppercut-labs/static-file-server@0.1.0': {}
+  '@uppercut-labs/static-file-server@1.0.1': {}
 
   '@vitejs/plugin-react@6.3.0(@rolldown/plugin-babel@0.3.1(@babel/core@8.1.2)(@babel/runtime@8.1.2)(rolldown@1.2.19)(vite@8.3.8(@types/node@25.0.0)(jiti@2.7.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.3.8(@types/node@25.0.0)(jiti@2.7.0))':
     dependencies:
