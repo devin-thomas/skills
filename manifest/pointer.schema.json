@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pointer entry",
+  "description": "One file per product in pointers/<id>.json. It names a product, the skills the product ships, where they live and how to install them. It copies no skill files and carries no version: the product versions its own skills.",
+  "type": "object",
+  "required": ["id", "title", "summary", "homepage", "skills", "install", "replaces"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/$defs/id", "description": "The product's functional name; equals the file name without .json." },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "homepage": { "$ref": "#/$defs/url" },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skill" },
+      "minItems": 1
+    },
+    "install": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/install" },
+      "minItems": 1
+    },
+    "replaces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "description": "The retired catalog ids this entry stands for; may be empty."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "skill": {
+      "type": "object",
+      "required": ["id", "repository", "path", "dvnSelector", "hostedUrl"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$",
+          "description": "owner/name of the product repository that holds the skill."
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(\\.?[A-Za-z0-9_][A-Za-z0-9._-]*/)*SKILL\\.md$",
+          "description": "Entry-point file path inside the repository, relative to its root."
+        },
+        "dvnSelector": {
+          "type": ["string", "null"],
+          "pattern": "^public/[a-z][a-z0-9-]*$",
+          "description": "The dvn selector that serves the skill, or null when dvn does not serve it."
+        },
+        "hostedUrl": {
+          "oneOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }],
+          "description": "A public URL of the skill's SKILL.md, or null."
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "required": ["kind", "text", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "enum": ["pypi", "npm", "app-download", "plugin-marketplace", "repository"] },
+        "text": { "type": "string", "minLength": 1, "description": "The step as one line a person can follow or paste." },
+        "url": { "$ref": "#/$defs/url", "description": "The product's own page that documents the step." }
+      }
+    }
+  }
+}

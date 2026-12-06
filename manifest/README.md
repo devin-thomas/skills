@@ -1,6 +1,52 @@
-# Owned Skill Manifest
+# Skill catalog files
 
-Machine-readable catalog of Devin-owned public skills across approved source repositories.
+The catalog files:
+
+| File | What it is |
+| --- | --- |
+| [`catalog.json`](catalog.json) | The 2.x catalog (schema 2): the catalog skills with their category, order, summary, relations and version, and the list of retired skills. Hand-edited. Described by [`catalog.schema.json`](catalog.schema.json). |
+| [`skills.json`](skills.json) | The final 1.x catalog, frozen. 1.x installers keep reading it. Never edit it. |
+| [`skills.json.sha256`](skills.json.sha256) | The recorded SHA-256 of `skills.json`. `tests/test_manifest_freeze.py` fails when the bytes differ. |
+
+Pointer entries are in the [`pointers/`](../pointers/) folder at the repository root, described by [`pointer.schema.json`](pointer.schema.json).
+
+## Catalog (schema 2)
+
+[`catalog.json`](catalog.json) has these top-level fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `schemaVersion` | integer | Always `2` |
+| `categories` | array | `plan`, `build`, `specialized` |
+| `skills` | array | One entry per catalog skill, below |
+| `retired` | array | Skills that left the catalog, below |
+
+Each skill entry:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Stable skill identity; the skill's folder is `<id>/SKILL.md` and its route slug is the same |
+| `title` | string | Display title |
+| `summary` | string | Concise catalog summary |
+| `category` | string | `plan`, `build` or `specialized` |
+| `order` | integer | Unique within the category; ascending order is display order |
+| `version` | string | The skill's version, `1.0.0` or higher. This is the only place it is edited |
+| `relatedSkills` | array | Ordered ids of related catalog skills |
+| `prerequisites` | array | Structured prerequisites: a `skillId`, `platform` or `application`, with a `reason` |
+
+Each retired entry has `id`, `retiredIn` (the package version in which the id left the catalog) and `pointer` (the id of the pointer entry that stands for it). A retired skill stays in `skills` until the release that removes it, so its pointer entry may share its id until then.
+
+The source repository, path, commit and file hashes of each skill are not edited here: the skill is the `<id>/` folder of this repository, and the release command writes the pins to `manifest/catalog.lock.json`.
+
+## Pointer entries
+
+A pointer entry is one file, `pointers/<id>.json`, for a product that ships its own skills. It names the product, lists the skills with where each lives (`repository`, the `SKILL.md` `path`, a `dvnSelector` or `null`, a `hostedUrl` or `null`), gives the product's install steps (`kind` of `pypi`, `npm`, `app-download`, `plugin-marketplace` or `repository`, a one-line `text` and the product page that documents it as `url`), and lists in `replaces` the retired catalog ids it stands for. It copies no skill files and carries no version: the product versions its own skills. The folder holds no `SKILL.md`, so dvn discovery and the installers never read it.
+
+`python3 scripts/validate-catalog.py` (run by `npm run check`) validates both against their schemas and fails when a pointer id equals a catalog skill id (a retired id is the one exception, until its release removes it), two pointers share an id, a retired id is in no pointer's `replaces` or in more than one, a `dvnSelector` is not `public/<id>`, or a `SKILL.md` sits under `pointers/`. The release command separately checks that each pointer's repository and path exist and that each `dvnSelector` resolves on the live dvn.
+
+## The frozen 1.x catalog
+
+The remaining sections describe `skills.json` as it was frozen.
 
 ## Format
 
