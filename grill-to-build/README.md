@@ -1,6 +1,6 @@
 # Grill to Build
 
-Turn an idea into shared terminology, explicit decisions, testable behavior, and ordered work. Discovery updates `PROJECT.md`, applicable `GLOSSARY.md`, ADR, and Ideas; a stable understanding becomes SPEC and tickets. A prerequisite scout then reads every ticket, writes `PREREQUISITES.md`, and names each human action (a sign-in, an approval, a payment, a device check) against the ticket that needs it, so you know before the build starts where you will be needed. Implementation runs when requested.
+Turn an idea into shared terminology, explicit decisions, testable behavior, and ordered work. Discovery updates `PROJECT.md`, applicable `GLOSSARY.md`, ADR, and Ideas; a stable understanding becomes SPEC and tickets. A prerequisite scout then reads every ticket, writes `PREREQUISITES.md`, and names each human action (a sign-in, an approval no earlier decision covers, a payment, a device check) against the ticket that needs it, so you know before the build starts where you will be needed. Steps that a decision you already made covers, such as its deploys, merges, releases and credential placement, are done and reported afterwards; they are listed apart under "Covered by decisions already made" so you see what will happen without you. Implementation runs when requested.
 
 ## Install and use
 
@@ -81,6 +81,9 @@ Before changing the workflow, review these cases against the entry point and ref
 | Build reaches a ticket with an open human action | The action is raised before that ticket starts; independent tickets continue |
 | A ticket is added or its scope changes | The scout reruns for that ticket and updates the ledger in place |
 | A "human action" is really an open product choice | Back to discovery; not recorded as an action |
+| A ticket's deploy, merge, release or credential placement follows from a decision already recorded | Listed under "Covered by decisions already made" with its decision and report; not a human action; done at its ticket and reported afterwards |
+| No recorded decision covers anything a ticket needs | Every prerequisite only the user can supply is a human action, as before |
+| A prerequisite is unclear but a lookup can settle it | Looked up before anything goes to the user; each remaining uncertainty is stated once |
 
 These are review scenarios, not claims of automated agent execution tests.
 
