@@ -1,6 +1,6 @@
-packages/skills-cli/**/*.ts text eol=lf
-packages/skills-cli/**/*.js text eol=lf
-packages/skills-cli/**/*.mjs text eol=lf
-packages/skills-cli/**/*.json text eol=lf
-packages/skills-cli/**/*.md text eol=lf
-packages/skills-cli/LICENSE text eol=lf
+# Text is stored and checked out with LF on every platform, whatever core.autocrlf says,
+# so working-tree bytes equal the git blobs that dvn.json declarations and the bundled
+# catalog record. A nested .gitattributes can still set eol per file; the only one today
+# is in the vendored desktop starter (desktop-app/starters/), which keeps its Windows
+# scripts CRLF on checkout. Hashes are taken from git, so those files still verify.
+* text=auto eol=lf
