@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "grill-to-build",
-  "skillBlobSha": "22f392f6865137acc2a6223f946172c345f56695",
+  "skillBlobSha": "40fd69d7eabf22cca3ab9374c92401df1690be11",
   "auditComplete": true,
   "resources": [
     {
       "key": "artifact-contracts",
       "path": "references/artifact-contracts.md",
-      "gitBlobSha": "4911c37aedf364dfc327c7ff4cea78c8bd3f7d51",
+      "gitBlobSha": "32f4bb41381afef50b8c1035865cb0520a5fba75",
       "required": "stage",
       "stages": [
         "discovery",
@@ -84,7 +84,7 @@
     {
       "key": "prerequisite-scout",
       "path": "references/prerequisite-scout.md",
-      "gitBlobSha": "82d14432c0d8f0d23b1a94af4596de9e7b25fa26",
+      "gitBlobSha": "5d243eede7e9a43912ee69bc50a9a4cbdf46f887",
       "required": "stage",
       "stages": [
         "specification"
@@ -102,7 +102,7 @@
     {
       "key": "readme",
       "path": "README.md",
-      "gitBlobSha": "c88d288c4b8b13d25e494bf13bfceb9b90cf50c2",
+      "gitBlobSha": "c2f7426d3f775d9f8464660faf1287c8e8e1b146",
       "required": "optional"
     },
     {

@@ -77,6 +77,40 @@ class GlossaryContractTests(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item.lower(), scout.lower())
 
+    def test_scout_leaves_decided_steps_off_the_human_actions(self):
+        skill = read("grill-to-build/SKILL.md")
+        scout = read("grill-to-build/references/prerequisite-scout.md")
+        contracts = read("grill-to-build/references/artifact-contracts.md")
+        readme = read("grill-to-build/README.md")
+        section = "Covered by decisions already made"
+        for name, body in (("SKILL.md", skill), ("scout", scout), ("contracts", contracts), ("README", readme)):
+            with self.subTest(file=name):
+                self.assertIn(section, body)
+        step4 = scout[scout.index("## 4. Find the human actions"):scout.index("## 5. Write the ledger")]
+        step5 = scout[scout.index("## 5. Write the ledger"):scout.index("## 6. Hand off the pack")]
+        step6 = scout[scout.index("## 6. Hand off the pack"):scout.index("## 7. Keep it current")]
+        for item in (
+            "A decision the user already made covers it",
+            "deploys, merges, releases and credential placement",
+            "reports it afterwards",
+            "never goes back to the user as an approval",
+            "covered step",
+            "apart from the human actions",
+            "approving a design or a release that no recorded decision covers",
+            "identity, money, legal acceptance or hands",
+        ):
+            with self.subTest(step=4, item=item):
+                self.assertIn(item, step4)
+        self.assertIn(f"## {section}", step5)
+        self.assertIn(section, step6)
+
+    def test_scout_settles_lookups_before_asking(self):
+        scout = read("grill-to-build/references/prerequisite-scout.md")
+        step4 = scout[scout.index("## 4. Find the human actions"):scout.index("## 5. Write the ledger")]
+        self.assertIn("A fact that a lookup can settle", step4)
+        self.assertIn("before anything is put to the user", step4)
+        self.assertIn("State each uncertainty that remains once", step4)
+
     def test_no_active_context_as_glossary_claims(self):
         files = (
             "grill-to-build/SKILL.md",
