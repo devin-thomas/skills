@@ -12,7 +12,7 @@ import {
 } from '../../dist/cli/grokbot-postinstall.js';
 import { parseArgs } from '../../dist/cli/args.js';
 import { runCli } from '../../dist/cli/node-runtime.js';
-import { catalogBundle } from '../../dist/generated/bundle.js';
+import { catalogBundle } from '../support/bundle.mjs';
 
 const noConflicts = async (ids) => ({ eligibleIds: ids, skipped: [] });
 

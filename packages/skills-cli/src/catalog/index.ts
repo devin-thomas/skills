@@ -4,7 +4,6 @@ import type {
   CatalogEntry,
   CatalogPolicy,
   CatalogSnapshot,
-  LatestCatalogSource,
   MaterializedSkill,
 } from './types.js';
 
@@ -41,9 +40,12 @@ export function validateCatalog(snapshot: CatalogSnapshot, policy: CatalogPolicy
     throw new Error('Invalid catalog manifest');
   }
   if (snapshot.version !== '1.0.0') throw new Error(`Unsupported catalog manifest version: ${snapshot.version}`);
-  const expectedCategories = ['plan', 'build', 'specialized', 'fun'];
-  if (!Array.isArray(snapshot.categories) || snapshot.categories.length !== expectedCategories.length
-    || expectedCategories.some((category) => !snapshot.categories.includes(category)) || snapshot.skills.length === 0) {
+  // Catalog schema 2 has three categories; 1.x snapshots also listed the unused 'fun'.
+  const requiredCategories = ['plan', 'build', 'specialized'];
+  const allowedCategories = [...requiredCategories, 'fun'];
+  if (!Array.isArray(snapshot.categories) || requiredCategories.some((category) => !snapshot.categories.includes(category))
+    || snapshot.categories.some((category) => !allowedCategories.includes(category))
+    || new Set(snapshot.categories).size !== snapshot.categories.length || snapshot.skills.length === 0) {
     throw new Error('Catalog manifest categories or skill list are invalid');
   }
   const effectivePolicy = {
@@ -143,19 +145,6 @@ export function materializeSkill(entry: CatalogEntry, bundle: CatalogBundle): Ma
     ...(bundled.attribution ? { attribution: bundled.attribution } : {}),
     files,
   };
-}
-
-export async function loadLatestCatalog(source: LatestCatalogSource): Promise<CatalogSnapshot> {
-  const value = await source.readManifest();
-  if (!isCatalogSnapshot(value)) throw new Error('GitHub catalog returned an unsupported manifest');
-  validateCatalog(value);
-  return structuredClone(value);
-}
-
-function isCatalogSnapshot(value: unknown): value is CatalogSnapshot {
-  if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<CatalogSnapshot>;
-  return typeof candidate.version === 'string' && Array.isArray(candidate.categories) && Array.isArray(candidate.skills);
 }
 
 function isSafeRelativePath(path: string): boolean {

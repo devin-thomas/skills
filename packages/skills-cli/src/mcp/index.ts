@@ -4,6 +4,7 @@ import { createMcpHandler } from '@uppercut-labs/agent-native/mcp';
 import { catalogBundle } from '../generated/bundle.js';
 import type { CatalogBundle } from '../catalog/types.js';
 import { readBundledCatalog, resolveSkill } from '../catalog/index.js';
+import { readRetiredCatalog, retiredRecord } from '../catalog/retired.js';
 import { createSkillsCapabilityRegistry, type SkillsCapabilityContext } from '../agent-native/index.js';
 
 export type LoopbackMcpOptions = {
@@ -20,6 +21,7 @@ export type LoopbackMcpServer = {
 export async function startLoopbackMcpServer(options: LoopbackMcpOptions = {}): Promise<LoopbackMcpServer> {
   const bundle = options.bundle ?? catalogBundle;
   const catalog = readBundledCatalog(bundle);
+  const retiredCatalog = readRetiredCatalog(bundle, catalog);
   const capabilities = ['catalog.list', 'catalog.show'] as const;
   const context: SkillsCapabilityContext = {
     scope: { host: 'local-mcp-catalog', kind: 'project' },
@@ -31,6 +33,8 @@ export async function startLoopbackMcpServer(options: LoopbackMcpOptions = {}): 
       'catalog.list': () => catalog.skills.map(({ id, title, summary, category }) => ({ id, title, summary, category })),
       'catalog.show': (input) => {
         const id = readSkillId(input);
+        const notice = retiredCatalog.retired.get(id);
+        if (notice) return retiredRecord(notice);
         const entry = resolveSkill(catalog, id);
         const bundled = bundle.skills[id];
         return {

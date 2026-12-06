@@ -15,8 +15,7 @@ Options:
   --surface <ide|cli>    Select Antigravity's global IDE or CLI installation surface
   --project <directory>  Install in this project directory
   --global               Install for the current user
-  --latest               Use and remember the GitHub content channel
-  --channel <name>       Use bundled or github content
+  --channel bundled      Install the skills bundled with this installer (the default)
   --no-dependencies, -nd Add roots without missing skill dependencies
   --dry-run              Report planned changes without applying them
   --json                 Emit one versioned JSON result
