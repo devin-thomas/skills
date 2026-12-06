@@ -257,7 +257,11 @@ test('the command refuses a version below 1.0.0 and one not greater than the las
   const before = fixture.head();
   assertRefused(fixture, fixture.release('0.9.0'), /below 1\.0\.0/);
   const last = fixture.run(['describe', '--tags', '--abbrev=0', '--match', 'v*']).slice(1);
-  assertRefused(fixture, fixture.release(last), /not greater than the last release/);
+  // The last release itself: on its own Release commit (main right after a release) the command says so;
+  // on a later commit it refuses the version as not greater.
+  assertRefused(fixture, fixture.release(last), /not greater than the last release|is already the Release/);
+  // A version below the last release, but not below 1.0.0, is refused as not greater wherever HEAD is.
+  if (compareVersions(last, '1.0.0') > 0) assertRefused(fixture, fixture.release('1.0.0'), /not greater than the last release/);
   assert.equal(fixture.head(), before);
   assert.equal(fixture.status(), '');
 });
