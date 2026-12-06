@@ -8,6 +8,8 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 
 | User's need | Skill | Output / boundary |
 | --- | --- | --- |
+| Start, resume or check progress in the Starter Pack course | [starter-pack](starter-pack/SKILL.md) | Learner progress inspected or resumed, and the current phase routed to its focused resources |
+| Prepare a computer for the Starter Pack course | [computer-setup](computer-setup/SKILL.md) | Approved capability installs, cross-context command checks, private saving, file transfer and phone-to-harness control |
 | Build a small meaningful app | [quick-build](quick-build/SKILL.md) | Compact interview, approved plan, working build and requested delivery |
 | Resolve uncertainty in a larger idea | [grill-to-build](grill-to-build/SKILL.md) | GLOSSARY.md terminology, PROJECT.md brief, decisions, specification and tickets; implementation when requested |
 | Complete the next scoped task | [execute-task](execute-task/SKILL.md) | One verified task pass from local Markdown, GitHub, or Linear |
@@ -57,9 +59,9 @@ Use the host's supported installation mechanism; for Codex, skill-installer is o
 
 The portable skill content targets **Codex, Claude Code, Grok Build (formerly Cursor), Google Antigravity, and Grok Bot**. Grok Bot can load project skills while working in a repository; its chat-wide private library is a separate account surface. Grok Build's desktop app and `grok` CLI both read `.agents/skills`. See [host compatibility](docs/host-compatibility.md) for researched paths and the native acceptance boundary.
 
-The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's manifest as its catalog, installs required skill dependencies automatically, and bundles reviewed skill snapshots. Run `npx @uppercut-labs/skills@1.7.0 list` to browse the collection. Each skill installs from the snapshot bundled in that installer version; a newer snapshot arrives with a newer installer. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
+The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@1.7.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
 
-Agent Prompt is included in [@uppercut-labs/skills 1.0.2](https://www.npmjs.com/package/@uppercut-labs/skills/v/1.0.2). Its [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) provides the npm installation command.
+Agent Prompt's [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) gives the npm installation command.
 
 No skill requires the author's global AGENTS.md, account memory, or private setup. Grill-to-Build now uses Matt Pocock skills v1.3-compatible `GLOSSARY.md`/`GLOSSARY-MAP.md` for terminology and `PROJECT.md` for broader discovery state. This is a [breaking artifact-contract migration](grill-to-build/references/migration-from-context.md) for existing `Context.md` projects. Grill to Build uses [automatic host-native presentation](grill-to-build/references/presentation-and-interaction.md) (rich ChatGPT chat, Claude Artifacts where supported, or text fallback) while preserving an editable Markdown/Mermaid living model by default. [Explicit model preferences](grill-to-build/references/preferences-and-diagrams.md) travel in project or skill files. External services still require the user's own access and authorization.
 
@@ -67,13 +69,15 @@ No skill requires the author's global AGENTS.md, account memory, or private setu
 
 [Quick Build](quick-build/README.md) is a standalone adaptation derived from Starter Pack 0.2.0. For Starter Pack Phase 2 learners, Grill to Build and Quick Build point to the course's Phase 2 planning reference; Starter Pack remains authoritative for phase requirements and graduation. Standalone use does not require the curriculum's computer setup or private progress protocol.
 
-Starter Pack also publishes [starter-pack](https://starter.uppercut-labs.com/skills/starter-pack/current/SKILL.md), its progress-aware companion, and [computer-setup](https://starter.uppercut-labs.com/skills/computer-setup/current/SKILL.md). Those remain in the curriculum repository rather than being duplicated here. Their numbered directories are releases, not additional skills.
+[starter-pack](starter-pack/SKILL.md), the course's progress-aware companion, and [computer-setup](computer-setup/SKILL.md) are maintained here like every other public skill; the Starter Pack site serves the released copies at [/skills/starter-pack/current/](https://starter.uppercut-labs.com/skills/starter-pack/current/SKILL.md) and [/skills/computer-setup/current/](https://starter.uppercut-labs.com/skills/computer-setup/current/SKILL.md). The course repository holds no hand-edited copy.
 
 Upstream engineering skills, including selected Matt Pocock skills, can complement this collection. They are not vendored or required as a full bundle. Additional recommendations belong to the curriculum and should identify their source/version and the job they help with.
 
 ## For agents and contributors
 
 Use this table as a routing index, then read the selected entry point and only relevant references. Do not activate every workflow just because this repo is open. [AGENTS.md](AGENTS.md) explains maintenance checks.
+
+Releasing is one command; see [distribution/README.md](distribution/README.md#release-command).
 
 ```sh
 python3 scripts/validate-skills.py

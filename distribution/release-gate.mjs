@@ -1,15 +1,18 @@
-// Local npm release gate for @uppercut-labs/skills. Runs without GitHub Actions.
+// Local release gate for @uppercut-labs/skills and the distribution artifact. Runs without GitHub Actions.
 //
 //   node distribution/release-gate.mjs [--out DIR] [--source-repo owner/repo=PATH ...]
 //   node distribution/release-gate.mjs --compare RECORD.json --artifact FILE.tgz | --npm VERSION
 //
-// Gate mode requires a clean checkout, packs exactly one candidate tarball, and
-// runs every check against that file. It writes release-record.json and
-// RELEASE-RECORD.md beside the tarball and exits nonzero on any failure.
-// Compare mode checks a downloaded registry or GitHub artifact against a
-// recorded candidate without rebuilding anything.
-import { createHash } from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+// Gate mode checks a Release commit made by `npm run release` (scripts/release.mjs) on a clean
+// checkout. It regenerates the lock, the bundle and the catalog module from git objects and
+// requires them byte for byte, re-applies the release rules against the last release tag, packs
+// exactly one npm tarball and builds the distribution artifact, and runs every check against
+// those files. Skills that did not change since the last release are not compared with other
+// repositories, so upstream changes there never block a release. It writes release-record.json
+// and RELEASE-RECORD.md beside the files and exits nonzero on any failure.
+// Compare mode checks a downloaded registry or GitHub file against a recorded candidate without
+// rebuilding anything.
+import { spawnSync } from 'node:child_process';
 import {
   existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
@@ -17,10 +20,15 @@ import { platform, release, tmpdir } from 'node:os';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkBundleInvocability } from './invocability.mjs';
+import {
+  BUNDLE_PATH, VERSION_MODULE_PATH, LOCK_PATH, PACKAGE_NAME, VERSIONED_DOCUMENTS,
+  buildArtifact, buildBundle, buildVersionModule, buildLock, checkReleaseRules, collectSkills, externalResources,
+  git, gitBlobId, hostedReleaseSkills, lastReleaseTag, npmCommand, previousRelease, readBlobs,
+  readJsonAt, readSources, readTarGzip, remoteDefaultRef, sha256, skillSource, versionMentions,
+} from './release-lib.mjs';
 
 const repositoryRoot = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const packageRoot = join(repositoryRoot, 'packages', 'skills-cli');
-const PACKAGE_NAME = '@uppercut-labs/skills';
 const PACKAGE_FILES = new Set(['LICENSE', 'NOTICE.md', 'README.md', 'package.json']);
 
 const options = parseArguments(process.argv.slice(2));
@@ -37,18 +45,21 @@ function runGate({ out, sourceRepos }) {
   // Resolve macOS /var -> /private/var: the installer refuses paths through symlinks.
   const work = realpathSync(mkdtempSync(join(tmpdir(), 'uppercut-skills-gate-')));
   const record = {
-    schemaVersion: '1.0.0',
+    schemaVersion: '2.0.0',
     package: PACKAGE_NAME,
     startedAt,
     checkout: {},
     tools: toolVersions(),
+    lastRelease: null,
+    changes: null,
     sources: {},
     checks: [],
     artifact: null,
+    distribution: null,
     unverified: [
       'Native host registration and discovery in Codex, Claude Code, Grok Build (Agents Window and grok CLI), Antigravity and Grok Bot (record separately).',
-      'Windows and Linux runtime behavior unless this gate was also run on those systems.',
-      'Registry and GitHub release bytes until compare mode is run against the published artifacts.',
+      'Runtime behavior on operating systems other than the one this gate ran on.',
+      'Registry and GitHub release bytes until compare mode is run against the published files.',
     ],
     outcome: 'failed',
   };
@@ -67,10 +78,8 @@ function runGate({ out, sourceRepos }) {
   };
 
   try {
-    const manifest = readJson(join(repositoryRoot, 'manifest', 'skills.json'));
-    const policy = readJson(join(repositoryRoot, 'distribution', 'source-policy.json'));
-    const freezes = readJson(join(repositoryRoot, 'distribution', 'snapshot-freezes.json')).freezes ?? {};
     const packageJson = readJson(join(packageRoot, 'package.json'));
+    const version = packageJson.version;
 
     // Fail closed on a dirty or unidentifiable checkout: the record must name the exact source.
     if (!check('clean candidate checkout', () => {
@@ -80,84 +89,113 @@ function runGate({ out, sourceRepos }) {
         commit: git(repositoryRoot, ['rev-parse', 'HEAD']).trim(),
         branch: git(repositoryRoot, ['rev-parse', '--abbrev-ref', 'HEAD']).trim(),
         tree: git(repositoryRoot, ['rev-parse', 'HEAD^{tree}']).trim(),
-        packageVersion: packageJson.version,
+        packageVersion: version,
       };
-      return `${record.checkout.commit} (${record.checkout.branch}), package ${packageJson.version}`;
+      return `${record.checkout.commit} (${record.checkout.branch}), package ${version}`;
     })) return finish();
 
-    // Source checkouts: approved external repositories are cloned fresh unless supplied.
-    const roots = new Map([[policy.catalogRepository, repositoryRoot]]);
-    if (!check('source checkouts', () => {
-      const declared = new Set(Object.keys(policy.repositories));
-      for (const entry of manifest.skills) declared.add(entry.sourceRepo);
-      for (const identity of declared) {
-        if (roots.has(identity)) continue;
-        const supplied = sourceRepos.get(identity);
-        const path = supplied ?? join(work, 'sources', identity.replace('/', '__'));
-        if (!supplied) {
-          mkdirSync(dirname(path), { recursive: true });
-          run('git', ['clone', '--quiet', '--filter=blob:none', `https://github.com/${identity}.git`, path], { cwd: work, timeout: 300_000 });
-        } else {
-          run('git', ['fetch', '--quiet', 'origin'], { cwd: path, timeout: 300_000 });
-        }
-        roots.set(identity, realpathSync(path));
-      }
-      for (const [identity, path] of roots) {
-        const head = identity === policy.catalogRepository ? 'HEAD' : remoteDefault(path);
-        record.sources[identity] = { checkout: identity === policy.catalogRepository ? 'candidate' : (sourceRepos.has(identity) ? 'supplied' : 'fresh clone'), compareRef: head, compareCommit: git(path, ['rev-parse', head]).trim() };
-      }
-      return [...roots.keys()].join(', ');
-    })) return finish();
-
-    check('pinned revisions are published commits', () => {
+    let sources;
+    let lock;
+    if (!check('Release commit: lock, package version and every written version agree', () => {
+      sources = readSources(repositoryRoot, 'HEAD');
+      lock = readJsonAt(repositoryRoot, 'HEAD', LOCK_PATH);
+      if (!lock) throw new Error(`${LOCK_PATH} is missing; the gate checks a Release commit made by: npm run release -- <version>`);
       const problems = [];
-      for (const entry of manifest.skills) {
-        const root = roots.get(entry.sourceRepo);
-        if (!/^[0-9a-f]{40}$/.test(entry.sourceRevision)) { problems.push(`${entry.id}: not a full SHA`); continue; }
-        if (spawnSync('git', ['merge-base', '--is-ancestor', entry.sourceRevision, record.sources[entry.sourceRepo].compareRef], { cwd: root }).status !== 0) {
-          problems.push(`${entry.id}: ${entry.sourceRevision} is not reachable from ${entry.sourceRepo} ${record.sources[entry.sourceRepo].compareRef}`);
-        }
+      if (lock.packageVersion !== version) problems.push(`${LOCK_PATH} is for ${lock.packageVersion}, packages/skills-cli/package.json says ${version}`);
+      const packageLock = readJson(join(packageRoot, 'package-lock.json'));
+      if (packageLock.version !== version || packageLock.packages?.['']?.version !== version) problems.push('packages/skills-cli/package-lock.json has another version');
+      for (const path of VERSIONED_DOCUMENTS) {
+        const wrong = versionMentions(readFileSync(join(repositoryRoot, path), 'utf8')).filter((mention) => mention !== version);
+        if (wrong.length) problems.push(`${path} names ${[...new Set(wrong)].join(', ')}`);
+      }
+      const catalogIds = sources.catalog.skills.map(({ id }) => id).sort();
+      if (JSON.stringify(Object.keys(lock.skills).sort()) !== JSON.stringify(catalogIds)) problems.push(`${LOCK_PATH} skills differ from manifest/catalog.json`);
+      for (const entry of sources.catalog.skills) {
+        if (lock.skills[entry.id] && lock.skills[entry.id].version !== entry.version) problems.push(`${entry.id}: lock ${lock.skills[entry.id].version}, catalog ${entry.version}`);
       }
       if (problems.length) throw new Error(problems.join('\n'));
-      return `${manifest.skills.length} pins`;
-    });
+      return `${version}, ${catalogIds.length} skills`;
+    })) return finish();
+    const { catalog, policy, pointers } = sources;
 
-    check('snapshots match maintained source or a recorded freeze', () => {
-      const stale = [];
-      const frozen = [];
-      for (const entry of manifest.skills) {
-        const root = roots.get(entry.sourceRepo);
-        const skillRoot = entry.sourcePath.slice(0, -'SKILL.md'.length);
-        const compare = record.sources[entry.sourceRepo].compareRef;
-        const pinnedTree = git(root, ['rev-parse', `${entry.sourceRevision}:${skillRoot}`]).trim();
-        const currentTree = git(root, ['rev-parse', `${compare}:${skillRoot}`]).trim();
-        if (pinnedTree === currentTree) continue;
-        if (freezes[entry.id]?.reason) frozen.push(`${entry.id} (${freezes[entry.id].reason})`);
-        else stale.push(`${entry.id}: ${entry.sourceRepo}/${skillRoot} changed after ${entry.sourceRevision.slice(0, 12)}`);
+    // Approved checkouts: external skills at their pins, and other repositories a changed skill's dvn.json names.
+    const roots = new Map([[policy.catalogRepository, repositoryRoot]]);
+    const pins = new Map(Object.entries(lock.skills).filter(([, entry]) => entry.source.commit).map(([id, entry]) => [id, entry.source.commit]));
+    const provide = (identity) => {
+      if (roots.has(identity)) return roots.get(identity);
+      const supplied = sourceRepos.get(identity);
+      const path = supplied ?? join(work, 'sources', identity.replace('/', '__'));
+      if (!supplied) {
+        mkdirSync(dirname(path), { recursive: true });
+        run('git', ['clone', '--quiet', '--filter=blob:none', `https://github.com/${identity}.git`, path], { cwd: work, timeout: 300_000 });
+      } else {
+        run('git', ['fetch', '--quiet', 'origin'], { cwd: path, timeout: 300_000 });
       }
-      if (stale.length) throw new Error(`Stale snapshots without a recorded freeze:\n${stale.join('\n')}`);
-      return frozen.length ? `frozen: ${frozen.join('; ')}` : 'all current';
+      roots.set(identity, realpathSync(path));
+      const compareRef = identity === policy.catalogRepository ? 'HEAD' : remoteDefaultRef(path);
+      record.sources[identity] = { checkout: supplied ? 'supplied' : 'fresh clone', compareRef, compareCommit: git(path, ['rev-parse', compareRef]).trim() };
+      return roots.get(identity);
+    };
+
+    let previous;
+    let changes;
+    let skills;
+    if (!check('release rules against the last release', () => {
+      const tag = lastReleaseTag(repositoryRoot, 'HEAD', `v${version}`);
+      if (!tag) throw new Error('No earlier release tag (v<version>) is reachable from HEAD; fetch tags with: git fetch --tags origin');
+      previous = previousRelease(repositoryRoot, tag);
+      record.lastRelease = { tag, packageVersion: previous.packageVersion };
+      for (const id of pins.keys()) provide(skillSource(policy, id).repository);
+      skills = collectSkills({ root: repositoryRoot, treeish: 'HEAD', catalog, policy, pins, sourceRoots: roots });
+      const current = new Map([...skills].map(([id, skill]) => [id, { files: skill.files }]));
+      const result = checkReleaseRules({ version, previous, catalog, current });
+      const problems = [...result.problems];
+      for (const [id, commit] of pins) {
+        const before = previous.skills.get(id)?.source?.commit;
+        if (before && before !== commit) problems.push(`${id}: its external pin moved from ${before} to ${commit}; external skills keep the pin of the last release`);
+      }
+      if (problems.length) throw new Error(problems.join('\n'));
+      changes = result.changes;
+      record.changes = changes;
+      return `against ${tag} (${previous.packageVersion}): ${changes.added.length} added, ${changes.changed.length} changed, ${changes.unchanged.length} unchanged, ${changes.retired.length} retired`;
+    })) return finish();
+    const changedIds = new Set([...changes.added, ...changes.changed].map(({ id }) => id));
+
+    check('external pins are commits on their source', () => {
+      const notes = [];
+      for (const [id, commit] of pins) {
+        const repository = skillSource(policy, id).repository;
+        const root = provide(repository);
+        const compareRef = record.sources[repository].compareRef;
+        if (spawnSync('git', ['merge-base', '--is-ancestor', commit, compareRef], { cwd: root }).status !== 0) {
+          throw new Error(`${id}: ${commit} is not reachable from ${repository} ${compareRef}`);
+        }
+        const upstream = git(root, ['rev-parse', `${compareRef}:${skillSource(policy, id).path.replace(/\/$/, '')}`], { allowFailure: true })?.trim();
+        notes.push(`${id}@${commit.slice(0, 12)}${upstream === lock.skills[id].tree ? '' : ' (upstream has moved on; the release keeps its pin)'}`);
+      }
+      return notes.join(', ') || 'no external skills';
     });
 
-    check('bundle regenerates byte-identically', () => {
-      const output = join(work, 'bundle.ts');
-      const args = [join(repositoryRoot, 'distribution', 'build-bundle.mjs'), '--output', output];
-      for (const [identity, path] of roots) if (identity !== policy.catalogRepository) args.push('--source-repo', `${identity}=${path}`);
-      run(process.execPath, args, { cwd: repositoryRoot });
-      const committed = readFileSync(join(packageRoot, 'src', 'generated', 'bundle.ts'));
-      if (!readFileSync(output).equals(committed)) throw new Error('packages/skills-cli/src/generated/bundle.ts differs from a fresh build of manifest/skills.json');
-      return sha256(committed);
+    check('lock regenerates byte-identically', () => {
+      const text = buildLock({ packageVersion: version, catalog, skills });
+      if (text !== readFileSync(join(repositoryRoot, LOCK_PATH), 'utf8')) throw new Error(`${LOCK_PATH} differs from a fresh build from git objects`);
+      return sha256(Buffer.from(text));
     });
 
-    check('declarations match pinned sources', () => verifyDeclarations(manifest, roots, record));
+    check('bundle and catalog module regenerate byte-identically', () => {
+      const bundle = buildBundle({ catalog, skills, pointers });
+      if (bundle.text !== readFileSync(join(repositoryRoot, BUNDLE_PATH), 'utf8')) throw new Error(`${BUNDLE_PATH} differs from a fresh build of manifest/catalog.json`);
+      const module = buildVersionModule({ packageVersion: version, catalog, pointers });
+      if (module !== readFileSync(join(repositoryRoot, VERSION_MODULE_PATH), 'utf8')) throw new Error(`${VERSION_MODULE_PATH} differs from a fresh build`);
+      return `${bundle.skillCount} skills, ${bundle.bytes} bytes; bundle ${sha256(Buffer.from(bundle.text))}`;
+    });
 
-    check('NOTICE matches external pins and has no pending grant', () => {
+    check('declarations match their files (other repositories: changed skills only)', () => verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }));
+
+    check('NOTICE names external pins and has no pending grant', () => {
       const notice = readFileSync(join(packageRoot, 'NOTICE.md'), 'utf8');
       if (/PENDING-OWNER/.test(notice)) throw new Error('NOTICE.md still contains a PENDING-OWNER marker; the owner must record the license grant');
-      const missing = manifest.skills
-        .filter((entry) => entry.sourceRepo !== policy.catalogRepository)
-        .filter((entry) => !notice.includes(entry.sourceRevision))
-        .map((entry) => `${entry.id}@${entry.sourceRevision}`);
+      const missing = [...pins].filter(([, commit]) => !notice.includes(commit)).map(([id, commit]) => `${id}@${commit}`);
       if (missing.length) throw new Error(`NOTICE.md does not name: ${missing.join(', ')}`);
       if (!/MIT License/.test(readFileSync(join(packageRoot, 'LICENSE'), 'utf8'))) throw new Error('LICENSE is not the MIT license');
       return 'MIT; external snapshot commits listed';
@@ -165,21 +203,20 @@ function runGate({ out, sourceRepos }) {
 
     const python = pythonCommand();
     const sourceChecks = [
-      ['skill entry points', python, ['scripts/validate-skills.py']],
-      ['manifest tests', python, ['tests/test-manifest.py']],
+      ['repository checks (npm run check)', process.execPath, ['scripts/check.mjs']],
       ['freshness tests', python, ['tests/test-freshness.py']],
       ['grill artifact contract', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_grill_artifact_contract.py']],
       ['agent-cli contract', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_agent_cli_contract.py']],
       ['dvn declaration hashes', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_dvn_declarations.py']],
       ['PWA helpers', process.execPath, ['--test', 'tests/pwa-helpers.test.mjs']],
+      ['blocked resources', process.execPath, ['--test', 'tests/blocked-resources.test.mjs']],
       ['model invocability rules', python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_invocability.py']],
       ['model invocability bundle check', process.execPath, ['--test', 'tests/invocability.test.mjs']],
     ];
     for (const [name, command, args] of sourceChecks) {
-      check(name, () => summarize(run(command, args, { cwd: repositoryRoot })));
+      check(name, () => summarize(run(command, args, { cwd: repositoryRoot, timeout: 300_000, env: { ...process.env, PYTHONUTF8: '1' } })));
     }
-    const lastTag = spawnSync('git', ['describe', '--tags', '--abbrev=0', '--match', 'v*'], { cwd: repositoryRoot, encoding: 'utf8' }).stdout.trim();
-    if (lastTag) check(`whitespace since ${lastTag}`, () => { run('git', ['diff', '--check', lastTag, 'HEAD'], { cwd: repositoryRoot }); return 'clean'; });
+    check(`whitespace since ${record.lastRelease.tag}`, () => { run('git', ['diff', '--check', record.lastRelease.tag, 'HEAD'], { cwd: repositoryRoot }); return 'clean'; });
 
     const npm = npmCommand();
     check('package install, typecheck and tests', () => {
@@ -190,23 +227,23 @@ function runGate({ out, sourceRepos }) {
 
     check('candidate version is not yet on npm', () => {
       // npm versions are immutable. Only a definite E404 counts as available; a network error is not proof.
-      const lookup = spawnSync(npm[0], [...npm.slice(1), 'view', `${PACKAGE_NAME}@${packageJson.version}`, 'version', '--json'], {
+      const lookup = spawnSync(npm[0], [...npm.slice(1), 'view', `${PACKAGE_NAME}@${version}`, 'version', '--json'], {
         cwd: packageRoot, encoding: 'utf8', timeout: 60_000,
       });
-      if (lookup.status === 0 && lookup.stdout.trim()) throw new Error(`${PACKAGE_NAME}@${packageJson.version} is already published; bump the version`);
-      if (!/E404|404 Not Found/.test(`${lookup.stdout}${lookup.stderr}`)) throw new Error(`Could not confirm ${packageJson.version} is unpublished: ${(lookup.stderr || lookup.stdout).trim().split('\n')[0]}`);
-      return `${packageJson.version} absent from the registry`;
+      if (lookup.status === 0 && lookup.stdout.trim()) throw new Error(`${PACKAGE_NAME}@${version} is already published; release a higher version`);
+      if (!/E404|404 Not Found/.test(`${lookup.stdout}${lookup.stderr}`)) throw new Error(`Could not confirm ${version} is unpublished: ${(lookup.stderr || lookup.stdout).trim().split('\n')[0]}`);
+      return `${version} absent from the registry`;
     });
 
     let tarball;
     if (!check('pack candidate tarball', () => {
       const packed = JSON.parse(run(npm[0], [...npm.slice(1), 'pack', '--json', '--pack-destination', outDir], { cwd: packageRoot, timeout: 300_000 }));
-      const artifact = Array.isArray(packed) ? packed[0] : packed;
+      const artifact = packedEntry(packed);
       tarball = join(outDir, artifact.filename);
       const bytes = readFileSync(tarball);
       const unexpected = artifact.files.map(({ path }) => path).filter((path) => !PACKAGE_FILES.has(path) && !path.startsWith('bin/') && !path.startsWith('dist/'));
       if (unexpected.length) throw new Error(`Unexpected packed files: ${unexpected.join(', ')}`);
-      if (artifact.name !== PACKAGE_NAME || artifact.version !== packageJson.version) throw new Error(`Packed ${artifact.name}@${artifact.version}`);
+      if (artifact.name !== PACKAGE_NAME || artifact.version !== version) throw new Error(`Packed ${artifact.name}@${artifact.version}`);
       record.artifact = {
         file: artifact.filename, bytes: bytes.length, sha256: sha256(bytes), integrity: artifact.integrity,
         shasum: artifact.shasum, files: artifact.files.length, version: artifact.version,
@@ -233,32 +270,40 @@ function runGate({ out, sourceRepos }) {
       const loose = Object.entries(installed.dependencies ?? {}).filter(([, range]) => !/^\d+\.\d+\.\d+$/.test(range));
       if (loose.length) throw new Error(`Runtime dependencies must be exact versions: ${loose.map(([name, range]) => `${name}@${range}`).join(', ')}`);
       if (readdirSync(fakeHome).length) throw new Error(`Ordinary install wrote to the user home: ${readdirSync(fakeHome).join(', ')}`);
-      return `dependencies: ${Object.entries(installed.dependencies ?? {}).map(([name, version]) => `${name}@${version}`).join(', ') || 'none'}`;
+      return `dependencies: ${Object.entries(installed.dependencies ?? {}).map(([name, value]) => `${name}@${value}`).join(', ') || 'none'}`;
     })) return finish();
 
     const installedRoot = join(consumer, 'node_modules', '@uppercut-labs', 'skills');
-    check('bundled skills match manifest and pinned Git bytes', () => verifyInstalledBundle(installedRoot, manifest, roots));
-    check('no private files, credentials or owner identifiers', () => scanForPrivateContent(installedRoot));
-    check('bundled skills stay model-invocable', () => verifyBundledInvocability(installedRoot));
+    const installedBundle = () => {
+      // Load the installed bundle in a child process so this script stays synchronous.
+      const script = `import(${JSON.stringify(pathToFileURL(join(installedRoot, 'dist', 'generated', 'bundle.js')).href)}).then((m) => process.stdout.write(JSON.stringify(m.catalogBundle)))`;
+      return JSON.parse(run(process.execPath, ['--input-type=module', '-e', script], { cwd: installedRoot, maxBuffer: 64 * 1024 * 1024 }));
+    };
+    check('bundled skills match the lock and git bytes', () => verifyInstalledBundle(installedBundle(), catalog, lock, skills));
+    check('no private files, credentials or owner identifiers', () => scanForPrivateContent(installedRoot, installedBundle()));
+    check('bundled skills stay model-invocable', () => checkBundleInvocability(installedBundle()));
 
     const cli = (args, env = isolatedEnv) => spawnSync(process.execPath, [join(installedRoot, 'bin', 'uppercut-skills.js'), ...args, '--json'], {
       cwd: consumer, env, encoding: 'utf8', timeout: 60_000, maxBuffer: 4 * 1024 * 1024,
     });
-    check('offline bundled installs match pinned source', () => {
+    check('offline bundled installs match the lock', () => {
       // Route any network attempt to a closed local port so a hidden fetch fails loudly.
       const offline = { ...isolatedEnv, HTTPS_PROXY: 'http://127.0.0.1:9', HTTP_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9', http_proxy: 'http://127.0.0.1:9', NO_PROXY: '', no_proxy: '' };
       const project = join(work, 'offline-project');
       mkdirSync(project);
-      const ids = ['starter-pack', 'computer-setup', 'style', 'quick-build'];
+      const ids = ['starter-pack', 'computer-setup', 'style', 'quick-build'].filter((id) => lock.skills[id]);
       const result = cli(['add', ...ids, '--host', 'codex', '--project', project], offline);
-      const parsed = JSON.parse(result.stdout);
+      const parsed = JSON.parse(result.stdout || '{}');
       if (result.status !== 0 || parsed.outcome !== 'complete') throw new Error(`add failed: ${result.stdout || result.stderr}`);
       const notes = [];
       for (const id of ids) {
-        const entry = manifest.skills.find((skill) => skill.id === id);
         const destination = join(project, '.agents', 'skills', id);
-        const compared = compareTreeToGit(destination, roots.get(entry.sourceRepo), entry);
-        notes.push(`${id}@${entry.sourceRevision.slice(0, 12)}:${compared}`);
+        for (const [path, blob] of Object.entries(lock.skills[id].files)) {
+          const installed = join(destination, ...path.split('/'));
+          if (!existsSync(installed)) throw new Error(`${id}: ${path} was not installed`);
+          if (gitBlobId(readFileSync(installed)) !== blob) throw new Error(`${id}: installed ${path} differs from the lock`);
+        }
+        notes.push(`${id} ${lock.skills[id].version}: ${Object.keys(lock.skills[id].files).length} files`);
       }
       const doctor = JSON.parse(cli(['doctor', '--host', 'codex', '--project', project], offline).stdout);
       if (!doctor.data?.healthy) throw new Error(`doctor reported unhealthy: ${JSON.stringify(doctor).slice(0, 500)}`);
@@ -280,14 +325,25 @@ function runGate({ out, sourceRepos }) {
     });
 
     check('packed consumer smoke (CLI, dependencies, MCP read-only boundary)', () => {
-      const env = { ...isolatedEnv, npm_execpath: npm.length > 1 ? npm[1] : (process.env.npm_execpath ?? '') };
-      if (!env.npm_execpath) throw new Error('npm CLI path not found for smoke-package.mjs');
+      const env = { ...isolatedEnv, npm_execpath: npm[1] };
       return run(process.execPath, [join(repositoryRoot, 'distribution', 'smoke-package.mjs'), '--tarball', tarball], { cwd: packageRoot, env, timeout: 600_000 }).trim().split('\n').pop();
     });
 
-    check('candidate tarball unchanged during checks', () => {
+    check('distribution artifact: files.json blob ids equal git ls-tree ids', () => {
+      const releases = hostedReleaseSkills({ root: repositoryRoot, treeish: 'HEAD', currentVersion: version, catalog, skills, sourceRoots: roots });
+      const built = buildArtifact({ packageVersion: version, catalog, pointers, skills, hostedReleases: releases });
+      const file = `skills-distribution-${version}.tgz`;
+      const path = join(outDir, file);
+      writeFileSync(path, built.tgz);
+      record.distribution = { file, bytes: built.tgz.length, sha256: sha256(built.tgz), files: built.files.length, hosted: built.hosted };
+      writeFileSync(`${path}.sha256`, `${record.distribution.sha256}  ${file}\n`);
+      return verifyArtifact({ path, catalog, lock, releases, version, work, roots });
+    });
+
+    check('candidate files unchanged during checks', () => {
       const now = sha256(readFileSync(tarball));
       if (now !== record.artifact.sha256) throw new Error(`Tarball changed: ${now}`);
+      if (record.distribution && sha256(readFileSync(join(outDir, record.distribution.file))) !== record.distribution.sha256) throw new Error('Distribution artifact changed');
       if (git(repositoryRoot, ['rev-parse', 'HEAD']).trim() !== record.checkout.commit) throw new Error('HEAD moved during the gate');
       if (git(repositoryRoot, ['status', '--porcelain']).trim()) throw new Error('Checks modified tracked files');
       return now;
@@ -295,6 +351,7 @@ function runGate({ out, sourceRepos }) {
     return finish();
   } catch (error) {
     record.checks.push({ name: 'gate', status: 'failed', error: String(error?.stack ?? error) });
+    log(`FAIL gate: ${String(error?.message ?? error).split('\n')[0]}`);
     return finish();
   } finally {
     removeTemp(work, 'uppercut-skills-gate-');
@@ -323,12 +380,13 @@ function compareArtifact({ compare, artifact, npmVersion }) {
       if (npmVersion !== record.artifact.version) throw new Error(`Record is for ${record.artifact.version}, not ${npmVersion}`);
       const npm = npmCommand();
       const packed = JSON.parse(run(npm[0], [...npm.slice(1), 'pack', `${PACKAGE_NAME}@${npmVersion}`, '--json', '--pack-destination', work], { cwd: work, timeout: 300_000 }));
-      file = join(work, (Array.isArray(packed) ? packed[0] : packed).filename);
+      file = join(work, packedEntry(packed).filename);
     }
     if (!file) throw new Error('Pass --artifact FILE or --npm VERSION');
     const digest = sha256(readFileSync(file));
-    const match = digest === record.artifact.sha256;
-    log(`${match ? 'PASS' : 'FAIL'} compare ${npmVersion ? `npm ${PACKAGE_NAME}@${npmVersion}` : file}: ${digest} ${match ? '==' : '!='} ${record.artifact.sha256} (candidate ${record.checkout.commit})`);
+    const expected = basename(file).startsWith('skills-distribution-') ? record.distribution?.sha256 : record.artifact.sha256;
+    const match = digest === expected;
+    log(`${match ? 'PASS' : 'FAIL'} compare ${npmVersion ? `npm ${PACKAGE_NAME}@${npmVersion}` : file}: ${digest} ${match ? '==' : '!='} ${expected} (candidate ${record.checkout.commit})`);
     return match;
   } catch (error) {
     log(`FAIL compare: ${error.message}`);
@@ -338,38 +396,46 @@ function compareArtifact({ compare, artifact, npmVersion }) {
   }
 }
 
-function verifyDeclarations(manifest, roots, record) {
-  const bundled = new Set(manifest.skills.map(({ id }) => id));
+/**
+ * Every catalog skill's dvn.json names its own folder's files by their git blob ids. Files it
+ * names in other repositories are compared with that repository's default branch only for
+ * skills this release adds or changes; for the others, an upstream change is reported, not failed.
+ */
+function verifyDeclarations({ catalog, policy, skills, changedIds, provide, record }) {
+  const bundled = new Set(catalog.skills.map(({ id }) => id));
   const problems = [];
   const external = new Set();
+  const skipped = [];
   let resources = 0;
-  for (const entry of manifest.skills) {
-    const root = roots.get(entry.sourceRepo);
-    const skillRoot = entry.sourcePath.slice(0, -'SKILL.md'.length);
-    const declarationPath = ['dvn.json', 'DVN.json'].map((name) => `${skillRoot}${name}`)
-      .find((path) => spawnSync('git', ['cat-file', '-e', `${entry.sourceRevision}:${path}`], { cwd: root }).status === 0);
-    if (!declarationPath) continue;
-    const declaration = JSON.parse(git(root, ['show', `${entry.sourceRevision}:${declarationPath}`]));
-    const skillBlob = git(root, ['rev-parse', `${entry.sourceRevision}:${entry.sourcePath}`]).trim();
+  for (const entry of catalog.skills) {
+    const skill = skills.get(entry.id);
+    const declarationFile = skill.files.get('dvn.json');
+    if (!declarationFile) continue;
+    const bytes = readBlobs(skill.root, [declarationFile.blob]).get(declarationFile.blob);
+    const declaration = JSON.parse(bytes.toString('utf8'));
     if (declaration.skillName !== entry.id) problems.push(`${entry.id}: declaration skillName ${declaration.skillName}`);
-    if (declaration.skillBlobSha !== skillBlob) problems.push(`${entry.id}: skillBlobSha ${declaration.skillBlobSha} != ${skillBlob}`);
+    if (declaration.skillBlobSha !== skill.files.get('SKILL.md').blob) problems.push(`${entry.id}: skillBlobSha ${declaration.skillBlobSha} != ${skill.files.get('SKILL.md').blob}`);
     for (const resource of declaration.resources ?? []) {
       resources += 1;
       const relativePath = `${resource.root ? `${resource.root}/` : ''}${resource.path}`;
       if (!resource.repository) {
-        const actual = spawnSync('git', ['rev-parse', `${entry.sourceRevision}:${skillRoot}${relativePath}`], { cwd: root, encoding: 'utf8' }).stdout.trim();
+        const actual = skill.files.get(relativePath)?.blob;
         if (actual !== resource.gitBlobSha) problems.push(`${entry.id}: local resource ${relativePath} is ${actual || 'missing'}, declared ${resource.gitBlobSha}`);
-        continue;
       }
-      const repositoryRoot = roots.get(resource.repository);
-      if (!repositoryRoot) { problems.push(`${entry.id}: resource repository ${resource.repository} is not an approved source`); continue; }
-      if (spawnSync('git', ['cat-file', '-e', `${resource.gitBlobSha}^{blob}`], { cwd: repositoryRoot }).status !== 0) {
-        // Partial clones fetch blobs lazily; ask for it explicitly before failing.
-        spawnSync('git', ['fetch', '--quiet', 'origin', resource.gitBlobSha], { cwd: repositoryRoot });
+    }
+    const others = externalResources(bytes);
+    if (!others.length) {
+      // nothing in other repositories
+    } else if (!changedIds.has(entry.id) || skill.source.commit) {
+      skipped.push(entry.id);
+    } else {
+      for (const resource of others) {
+        if (!policy.resourceRepositories.includes(resource.repository)) { problems.push(`${entry.id}: resource repository ${resource.repository} is not listed in distribution/source-policy.json`); continue; }
+        const root = provide(resource.repository);
+        const ref = record.sources[resource.repository].compareRef;
+        const current = spawnSync('git', ['rev-parse', `${ref}:${resource.path}`], { cwd: root, encoding: 'utf8' }).stdout.trim();
+        if (current !== resource.blob) problems.push(`${entry.id}: ${resource.repository}/${resource.path} is ${current || 'missing'} on ${ref}, declared ${resource.blob}`);
       }
-      const ref = record.sources[resource.repository]?.compareRef ?? 'HEAD';
-      const current = spawnSync('git', ['rev-parse', `${ref}:${relativePath}`], { cwd: repositoryRoot, encoding: 'utf8' }).stdout.trim();
-      if (current !== resource.gitBlobSha) problems.push(`${entry.id}: ${resource.repository}/${relativePath} is ${current || 'missing'} on ${ref}, declared ${resource.gitBlobSha}`);
     }
     for (const dependency of declaration.dependencies ?? []) {
       const [namespace, id] = String(dependency.canonicalId).split('/');
@@ -380,64 +446,109 @@ function verifyDeclarations(manifest, roots, record) {
     }
   }
   if (problems.length) throw new Error(problems.join('\n'));
-  return `${resources} resources; external stage references: ${[...external].sort().join(', ') || 'none'}`;
+  return `${resources} resources; unchanged skills not compared with other repositories: ${skipped.join(', ') || 'none'}; external stage references: ${[...external].sort().join(', ') || 'none'}`;
 }
 
-function verifyInstalledBundle(installedRoot, manifest, roots) {
-  // Load the installed bundle in a child process so this script stays synchronous.
-  const script = `import(${JSON.stringify(pathToFileURL(join(installedRoot, 'dist', 'generated', 'bundle.js')).href)}).then((m) => process.stdout.write(JSON.stringify(m.catalogBundle)))`;
-  const bundle = JSON.parse(run(process.execPath, ['--input-type=module', '-e', script], { cwd: installedRoot, maxBuffer: 64 * 1024 * 1024 }));
-  const expected = manifest.skills.map(({ id }) => id).sort();
+function verifyInstalledBundle(bundle, catalog, lock, skills) {
+  const expected = catalog.skills.map(({ id }) => id).sort();
   const actual = Object.keys(bundle.skills).sort();
-  if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error(`Bundled skills ${actual.join(',')} != manifest ${expected.join(',')}`);
+  if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error(`Bundled skills ${actual.join(',')} != catalog ${expected.join(',')}`);
+  const manifestIds = bundle.manifest.skills.map(({ id }) => id);
+  if (JSON.stringify(manifestIds) !== JSON.stringify(catalog.skills.map(({ id }) => id))) throw new Error('Bundled catalog order differs from manifest/catalog.json');
   let files = 0;
-  for (const entry of manifest.skills) {
+  for (const entry of catalog.skills) {
     const skill = bundle.skills[entry.id];
-    if (skill.sourceRevision !== entry.sourceRevision) throw new Error(`${entry.id}: bundled revision ${skill.sourceRevision}`);
-    const root = roots.get(entry.sourceRepo);
-    const skillRoot = entry.sourcePath.slice(0, -'SKILL.md'.length);
-    const tracked = git(root, ['ls-tree', '-r', '--name-only', entry.sourceRevision, '--', skillRoot]).split('\n').filter(Boolean)
-      .map((path) => path.slice(skillRoot.length)).map((path) => (path === 'DVN.json' ? 'dvn.json' : path)).sort();
+    const locked = lock.skills[entry.id];
+    const manifestEntry = bundle.manifest.skills.find(({ id }) => id === entry.id);
+    if (manifestEntry.sourceVersion !== entry.version) throw new Error(`${entry.id}: bundled version ${manifestEntry.sourceVersion}`);
+    if (skill.sourceRevision !== (locked.source.commit ?? locked.tree)) throw new Error(`${entry.id}: bundled revision ${skill.sourceRevision}`);
+    const lockedPaths = Object.keys(locked.files).sort();
     const bundledPaths = skill.files.map(({ path }) => path).sort();
-    if (JSON.stringify(tracked) !== JSON.stringify(bundledPaths)) throw new Error(`${entry.id}: bundled file list differs from ${entry.sourceRepo}@${entry.sourceRevision}`);
+    if (JSON.stringify(lockedPaths) !== JSON.stringify(bundledPaths)) throw new Error(`${entry.id}: bundled file list differs from the lock`);
+    const blobs = readBlobs(skills.get(entry.id).root, Object.values(locked.files));
     for (const file of skill.files) {
-      const sourcePath = resolveTracked(root, entry.sourceRevision, skillRoot, file.path);
-      const bytes = execFileSync('git', ['show', `${entry.sourceRevision}:${sourcePath}`], { cwd: root, maxBuffer: 8 * 1024 * 1024 });
       const content = Buffer.from(file.contentBase64, 'base64');
-      if (!content.equals(bytes) || sha256(content) !== file.sha256) throw new Error(`${entry.id}: ${file.path} differs from ${sourcePath} at the pinned revision`);
+      if (gitBlobId(content) !== locked.files[file.path] || sha256(content) !== file.sha256) throw new Error(`${entry.id}: ${file.path} differs from the lock`);
+      if (!content.equals(blobs.get(locked.files[file.path]))) throw new Error(`${entry.id}: ${file.path} differs from its git object`);
+      if (Boolean(file.executable) !== (locked.executable ?? []).includes(file.path)) throw new Error(`${entry.id}: ${file.path} executable bit differs from the lock`);
       files += 1;
     }
   }
-  return `${actual.length} skills, ${files} files byte-identical to pinned Git sources`;
+  return `${actual.length} skills, ${files} files byte-identical to their git objects and the lock`;
 }
 
-function verifyBundledInvocability(installedRoot) {
-  // Check the shipped bytes: a skill hidden from the model must never publish.
-  const script = `import(${JSON.stringify(pathToFileURL(join(installedRoot, 'dist', 'generated', 'bundle.js')).href)}).then((m) => process.stdout.write(JSON.stringify(m.catalogBundle)))`;
-  const bundle = JSON.parse(run(process.execPath, ['--input-type=module', '-e', script], { cwd: installedRoot, maxBuffer: 64 * 1024 * 1024 }));
-  return checkBundleInvocability(bundle);
-}
-
-function resolveTracked(root, revision, skillRoot, path) {
-  if (path !== 'dvn.json') return `${skillRoot}${path}`;
-  return spawnSync('git', ['cat-file', '-e', `${revision}:${skillRoot}dvn.json`], { cwd: root }).status === 0 ? `${skillRoot}dvn.json` : `${skillRoot}DVN.json`;
-}
-
-function compareTreeToGit(destination, root, entry) {
-  const skillRoot = entry.sourcePath.slice(0, -'SKILL.md'.length);
-  const tracked = git(root, ['ls-tree', '-r', '--name-only', entry.sourceRevision, '--', skillRoot]).split('\n').filter(Boolean);
-  for (const sourcePath of tracked) {
-    let path = sourcePath.slice(skillRoot.length);
-    if (path === 'DVN.json') path = 'dvn.json';
-    const installed = join(destination, ...path.split('/'));
-    if (!existsSync(installed)) throw new Error(`${entry.id}: ${path} was not installed`);
-    const bytes = execFileSync('git', ['show', `${entry.sourceRevision}:${sourcePath}`], { cwd: root, maxBuffer: 8 * 1024 * 1024 });
-    if (!readFileSync(installed).equals(bytes)) throw new Error(`${entry.id}: installed ${path} differs from pinned source`);
+/** Read the artifact with this gate's reader and the system tar, and compare every file with git. */
+function verifyArtifact({ path, catalog, lock, releases, version, work, roots }) {
+  const archive = readTarGzip(readFileSync(path));
+  const index = JSON.parse(archive.get('files.json').toString('utf8'));
+  const problems = [];
+  const listed = new Map(index.files.map((file) => [file.path, file]));
+  for (const [name, bytes] of archive) {
+    if (name === 'files.json') continue;
+    const file = listed.get(name);
+    if (!file) { problems.push(`${name} is not in files.json`); continue; }
+    if (file.blob !== gitBlobId(bytes)) problems.push(`${name}: files.json blob ${file.blob} != ${gitBlobId(bytes)}`);
   }
-  return `${tracked.length} files`;
+  for (const name of listed.keys()) if (!archive.has(name)) problems.push(`files.json lists ${name}, which is not in the artifact`);
+
+  // The skill files against `git ls-tree`, run here separately from the code that built the artifact.
+  let compared = 0;
+  const lsTree = (root, revision, prefix) => {
+    const ids = new Map();
+    for (const line of git(root, ['ls-tree', '-r', '--full-tree', revision, '--', prefix]).split('\n').filter(Boolean)) {
+      const [meta, name] = line.split('\t');
+      ids.set(name.slice(prefix.length), meta.split(' ')[2]);
+    }
+    return ids;
+  };
+  const expectFolder = (artifactPrefix, ids) => {
+    const inArtifact = [...listed.keys()].filter((name) => name.startsWith(artifactPrefix)).map((name) => name.slice(artifactPrefix.length)).sort();
+    if (JSON.stringify(inArtifact) !== JSON.stringify([...ids.keys()].sort())) problems.push(`${artifactPrefix}: file list differs from git ls-tree`);
+    for (const [name, blob] of ids) {
+      if (listed.get(`${artifactPrefix}${name}`)?.blob !== blob) problems.push(`${artifactPrefix}${name}: blob differs from git ls-tree ${blob}`);
+      compared += 1;
+    }
+  };
+  for (const entry of catalog.skills) {
+    const locked = lock.skills[entry.id];
+    const root = locked.source.commit ? roots.get(locked.source.repository) : repositoryRoot;
+    expectFolder(`plugin/skills/${entry.id}/`, lsTree(root, locked.source.commit ?? 'HEAD', locked.source.path));
+  }
+  for (const releaseEntry of releases) {
+    for (const [id, skill] of releaseEntry.skills) {
+      const source = releaseEntry.tag === `v${version}` ? lock.skills[id].source : null;
+      const root = source?.commit ? roots.get(source.repository) : skill.root;
+      const revision = source ? (source.commit ?? 'HEAD') : skill.revision;
+      const prefix = source ? source.path : (readJsonAt(repositoryRoot, releaseEntry.tag, LOCK_PATH)?.skills[id]?.source.path ?? `${id}/`);
+      expectFolder(`hosted/${id}/${skill.version}/`, lsTree(root, revision, prefix));
+    }
+  }
+
+  const pluginLock = JSON.parse(archive.get('plugin/starterpack.lock.json').toString('utf8'));
+  if (pluginLock.version !== version) problems.push(`plugin lock version ${pluginLock.version}`);
+  for (const skill of pluginLock.skills) {
+    for (const file of skill.files) {
+      if (listed.get(`plugin/skills/${skill.id}/${file.path}`)?.blob !== file.gitBlobSha) problems.push(`plugin lock ${skill.id}/${file.path} differs from files.json`);
+    }
+  }
+  const ids = JSON.parse(archive.get('plugin/bundled-skill-ids.json').toString('utf8'));
+  if (JSON.stringify(ids) !== JSON.stringify(catalog.skills.map(({ id }) => id))) problems.push('bundled-skill-ids.json differs from the catalog');
+  const install = JSON.parse(archive.get('catalog/install.json').toString('utf8'));
+  if (install.package !== PACKAGE_NAME || install.version !== version) problems.push(`install.json names ${install.package}@${install.version}`);
+
+  // An independent reader: the platform's tar must list and extract the same bytes.
+  const extracted = join(work, 'artifact');
+  mkdirSync(extracted, { recursive: true });
+  run(tarCommand(), ['-xzf', path, '-C', extracted], { cwd: work });
+  for (const file of index.files) {
+    const on = join(extracted, ...file.path.split('/'));
+    if (!existsSync(on) || gitBlobId(readFileSync(on)) !== file.blob) problems.push(`system tar: ${file.path} differs`);
+  }
+  if (problems.length) throw new Error(problems.slice(0, 40).join('\n'));
+  return `${index.files.length} files; ${compared} skill files equal git ls-tree ids; plugin lock, skill ids and install.json agree; system tar extracts the same bytes`;
 }
 
-function scanForPrivateContent(installedRoot) {
+function scanForPrivateContent(installedRoot, bundle) {
   const rules = [
     ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
     ['GitHub token', /\b(?:ghp|gho|ghs|ghu|ghr)_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{40,}/],
@@ -467,8 +578,6 @@ function scanForPrivateContent(installedRoot) {
     if (disallowedNames.test(rel)) findings.push(`${rel}: disallowed file name`);
     visit(rel, readFileSync(path, 'utf8'));
   }
-  const script = `import(${JSON.stringify(pathToFileURL(join(installedRoot, 'dist', 'generated', 'bundle.js')).href)}).then((m) => process.stdout.write(JSON.stringify(m.catalogBundle)))`;
-  const bundle = JSON.parse(run(process.execPath, ['--input-type=module', '-e', script], { cwd: installedRoot, maxBuffer: 64 * 1024 * 1024 }));
   for (const [id, skill] of Object.entries(bundle.skills)) {
     for (const file of skill.files) {
       if (disallowedNames.test(file.path)) findings.push(`${id}/${file.path}: disallowed file name`);
@@ -484,23 +593,30 @@ function markdownRecord(record) {
     `# ${record.package} release gate: ${record.outcome}`,
     '',
     `- Candidate: \`${record.checkout.commit ?? 'unknown'}\` (${record.checkout.branch ?? '?'}), package ${record.checkout.packageVersion ?? '?'}`,
+    `- Last release: ${record.lastRelease ? `${record.lastRelease.tag} (${record.lastRelease.packageVersion})` : 'unknown'}`,
     `- Run: ${record.startedAt} to ${record.finishedAt}`,
     `- Tools: ${Object.entries(record.tools).map(([name, version]) => `${name} ${version}`).join(', ')}`,
   ];
+  if (record.changes) {
+    lines.push(`- Skills added: ${record.changes.added.map(({ id, version }) => `${id} ${version}`).join(', ') || 'none'}`);
+    lines.push(`- Skills changed: ${record.changes.changed.map(({ id, from, version }) => `${id} ${from} to ${version}`).join(', ') || 'none'}`);
+    lines.push(`- Skills retired: ${record.changes.retired.map(({ id }) => id).join(', ') || 'none'}`);
+  }
   if (record.artifact) {
-    lines.push(`- Artifact: \`${record.artifact.file}\`, ${record.artifact.bytes} bytes, ${record.artifact.files} files`);
-    lines.push(`- SHA-256: \`${record.artifact.sha256}\``);
+    lines.push(`- npm tarball: \`${record.artifact.file}\`, ${record.artifact.bytes} bytes, ${record.artifact.files} files, SHA-256 \`${record.artifact.sha256}\``);
     lines.push(`- Integrity: \`${record.artifact.integrity}\``);
   }
+  if (record.distribution) lines.push(`- Distribution artifact: \`${record.distribution.file}\`, ${record.distribution.bytes} bytes, ${record.distribution.files} files, SHA-256 \`${record.distribution.sha256}\``);
   lines.push('', '## Sources', '');
   for (const [identity, source] of Object.entries(record.sources)) lines.push(`- ${identity}: ${source.checkout}, compared against ${source.compareRef} \`${source.compareCommit}\``);
+  if (!Object.keys(record.sources).length) lines.push('- This repository only');
   lines.push('', '## Checks', '');
   for (const entry of record.checks) {
     const detail = entry.status === 'passed' ? (typeof entry.detail === 'string' ? entry.detail : '') : entry.error.split('\n').slice(0, 6).join('; ');
     lines.push(`- ${entry.status === 'passed' ? 'PASS' : 'FAIL'} ${entry.name}${detail ? `: ${detail}` : ''}`);
   }
   lines.push('', '## Not verified by this gate', '', ...record.unverified.map((item) => `- ${item}`), '');
-  lines.push('After publication, run compare mode against the npm registry and the GitHub release asset. Do not rebuild.', '');
+  lines.push('After publication, run compare mode against the npm registry and the GitHub release files. Do not rebuild.', '');
   return `${lines.join('\n')}\n`;
 }
 
@@ -528,37 +644,25 @@ function parseArguments(argv) {
 }
 
 function toolVersions() {
-  // git and python resolve to real executables on every platform (pythonCommand() already probes them
-  // without a shell), so no shell is needed; shell plus an args array is deprecated on Windows (DEP0190).
   const version = (command, args) => {
     const result = spawnSync(command, args, { encoding: 'utf8' });
     return result.status === 0 ? (result.stdout || result.stderr).trim().split('\n')[0] : 'unavailable';
   };
   const npm = npmCommand();
   return {
-    os: `${platform()} ${release()}`,
+    os: `${platform()} ${release()} ${process.arch}`,
     node: process.version,
     npm: run(npm[0], [...npm.slice(1), '--version'], { cwd: repositoryRoot }).trim(),
     git: version('git', ['--version']),
     python: version(pythonCommand(), ['--version']),
+    tar: version(tarCommand(), ['--version']),
   };
 }
 
-function npmCommand() {
-  // npm on PATH is a symlink to npm-cli.js on macOS/Linux and an npm.cmd shim beside node_modules on Windows.
-  const onPath = (process.env.PATH ?? '').split(platform() === 'win32' ? ';' : ':').filter(Boolean).flatMap((directory) => {
-    const shim = join(directory, 'npm');
-    const resolved = existsSync(shim) ? realpathSync(shim) : '';
-    return [resolved, join(directory, 'node_modules', 'npm', 'bin', 'npm-cli.js')];
-  });
-  const candidates = [
-    process.env.npm_execpath,
-    join(dirname(process.execPath), '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js'),
-    join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js'),
-    ...onPath,
-  ].filter((path) => path && path.endsWith('npm-cli.js') && existsSync(path));
-  if (!candidates.length) throw new Error('Cannot locate npm-cli.js next to this Node.js');
-  return [process.execPath, candidates[0]];
+function tarCommand() {
+  // Windows ships bsdtar in System32; a GNU tar earlier on PATH would read "C:" as a remote host.
+  const system = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
+  return platform() === 'win32' && existsSync(system) ? system : 'tar';
 }
 
 function pythonCommand() {
@@ -566,11 +670,6 @@ function pythonCommand() {
     if (spawnSync(candidate, ['--version'], { encoding: 'utf8' }).status === 0) return candidate;
   }
   throw new Error('Python 3 is required for the source validators');
-}
-
-function remoteDefault(path) {
-  const head = spawnSync('git', ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], { cwd: path, encoding: 'utf8' }).stdout.trim();
-  return head || 'origin/main';
 }
 
 function summarize(output) {
@@ -588,16 +687,15 @@ function run(command, args, { cwd, env = process.env, timeout = 120_000, maxBuff
   return result.stdout;
 }
 
-function git(cwd, args) {
-  return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+/** `npm pack --json` prints an array, or (npm 12 inside `npm run`) an object keyed by package name. */
+function packedEntry(packed) {
+  const entry = Array.isArray(packed) ? packed[0] : (packed?.filename ? packed : Object.values(packed ?? {})[0]);
+  if (!entry?.filename) throw new Error(`Unrecognized npm pack output: ${JSON.stringify(packed).slice(0, 300)}`);
+  return entry;
 }
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
-}
-
-function sha256(bytes) {
-  return createHash('sha256').update(bytes).digest('hex');
 }
 
 function listTree(root) {

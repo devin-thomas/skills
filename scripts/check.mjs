@@ -2,7 +2,7 @@
 //
 // It finds a Python 3 interpreter (python3, python or the Windows launcher), then runs
 // each step below and reports every failure before exiting with status 1.
-// Needs Node.js 22 or newer and Python 3.9 or newer. Nothing here uses the network.
+// Needs Node.js 22 or newer, Python 3.9 or newer and git. Nothing here uses the network.
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,12 +32,15 @@ const steps = [
   ['frozen 1.x manifest bytes', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_manifest_freeze.py']],
   ['catalog and pointer validator tests', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_catalog.py']],
   ['1.x manifest validator tests', ['tests/test-manifest.py']],
+  ['derived versions and counts', ['scripts/check-versions.mjs'], 'node'],
+  ['release command tests', ['--test', 'tests/release-command.test.mjs'], 'node'],
 ];
 
 const failed = [];
-for (const [label, args] of steps) {
+for (const [label, args, runtime] of steps) {
   console.log(`\n== ${label}`);
-  const result = spawnSync(python.command, [...python.prefix, ...args], {
+  const [command, prefix] = runtime === 'node' ? [process.execPath, []] : [python.command, python.prefix];
+  const result = spawnSync(command, [...prefix, ...args], {
     cwd: root,
     stdio: 'inherit',
     env: { ...process.env, PYTHONUTF8: '1' },

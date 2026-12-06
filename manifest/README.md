@@ -5,6 +5,7 @@ The catalog files:
 | File | What it is |
 | --- | --- |
 | [`catalog.json`](catalog.json) | The 2.x catalog (schema 2): the catalog skills with their category, order, summary, relations and version, and the list of retired skills. Hand-edited. Described by [`catalog.schema.json`](catalog.schema.json). |
+| `catalog.lock.json` | Written by `npm run release`, never by hand: the released package version and, per catalog skill, its version, source (`repository`, folder `path`, and `commit` for a skill kept in another repository), folder tree id, file blob ids and executable files. The next release is compared with it. |
 | [`skills.json`](skills.json) | The final 1.x catalog, frozen. 1.x installers keep reading it. Never edit it. |
 | [`skills.json.sha256`](skills.json.sha256) | The recorded SHA-256 of `skills.json`. `tests/test_manifest_freeze.py` fails when the bytes differ. |
 

@@ -2,8 +2,8 @@
 
 `@uppercut-labs/skills` installs selected public Devin/Uppercut agent skills with their required skill dependencies.
 
-The examples below pin 1.7.0, the newest version published to npm and attached to a
-GitHub release when this guide was written. The [npm version list](https://www.npmjs.com/package/@uppercut-labs/skills?activeTab=versions)
+The examples below pin the version this guide was released with; `npm run release` writes it.
+The [npm version list](https://www.npmjs.com/package/@uppercut-labs/skills?activeTab=versions)
 and [GitHub releases](https://github.com/devin-thomas/skills/releases) are authoritative. Pin an
 exact version, or verify the release archive against its adjacent checksum.
 

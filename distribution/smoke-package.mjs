@@ -48,7 +48,7 @@ try {
   }));
   const listed = run('list');
   assert.equal(listed.outcome, 'complete');
-  const expectedIds = JSON.parse(readFileSync(join(repositoryRoot, 'manifest', 'skills.json'), 'utf8')).skills.map(({ id }) => id).sort();
+  const expectedIds = JSON.parse(readFileSync(join(repositoryRoot, 'manifest', 'catalog.json'), 'utf8')).skills.map(({ id }) => id).sort();
   assert.deepEqual(listed.data.map(({ id }) => id).sort(), expectedIds);
   assert.ok(listed.data.some(({ id }) => id === 'quick-build'));
 
