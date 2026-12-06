@@ -1,4 +1,0 @@
-interface:
-  display_name: "Request Trace"
-  short_description: "Keep every statement of a request as a tracked row"
-  default_prompt: "Use $request-trace to save my request verbatim, split it into rows, and check the work against every row before reporting."
