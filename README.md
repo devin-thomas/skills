@@ -77,7 +77,7 @@ Upstream engineering skills, including selected Matt Pocock skills, can compleme
 
 Use this table as a routing index, then read the selected entry point and only relevant references. Do not activate every workflow just because this repo is open. [AGENTS.md](AGENTS.md) explains maintenance checks.
 
-Releasing is one command; see [distribution/README.md](distribution/README.md#release-command).
+Releasing is one command, `npm run release -- <version>`, which writes the lock, `dvn.json` hashes, installer bundle, package-version mentions and release notes; see [distribution/README.md](distribution/README.md#release-command). By hand you edit only skill files, `manifest/catalog.json`, `pointers/`, this routing table, NOTICE lines and the release prose.
 
 ```sh
 python3 -m pip install --user -r requirements-dev.txt   # PyYAML, once
