@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "skillName": "claude-api-usage",
-  "skillBlobSha": "137cc167a582a761f83516c6f1831dd486b6efe9",
+  "skillBlobSha": "7b29f6fc155d883ef76adde71a948035fd7ab114",
   "auditComplete": true,
   "resources": [
     {
       "key": "batch-api-and-token-count",
       "path": "references/batch-api-and-token-count.md",
-      "gitBlobSha": "52f8410e0e150304981884066252898fc4a8cafc",
+      "gitBlobSha": "c7cc6f94da4574600c0f01fc9370abeedfedada9",
       "required": "optional"
     },
     {
       "key": "caching-adjacent",
       "path": "references/caching-adjacent.md",
-      "gitBlobSha": "0404c96767f615988c178376353be7d935d5305b",
+      "gitBlobSha": "c02e80cd6b7a4ce6c7a0b74ed7a9d389a38e1c9a",
       "required": "optional"
     },
     {
@@ -31,7 +31,7 @@
     {
       "key": "cost-formula",
       "path": "references/cost-formula.md",
-      "gitBlobSha": "5d86cabcdd92200d672a48a680e09a4e5e2b34cf",
+      "gitBlobSha": "f2f762f139e152747b833c581bbc1e67d1bbac2d",
       "required": "optional"
     },
     {
@@ -43,7 +43,7 @@
     {
       "key": "cost-pricing-batch-fast",
       "path": "references/cost-pricing-batch-fast.md",
-      "gitBlobSha": "19a76d8e617f2ec142c2cfc671a1d068fba00bfe",
+      "gitBlobSha": "9af06f366c14551831930c8b6e4733080d8d9849",
       "required": "optional"
     },
     {
@@ -55,7 +55,7 @@
     {
       "key": "evals-and-use-cases",
       "path": "references/evals-and-use-cases.md",
-      "gitBlobSha": "f653ba1d2223972830f28c7a1b0df2c6f526e27c",
+      "gitBlobSha": "35a05975810e0600d8f4b45dfbc5bd2e513382fb",
       "required": "optional"
     },
     {
@@ -91,13 +91,13 @@
     {
       "key": "models-core-fable-opus",
       "path": "references/models-core-fable-opus.md",
-      "gitBlobSha": "28db742ad41fd1c1aaa8cc1af42f09529602d8fa",
+      "gitBlobSha": "4b4f4801c4b30c0e44a79ae44dd25503324deefa",
       "required": "optional"
     },
     {
       "key": "models-sonnet-haiku",
       "path": "references/models-sonnet-haiku.md",
-      "gitBlobSha": "06b87bfc26b3a7e3a7349bea056436295b1f56da",
+      "gitBlobSha": "270441baff9f2372f571630fe055328190587001",
       "required": "optional"
     },
     {
@@ -115,19 +115,19 @@
     {
       "key": "prices",
       "path": "references/prices.json",
-      "gitBlobSha": "3494e2941a728f15ea4e51c776dabffd0e855d5b",
+      "gitBlobSha": "ee1057fd82f2713b4bc8c53ce44627c1ed8b05b2",
       "required": "optional"
     },
     {
       "key": "prompting",
       "path": "references/prompting.md",
-      "gitBlobSha": "5186d7a83d3d0c5aa8111d27113630ccd2b984bb",
+      "gitBlobSha": "84f41056a433981bc3a80faf990707b96452dbf0",
       "required": "optional"
     },
     {
       "key": "retirement-planner",
       "path": "references/retirement-planner.md",
-      "gitBlobSha": "e5aa9a95b5960ac8c98474fe44463e0810aeb16a",
+      "gitBlobSha": "6aba12fb2a4cb36eea70764f99f5939c4873bdc5",
       "required": "optional"
     },
     {
@@ -139,7 +139,7 @@
     {
       "key": "sdks-cli-releases",
       "path": "references/sdks-cli-releases.md",
-      "gitBlobSha": "9f389f79bf2641c8313719a48a8bfd72462dd10a",
+      "gitBlobSha": "f9991edbd0f5df7a1077ab1f60ab895778c7a66f",
       "required": "optional"
     },
     {
@@ -199,13 +199,13 @@
     {
       "key": "check-doc",
       "path": "scripts/check_doc.py",
-      "gitBlobSha": "3b38e6d0f727493acf56f8fabd0a59322f46a2db",
+      "gitBlobSha": "c51003b535862c9c37b6bbe171789867c765bbc4",
       "required": "optional"
     },
     {
       "key": "usage-summary",
       "path": "scripts/usage_summary.py",
-      "gitBlobSha": "fa2636d9e3c71f5694077fd4404e2bbb9cd8fd2e",
+      "gitBlobSha": "a2c9a82dcb0a381df9f9abd8f520281c7b96f6a1",
       "required": "optional",
       "requires": [
         "prices"

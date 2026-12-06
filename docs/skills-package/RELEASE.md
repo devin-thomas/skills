@@ -4,6 +4,52 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.0.0
+
+<!-- prose for 2.0.0: what this release means for users -->
+2.0.0 moves two skills out of the catalog into the products they belong to, removes the `--latest` option, and adds eight skills. `update` does the rest for an existing install.
+
+### Skills that left, and where they went
+
+`perfect-playlist` and `vidchopper-cli` are no longer in the catalog or in the package. Each lives only in its product's own repository and installs with the product:
+
+- Perfect Playlist: `python -m pip install perfect-playlist`. The skill is the `SKILL.md` at the root of `devin-thomas/perfect-playlist`.
+- VidChopper: download the latest release for Windows 10/11 x64 or Apple silicon macOS. The app includes three skills (`vidchopper`, `vidchopper-mcp` and `vidchopper-cli`).
+
+The catalog now also lists the products that ship their own skills: Perfect Playlist, VidChopper, Cappy, EditBay and Agent Native. `list` prints them after the skills under "Ships with its product", with each product's install step. They are never installed by this package.
+
+### If you used a retired skill
+
+- `update` removes an installed copy of either skill when its files are unchanged, and prints `Removed <id>` with the product's install step. A copy you edited stays where it is, is no longer managed or updated, and prints `Kept <id>` with the same step. The rest of the install updates as usual and the command exits 0. `doctor` lists an installed retired skill as a warning, not a problem.
+- `add perfect-playlist` or `add vidchopper-cli` installs nothing, prints where the skill went and exits 2. `show` prints the same line and exits 0.
+- To keep using a skill, install its product as above. If you want its text from before this release, `npx @uppercut-labs/skills@1.7.0 add <id>` still installs the 1.7.0 copy.
+
+### `--latest` is removed
+
+Each installer version now carries its own catalog and skills, so `npx @uppercut-labs/skills@latest update` is how an install gets the newest skills. `--latest` and `--channel github` exit with status 2 and print `--latest was removed in 2.0.0. Each installer version carries its own pinned catalog; run npx @uppercut-labs/skills@latest update to get the newest skills.` An install made through the GitHub channel is read as bundled and rewritten by the next `update`.
+
+Installers older than 2.0.0 that still run with `--latest` read a skill's text from the `main` branch of `devin-thomas/skills`, not from their own package, and that branch no longer holds `perfect-playlist`. With a 1.x installer, `add` or `show` of `perfect-playlist` with `--latest`, and `update` of an install that holds a GitHub-channel copy of it, now stop with `Pinned source is missing perfect-playlist/SKILL.md`. `list --latest` still works. The same would apply to `vidchopper-cli` if VidChopper's repository stopped carrying that skill; today it still does, and a 1.x `--latest` read gets its current text rather than version 1.2.0. Installs without `--latest` are not affected. Upgrade to 2.0.0, or install the skill from its product.
+
+### New in the installer
+
+- `uppercut-skills --version` prints the installer version.
+- `update` and `remove` delete the empty folders a removed skill leaves behind. A folder that still holds a file of yours stays.
+- The local MCP server's `catalog.list` returns the product entries after the skills, as `list` does on the command line, and marks each entry `skill` or `pointer`.
+
+### Added and changed skills
+
+- Added: `request-trace`, `browser-verification`, `rescue` and `credential-handoff` (graduated from the beta branch); `claude-api-features` and `claude-api-usage` (what the Claude API and Managed Agents offer, and how to cut wasted usage, checked against the live Claude docs on 2026-12-06); `claude-workflow-authoring`; and `mobile-readability-check`.
+- `starter-pack` and `computer-setup` 1.1.3 now live in this repository and carry the text the Starter Pack site serves. `grill-to-build` 1.3.0 makes its prerequisite scout stop re-asking things already decided. `style` 1.1.1 follows the Starter Pack course files. `desktop-app` 1.0.1 moves its starter to the 1.0.0 releases of the Uppercut Labs packages it uses.
+- Retired skills and the new skills are listed from `manifest/catalog.lock.json` below.
+<!-- end of prose for 2.0.0 -->
+
+Generated from `manifest/catalog.lock.json` against v1.7.0:
+
+- Skills added: `request-trace` 1.0.0, `browser-verification` 1.0.0, `rescue` 1.0.0, `credential-handoff` 1.0.0, `claude-api-features` 1.0.0, `claude-api-usage` 1.0.0, `mobile-readability-check` 1.0.0, `claude-workflow-authoring` 1.0.0
+- Skills changed: `starter-pack` 1.1.1 to 1.1.3, `computer-setup` 1.1.1 to 1.1.3, `grill-to-build` 1.2.0 to 1.3.0, `style` 1.1.0 to 1.1.1, `desktop-app` 1.0.0 to 1.0.1
+- Skills retired: `vidchopper-cli` (last 1.2.0; ships with its product, see pointer `vidchopper`), `perfect-playlist` (last 1.1.0; ships with its product, see pointer `perfect-playlist`)
+- Unchanged: 22 skills keep their version
+
 ## 1.7.0 Grill to Build scouts prerequisites after tickets
 
 `grill-to-build` (1.2.0) adds a prerequisite scout once the tickets exist and before any starts. It reads every ticket in build order, probes read-only for what each needs from outside the repository, and separates what the agent can supply from human actions only the user can take (sign-ins, access grants, keys, payments, terms, DNS, approvals, device checks). It writes `PREREQUISITES.md`, gives every ticket a `## Human actions` section, and ends with a handoff naming where the tickets are and which tickets will need the user. During the build, open actions are raised before their ticket starts, the scout reruns when tickets change, and anything still open is repeated at the end. Repinned to `995f716`.
