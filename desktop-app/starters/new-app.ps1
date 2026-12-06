@@ -8,9 +8,13 @@
 param(
     [Parameter(Mandatory)] [string]$Name,
     [string]$Dest = (Get-Location).Path,
-    [string]$FrameworkPath = (Join-Path $PSScriptRoot 'fastwin')
+    [string]$FrameworkPath
 )
 $ErrorActionPreference = 'Stop'
+
+# Resolved here, not in the parameter default: Windows PowerShell 5.1 leaves $PSScriptRoot empty in a
+# parameter default when the script is started with -File.
+if (-not $FrameworkPath) { $FrameworkPath = Join-Path $PSScriptRoot 'fastwin' }
 
 if ($Name -notmatch '^[a-z][a-z0-9_-]*$') { throw "Name must be lowercase letters, digits, - or _, starting with a letter: '$Name'" }
 $fw = (Resolve-Path $FrameworkPath).Path

@@ -8,5 +8,5 @@ else if (mode === 'flood') process.stdout.write('x'.repeat(256 * 1024));
 else if (mode === 'fail') {
   process.stderr.write('it broke');
   process.exit(3);
-} else if (mode === '--version') process.stdout.write('0.0.0-test\n');
+} else if (mode === '--version') process.stdout.write('1.0.0-test\n');
 else process.exit(2);
