@@ -5,8 +5,9 @@ Skills that work but are not released on `main` yet. They are not in the manifes
 | Skill | What it does |
 | --- | --- |
 | [codex-turn-cost](codex-turn-cost/SKILL.md) | Reports a Codex turn's model, reasoning level, tokens, time, file additions and estimated API cost from local rollout logs. |
+| [leftovers](leftovers/SKILL.md) | Keeps everything a turn leaves hanging (an unproven check, a caveat, a follow-up, a risk accepted) in a LEFTOVERS.md ledger with one disposition per row, and keeps it out of replies. Every turn, you get a little bit back. |
 
-To install it, point your agent at this folder on the `beta` branch:
+To install one, point your agent at this folder on the `beta` branch:
 
 ```text
 Install codex-turn-cost from https://github.com/devin-thomas/skills/tree/beta/beta/codex-turn-cost for this host.
