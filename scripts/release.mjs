@@ -112,36 +112,48 @@ function prepare({ version, notes, out, sourceRepos }) {
     regenerate(item.id, files, heads);
   }
 
-  // Write the regenerated declarations and take every skill tree from the index.
-  for (const [path, bytes] of writes) writeFileSync(join(root, path), bytes);
-  if (writes.size) git(root, ['add', '--', ...writes.keys()]);
-  const tree = git(root, ['write-tree']).trim();
-  const skills = collectSkills({ root, treeish: tree, catalog, policy, pins, sourceRoots });
-
-  const generated = new Map();
-  generated.set(LOCK_PATH, buildLock({ packageVersion: version, catalog, skills }));
-  const bundle = buildBundle({ catalog, skills, pointers });
-  generated.set(BUNDLE_PATH, bundle.text);
-  generated.set(VERSION_MODULE_PATH, buildVersionModule({ packageVersion: version, catalog, pointers }));
-  generated.set('packages/skills-cli/package.json', writePackageJson(readFileSync(join(root, 'packages/skills-cli/package.json'), 'utf8'), version));
-  generated.set('packages/skills-cli/package-lock.json', writePackageLock(readFileSync(join(root, 'packages/skills-cli/package-lock.json'), 'utf8'), version));
-  for (const path of VERSIONED_DOCUMENTS) generated.set(path, writeVersionMentions(readFileSync(join(root, path), 'utf8'), version));
-  const prose = notes ? readFileSync(resolve(notes), 'utf8') : '';
-  const section = releaseNotesSection({ version, previous, changes, prose });
-  generated.set(RELEASE_NOTES_PATH, insertReleaseNotes(readFileSync(join(root, RELEASE_NOTES_PATH), 'utf8'), section));
-  for (const [path, text] of generated) {
+  // From the first write to the commit, any failure (an unsafe path, an oversized file, a failed
+  // commit) puts the branch back where it started, so a refused release leaves nothing behind.
+  const touched = new Set();
+  const writeTracked = (path, bytes) => {
+    touched.add(path);
     mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), text);
+    writeFileSync(join(root, path), bytes);
+  };
+  let bundle;
+  let commit;
+  try {
+    // Write the regenerated declarations and take every skill tree from the index.
+    for (const [path, bytes] of writes) writeTracked(path, bytes);
+    if (writes.size) git(root, ['add', '--', ...writes.keys()]);
+    const tree = git(root, ['write-tree']).trim();
+    const skills = collectSkills({ root, treeish: tree, catalog, policy, pins, sourceRoots });
+
+    const generated = new Map();
+    generated.set(LOCK_PATH, buildLock({ packageVersion: version, catalog, skills }));
+    bundle = buildBundle({ catalog, skills, pointers });
+    generated.set(BUNDLE_PATH, bundle.text);
+    generated.set(VERSION_MODULE_PATH, buildVersionModule({ packageVersion: version, catalog, pointers }));
+    generated.set('packages/skills-cli/package.json', writePackageJson(readFileSync(join(root, 'packages/skills-cli/package.json'), 'utf8'), version));
+    generated.set('packages/skills-cli/package-lock.json', writePackageLock(readFileSync(join(root, 'packages/skills-cli/package-lock.json'), 'utf8'), version));
+    for (const path of VERSIONED_DOCUMENTS) generated.set(path, writeVersionMentions(readFileSync(join(root, path), 'utf8'), version));
+    const prose = notes ? readFileSync(resolve(notes), 'utf8') : '';
+    const section = releaseNotesSection({ version, previous, changes, prose });
+    generated.set(RELEASE_NOTES_PATH, insertReleaseNotes(readFileSync(join(root, RELEASE_NOTES_PATH), 'utf8'), section));
+    for (const [path, text] of generated) writeTracked(path, text);
+    git(root, ['add', '--', ...generated.keys()]);
+    git(root, ['commit', '--quiet', '-m', `Release ${version}`]);
+    commit = git(root, ['rev-parse', 'HEAD']).trim();
+  } catch (error) {
+    restore(startHead, touched);
+    throw new Error(`${error.message}\nNothing was kept: the branch is back at ${startHead.slice(0, 12)} with a clean tree.`);
   }
-  git(root, ['add', '--', ...generated.keys()]);
-  git(root, ['commit', '--quiet', '-m', `Release ${version}`]);
-  const commit = git(root, ['rev-parse', 'HEAD']).trim();
   log(`Committed Release ${version} as ${commit} (tree ${git(root, ['rev-parse', 'HEAD^{tree}']).trim()}): ${bundle.skillCount} skills, ${changes.added.length} added, ${changes.changed.length} changed, ${changes.retired.length} retired, ${writes.size} dvn.json regenerated`);
 
   const outDir = resolve(out ?? join(tmpdir(), `uppercut-skills-release-${version}`));
   log(`Running the release gate (record in ${outDir})`);
   if (!runGate(outDir, sourceRoots)) {
-    git(root, ['reset', '--quiet', '--hard', startHead]);
+    restore(startHead, touched);
     throw new Error(`The release gate failed, so the Release ${version} commit was undone and the branch is back at ${startHead.slice(0, 12)}. Read ${join(outDir, 'RELEASE-RECORD.md')}, fix the cause, and run the command again.`);
   }
   log('');
@@ -175,11 +187,15 @@ function publish({ version, dryRun, out, sourceRepos }) {
   const head = git(root, ['rev-parse', 'HEAD']).trim();
   if (!dryRun) {
     git(root, ['fetch', '--quiet', '--tags', 'origin', 'main']);
-    const main = git(root, ['rev-parse', 'origin/main']).trim();
-    if (main !== head) throw new Error(`HEAD ${head.slice(0, 12)} is not origin/main ${main.slice(0, 12)}; publish from the merge commit on main`);
+    const mainline = git(root, ['rev-list', '--first-parent', 'origin/main']).split('\n');
+    if (!mainline.includes(head)) throw new Error(`HEAD ${head.slice(0, 12)} is not a commit of origin/main; check out the merge commit that brought Release ${version} onto main`);
   }
   const lock = readJsonAt(root, 'HEAD', LOCK_PATH);
   if (lock?.packageVersion !== version) throw new Error(`HEAD is not a Release ${version} commit (${LOCK_PATH} says ${lock?.packageVersion ?? 'nothing'}); run npm run release -- ${version} first`);
+  // Publish exactly the commit that brought Release <version> in: a later commit would publish
+  // changes the reviewed Release commit did not contain.
+  const brought = git(root, ['rev-list', '--first-parent', '-1', 'HEAD', '--', LOCK_PATH]).trim();
+  if (brought !== head) throw new Error(`HEAD ${head.slice(0, 12)} is not the commit that brought Release ${version} (${brought.slice(0, 12)}); check out that commit (git switch --detach ${brought.slice(0, 12)}) and run again`);
   const tagName = `v${version}`;
   const existingTag = git(root, ['rev-parse', '--verify', '--quiet', `refs/tags/${tagName}^{commit}`], { allowFailure: true })?.trim();
   if (existingTag && existingTag !== head) throw new Error(`${tagName} already exists at ${existingTag.slice(0, 12)}, not at HEAD`);
@@ -226,6 +242,16 @@ function publish({ version, dryRun, out, sourceRepos }) {
     log(`Created the GitHub release ${tagName}`);
   } else {
     const present = new Set(JSON.parse(view.stdout).assets.map(({ name }) => name));
+    // Files an earlier run already uploaded must be the bytes this gate accepted, or npm would
+    // receive a tarball the GitHub release does not carry.
+    const uploaded = assets.filter((asset) => present.has(basename(asset)));
+    if (uploaded.length) {
+      const earlier = mkdtempSync(join(tmpdir(), 'uppercut-skills-download-'));
+      temporary.push(earlier);
+      must(run('gh', ['release', 'download', tagName, '--repo', repository, '--dir', earlier, ...uploaded.flatMap((asset) => ['--pattern', basename(asset)])]), 'gh release download');
+      const differing = uploaded.filter((asset) => !readFileSync(join(earlier, basename(asset))).equals(readFileSync(asset)));
+      if (differing.length) throw new Error(`The GitHub release ${tagName} already holds ${differing.map((asset) => basename(asset)).join(', ')} with other bytes than this gate accepted; nothing was published to npm`);
+    }
     const missing = assets.filter((asset) => !present.has(basename(asset)));
     if (missing.length) must(run('gh', ['release', 'upload', tagName, ...missing, '--repo', repository]), 'gh release upload');
     log(`GitHub release ${tagName} already existed; uploaded ${missing.length} missing file(s)`);
@@ -276,6 +302,19 @@ function preflight({ publish: publishing }) {
   if (!probe(tar, ['--version'])) missing.push('tar (bsdtar or GNU tar) on PATH');
   if (publishing && !probe('gh', ['--version'])) missing.push('gh, the GitHub CLI: https://cli.github.com/');
   if (missing.length) throw new Error(`Missing before the release can start:\n${missing.map((item) => `  - ${item}`).join('\n')}`);
+}
+
+/**
+ * Put the branch back at `startHead` after a failed prepare. The tree was clean when the command
+ * started, so a hard reset restores every tracked file; a file the command created and had not
+ * staged yet is removed by name. Nothing else is touched.
+ */
+function restore(startHead, touched) {
+  git(root, ['reset', '--quiet', '--hard', startHead]);
+  for (const path of touched) {
+    const tracked = git(root, ['cat-file', '-e', `${startHead}:${path}`], { allowFailure: true }) !== null;
+    if (!tracked) rmSync(join(root, path), { force: true });
+  }
 }
 
 function refuseInvalidVersion(version) {
