@@ -270,6 +270,19 @@ class RuleTest(ValidatorTestCase):
         self.fx.catalog_path.write_text('{ nope', encoding='utf-8')
         self.assertFails('not valid JSON')
 
+    def test_duplicate_json_key_is_refused_rather_than_last_one_winning(self):
+        path = self.fx.pointer_path('cappy')
+        text = path.read_text(encoding='utf-8')
+        path.write_text(text.replace('"title": "Cappy",', '"title": "Cappy",\n  "title": "Other",', 1), encoding='utf-8', newline='\n')
+        self.assertFails('pointers/cappy.json', 'duplicate key "title"')
+
+    def test_a_value_ending_in_a_newline_does_not_match_an_anchored_pattern(self):
+        self.fx.edit_pointer('cappy', lambda p: p['skills'][0].update(dvnSelector='public/cappy\n'))
+        self.assertFails('pointers/cappy.json', 'dvnSelector')
+        self.reset()
+        self.fx.edit_catalog(lambda c: c['skills'][0].update(version='1.0.0\n'))
+        self.assertFails('manifest/catalog.json', 'version')
+
     def test_pointer_missing_required_field(self):
         for field in ('id', 'title', 'summary', 'homepage', 'skills', 'install', 'replaces'):
             with self.subTest(field=field):
@@ -395,6 +408,25 @@ class SchemaLiteTest(unittest.TestCase):
     def test_ref_beside_other_keywords_is_refused(self):
         with self.assertRaises(ValueError):
             schema_lite.check_schema_keywords({'$ref': '#/$defs/a', 'pattern': 'x'})
+
+    def test_forms_of_a_keyword_that_are_not_enforced_are_refused(self):
+        for schema in (
+            {'type': 'object', 'additionalProperties': {'type': 'integer'}},
+            {'type': 'array', 'items': [{'type': 'string'}]},
+            {'type': 'number'},
+            {'type': 'object', 'required': 'id'},
+            {'oneOf': {'type': 'string'}},
+            [],
+        ):
+            with self.subTest(schema=schema):
+                with self.assertRaises(ValueError):
+                    schema_lite.check_schema_keywords(schema)
+
+    def test_pattern_end_means_end_of_string_and_true_is_not_one(self):
+        self.assertTrue(schema_lite.validate('abc\n', {'type': 'string', 'pattern': '^[a-z]+$'}))
+        self.assertEqual(schema_lite.validate('abc', {'type': 'string', 'pattern': '^[a-z]+$'}), [])
+        self.assertTrue(schema_lite.validate(True, {'enum': [1]}))
+        self.assertTrue(schema_lite.validate(True, {'const': 1}))
 
     def test_basic_validation(self):
         schema = {

@@ -3,8 +3,11 @@
 It understands only the keywords those schemas use: type (a name or a list),
 const, enum, pattern, minLength, minimum, minItems, maxItems, uniqueItems,
 minProperties, required, properties, additionalProperties (false), items, oneOf
-and local $ref into $defs. A schema that uses any other validation keyword is
-rejected, so a schema edit cannot quietly stop being enforced.
+and local $ref into $defs. A schema that uses any other validation keyword, a type
+name it does not know, or a form of a keyword it does not enforce (for example
+additionalProperties with a schema, or items as a list) is rejected, so a schema
+edit cannot quietly stop being enforced. Patterns end at the end of the string:
+a trailing "$" does not match before a final newline, as in ECMAScript.
 """
 import re
 
@@ -34,14 +37,43 @@ def _resolve(root, ref):
     return node
 
 
+def _same(left, right):
+    """Equality that does not treat true as 1 or false as 0, as JSON Schema requires."""
+    return left == right and isinstance(left, bool) == isinstance(right, bool)
+
+
+def _anchored(pattern):
+    """Make a trailing $ mean the end of the string, as ECMAScript does without the m flag."""
+    if pattern.endswith('$') and not pattern.endswith('\\$'):
+        return pattern[:-1] + r'\Z'
+    return pattern
+
+
 def check_schema_keywords(schema, where='#'):
-    """Raise ValueError when the schema uses a keyword this checker does not enforce."""
+    """Raise ValueError when the schema uses a keyword or form this checker does not enforce."""
     if not isinstance(schema, dict):
-        return
+        raise ValueError(f'{where}: a schema must be an object')
     if '$ref' in schema and any(key in KEYWORDS and key != '$ref' for key in schema):
         raise ValueError(f'{where}: $ref may not be combined with other validation keywords')
     for key, value in schema.items():
         if key in ANNOTATIONS or key in KEYWORDS:
+            if key == 'type':
+                names = value if isinstance(value, list) else [value]
+                for name in names:
+                    if name not in TYPES:
+                        raise ValueError(f'{where}: type "{name}" is not supported by schema_lite')
+            elif key == 'additionalProperties' and value is not False:
+                raise ValueError(f'{where}: additionalProperties must be false in schema_lite')
+            elif key == 'required' and not (isinstance(value, list) and all(isinstance(n, str) for n in value)):
+                raise ValueError(f'{where}: required must be a list of names')
+            elif key == 'enum' and not isinstance(value, list):
+                raise ValueError(f'{where}: enum must be a list')
+            elif key == 'items' and not isinstance(value, dict):
+                raise ValueError(f'{where}: items must be one schema, not a list')
+            elif key == 'oneOf' and not isinstance(value, list):
+                raise ValueError(f'{where}: oneOf must be a list of schemas')
+            elif key == 'pattern':
+                re.compile(_anchored(value))
             if key == '$defs':
                 for name, sub in value.items():
                     check_schema_keywords(sub, f'{where}/$defs/{name}')
@@ -73,15 +105,15 @@ def validate(value, schema, root=None, path='$'):
         names = schema['type'] if isinstance(schema['type'], list) else [schema['type']]
         if not any(TYPES[name](value) for name in names):
             return [f'{path}: expected {" or ".join(names)}, got {_describe(value)}']
-    if 'const' in schema and value != schema['const']:
+    if 'const' in schema and not _same(value, schema['const']):
         errors.append(f'{path}: must be {schema["const"]!r}, got {_describe(value)}')
-    if 'enum' in schema and value not in schema['enum']:
+    if 'enum' in schema and not any(_same(value, option) for option in schema['enum']):
         errors.append(f'{path}: must be one of {schema["enum"]}, got {_describe(value)}')
 
     if isinstance(value, str):
         if 'minLength' in schema and len(value) < schema['minLength']:
             errors.append(f'{path}: must not be empty')
-        if 'pattern' in schema and not re.search(schema['pattern'], value):
+        if 'pattern' in schema and not re.search(_anchored(schema['pattern']), value):
             errors.append(f'{path}: {_describe(value)} does not match {schema["pattern"]}')
 
     if isinstance(value, int) and not isinstance(value, bool):

@@ -25,12 +25,22 @@ def err(message):
     errors.append(message)
 
 
+def no_duplicate_keys(pairs):
+    """json.loads keeps the last of two equal keys; refuse them so no value is silently dropped."""
+    seen = set()
+    for key, _ in pairs:
+        if key in seen:
+            raise ValueError(f'duplicate key "{key}"')
+        seen.add(key)
+    return dict(pairs)
+
+
 def load_json(path, label):
     try:
-        return json.loads(path.read_text(encoding='utf-8'))
+        return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=no_duplicate_keys)
     except FileNotFoundError:
         err(f'{label}: file not found')
-    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+    except (ValueError, UnicodeDecodeError) as exc:
         err(f'{label}: not valid JSON: {exc}')
     return None
 
