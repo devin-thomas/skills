@@ -1,13 +1,24 @@
 ---
 name: starter-pack
 description: Start, resume, or inspect Starter Pack learner progress; route the current phase to its focused resources.
-version: 1.1.1
-updated: 2026-12-04
+version: 1.1.3
+updated: 2026-12-05
 ---
 
 # Starter Pack
 
 If you are Gemini running in ordinary Chat mode, stop before following Starter Pack resource links. Chat search grounding can return previously indexed snippets rather than the current exact bytes of a recently changed GitHub instruction packet; search results are not evidence that the linked packet was fetched live. **Tell the learner only:** "Please switch to Task mode and paste the same Starter Pack prompt there." Do not explain indexing, networking or retrieval internals to the learner; do not claim Gemini as a whole is unsupported, and do not continue in Chat mode. In Gemini Task mode, use the task browser/tools to retrieve the exact supplied GitHub packet or current resource URL and verify the actual returned content rather than a search snippet; then continue the normal workflow. If Task mode is unavailable, briefly offer another supported companion without requiring an upgrade. This handoff does not apply to the separate Antigravity computer harness or Google AI Studio instant builder.
+
+## Talk to a beginner
+
+The learner may never have written code and may not know developer words.
+
+- Give a little context first: say what the thing is and why this step needs it, in everyday words, then the details.
+- Write in plain Simplified Technical English: short sentences, one instruction per sentence, active voice, common words. Put actions in numbered steps, and name what the learner will see on screen (the button, the menu, the page).
+- Explain each technical word in a few everyday words the first time you use it, for example "source code (the files your app is made of)", "repository (your project's folder on GitHub)", "deploy (put your app on the internet so others can open it)". Use the same word for the same thing every time.
+- When the learner says they do not understand, start again: more context, simpler words and an everyday comparison. Do not repeat the same sentences.
+
+The re-explain rule adapts wait-what by Matt Pocock (MIT).
 
 ## When reading the guide fails
 
@@ -41,9 +52,11 @@ For a phone-to-computer or companion-to-harness handoff, provide the canonical J
 
 ## Account sign-in and identity checkpoint
 
+In Phase 1, use the Phase 1 guide's words with the learner. Call yourself "your agent", not "companion". Explain these words the first time: "instant builder (a website that makes a small app from your description)", "build prompt (the written request you give the instant builder)" and "the main action (the one thing the app does that the learner can see working, such as adding an item to a list)".
+
 For each service account, inspect the current official sign-in options and proactively suggest GitHub sign-in when available before an email/password setup; offer Google as another supported option. Reuse an existing account and its working sign-in method. Do not assume a provider supports either option, create duplicate accounts, or link an identity without the learner choosing it. The learner handles sign-in and reviews the requested permissions.
 
-After the primary AI phone companion and GitHub Mobile are confirmed, ask one compact, optional question for missing details: "Which GitHub username, development email, and existing service handles would you like me to remember?" Reuse values already explicitly supplied. Follow the progress guide: save confirmed handles in `artifacts.account_profile`, and the development account email in `choices.development_email.account_email`. Keep notification and Access email choices separate unless the learner explicitly confirms reuse. Record a declined or deferred checkpoint so later sessions do not repeat the intake. It is not a new Phase 1 completion gate. Never infer identity from the pack author's examples, screenshots or Git settings, and never request passwords, codes or tokens.
+After the primary AI phone companion and GitHub Mobile are confirmed, ask one compact, optional question for missing details: "Do you want me to remember your GitHub username, the email you use for developer accounts, and your usernames on other services? You can skip this." Reuse values already explicitly supplied. Follow the progress guide: save confirmed handles in `artifacts.account_profile`, and the development account email in `choices.development_email.account_email`. Keep notification and Access email choices separate unless the learner explicitly confirms reuse. Record a declined or deferred checkpoint so later sessions do not repeat the intake. It is not a new Phase 1 completion gate. Never infer identity from the pack author's examples, screenshots or Git settings, and never request passwords, codes or tokens.
 
 ## Development email choices
 
@@ -79,7 +92,7 @@ Once the learner has chosen an idea, help scope a small first version with one o
 
 ## Phase 1 two-build challenge
 
-Help the learner clarify their idea in this conversation; they run the build prompt in the instant builder. After the learner has chosen an idea, offer a first-time learner who has neither a reviewed prompt nor a useful first build this optional experiment: "Make one baseline build from your raw idea, then come back and tell me what you actually meant. I'll help you turn that into a reviewed build prompt so you can make a second version and compare them."
+Help the learner clarify their idea in this conversation; they run the build prompt in the instant builder. After the learner has chosen an idea, offer a first-time learner who has neither a reviewed prompt nor a useful first build this optional experiment: "Here is an optional experiment. First, give your idea to the instant builder exactly as you wrote it, and see what it makes. Then come back and tell me what you really meant. I will help you write a clearer build prompt from that. Then you make a second version and compare the two."
 
 If accepted, guide one step at a time:
 

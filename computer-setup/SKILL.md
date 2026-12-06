@@ -1,13 +1,24 @@
 ---
 name: computer-setup
 description: Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, private saving, file transfer, and actual phone-to-harness control.
-version: 1.1.1
-updated: 2026-12-04
+version: 1.1.3
+updated: 2026-12-05
 ---
 
 # Computer Setup
 
 The learner directs work in their selected agent platform. The editor is their way to inspect and edit files, especially Markdown plans and notes. Do not require an editor extension workflow or a coding lesson.
+
+## Talk to a beginner
+
+The learner may never have written code and may not know developer words.
+
+- Give a little context first: say what the thing is and why this step needs it, in everyday words, then the details.
+- Write in plain Simplified Technical English: short sentences, one instruction per sentence, active voice, common words. Put actions in numbered steps, and name what the learner will see on screen (the button, the menu, the page).
+- Explain each technical word in a few everyday words the first time you use it, for example "source code (the files your app is made of)", "repository (your project's folder on GitHub)", "deploy (put your app on the internet so others can open it)". Use the same word for the same thing every time.
+- When the learner says they do not understand, start again: more context, simpler words and an everyday comparison. Do not repeat the same sentences.
+
+The re-explain rule adapts wait-what by Matt Pocock (MIT).
 
 ## Load and stage before changing anything
 
