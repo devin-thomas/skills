@@ -4,6 +4,8 @@
 
 ## Release command
 
+It needs Node.js 22 or newer with npm, git, `tar`, and Python 3.9 or newer with PyYAML (`python3 -m pip install --user -r requirements-dev.txt`); `--publish` also needs `gh`. The command checks for all of them before it reads or writes anything and prints the install line for any that is missing.
+
 A skill change is its files plus a higher `version` for that skill in [`manifest/catalog.json`](../manifest/catalog.json). Then, on a clean checkout of a release branch (not `main`) with the release tags fetched:
 
 ```sh

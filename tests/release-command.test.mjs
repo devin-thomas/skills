@@ -198,3 +198,14 @@ test('the command refuses a dirty tree and a run on main', (t) => {
   fixture.run(['switch', '--quiet', '-C', 'main']);
   assertRefused(fixture, fixture.release('9.0.0'), /release branch, not main/);
 });
+
+test('the command stops before reading anything when a required tool is missing, naming how to install it', (t) => {
+  const empty = mkdtempSync(join(tmpdir(), 'uppercut-skills-release-test-path-'));
+  t.after(() => rmSync(empty, { recursive: true, force: true }));
+  const env = { ...process.env, PATH: empty, Path: empty };
+  const result = spawnSync(process.execPath, [join(root, 'scripts', 'release.mjs'), '9.0.0'], { cwd: root, encoding: 'utf8', env });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Missing before the release can start/);
+  assert.match(result.stderr, /Python 3\.9 or newer/);
+  assert.match(result.stderr, /git: https:\/\/git-scm\.com/);
+});

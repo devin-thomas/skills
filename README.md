@@ -80,6 +80,7 @@ Use this table as a routing index, then read the selected entry point and only r
 Releasing is one command; see [distribution/README.md](distribution/README.md#release-command).
 
 ```sh
+python3 -m pip install --user -r requirements-dev.txt   # PyYAML, once
 python3 scripts/validate-skills.py
 python3 -m unittest discover -s tests -p 'test_grill_artifact_contract.py'
 python3 -m unittest discover -s tests -p 'test_dvn_declarations.py'

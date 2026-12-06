@@ -2,7 +2,8 @@
 //
 // It finds a Python 3 interpreter (python3, python or the Windows launcher), then runs
 // each step below and reports every failure before exiting with status 1.
-// Needs Node.js 22 or newer, Python 3.9 or newer and git. Nothing here uses the network.
+// Needs Node.js 22 or newer, git, and Python 3.9 or newer with PyYAML (requirements-dev.txt).
+// Nothing here uses the network.
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,10 @@ function findPython() {
 const python = findPython();
 if (!python) {
   console.error('npm run check needs Python 3.9 or newer on PATH as python3, python or py.');
+  process.exit(1);
+}
+if (spawnSync(python.command, [...python.prefix, '-c', 'import yaml'], { encoding: 'utf8' }).status !== 0) {
+  console.error('npm run check needs PyYAML. Install it with: python3 -m pip install --user -r requirements-dev.txt');
   process.exit(1);
 }
 

@@ -46,6 +46,7 @@ try {
 // ---------------------------------------------------------------------------
 
 function prepare({ version, notes, out, sourceRepos }) {
+  preflight({ publish: false });
   refuseInvalidVersion(version);
   requireCleanTree();
   const branch = git(root, ['symbolic-ref', '--quiet', '--short', 'HEAD'], { allowFailure: true })?.trim();
@@ -168,6 +169,7 @@ function prepare({ version, notes, out, sourceRepos }) {
 }
 
 function publish({ version, dryRun, out, sourceRepos }) {
+  preflight({ publish: !dryRun });
   refuseInvalidVersion(version);
   requireCleanTree();
   const head = git(root, ['rev-parse', 'HEAD']).trim();
@@ -249,6 +251,32 @@ function publish({ version, dryRun, out, sourceRepos }) {
 }
 
 // ---------------------------------------------------------------------------
+
+/**
+ * Every tool the command and its gate need, checked before anything is read or written, so a
+ * missing one stops the run at the start with the line that installs it, not partway through.
+ */
+function preflight({ publish: publishing }) {
+  const missing = [];
+  const probe = (command, args) => {
+    const result = spawnSync(command, args, { encoding: 'utf8' });
+    return result.status === 0 ? `${result.stdout}${result.stderr}`.trim() : null;
+  };
+  if (Number(process.versions.node.split('.')[0]) < 22) missing.push(`Node.js 22 or newer (this is ${process.version}): https://nodejs.org/`);
+  if (!probe('git', ['--version'])) missing.push('git: https://git-scm.com/downloads');
+  try {
+    npmCommand();
+  } catch {
+    missing.push('npm beside this Node.js: reinstall Node.js from https://nodejs.org/');
+  }
+  const python = ['python3', 'python'].find((candidate) => probe(candidate, ['-c', 'import sys; assert sys.version_info >= (3, 9)']) !== null);
+  if (!python) missing.push('Python 3.9 or newer on PATH as python3 or python: https://www.python.org/downloads/');
+  else if (probe(python, ['-c', 'import yaml']) === null) missing.push(`PyYAML: ${python} -m pip install --user -r requirements-dev.txt`);
+  const tar = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+  if (!probe(tar, ['--version'])) missing.push('tar (bsdtar or GNU tar) on PATH');
+  if (publishing && !probe('gh', ['--version'])) missing.push('gh, the GitHub CLI: https://cli.github.com/');
+  if (missing.length) throw new Error(`Missing before the release can start:\n${missing.map((item) => `  - ${item}`).join('\n')}`);
+}
 
 function refuseInvalidVersion(version) {
   const parsed = parseVersion(version);
