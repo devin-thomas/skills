@@ -1,6 +1,6 @@
 ---
 name: branded-sign-in
-description: Use when creating or editing authentication interfaces for account-based websites, apps and services, including authorization screens where an app or agent asks for access to the account (OAuth consent, connector authorization, device authorization, account linking), or reviewing provider/method buttons and logo rendering. Do not use for backend-only authentication work or public pages without account controls.
+description: Use when creating or editing authentication for account-based websites, apps and services, including sign-in and registration screens, how an account's sign-in methods link (provider linking, same-email sign-ins, unlinking the last method), and authorization screens where an app or agent asks for access to the account (OAuth consent, connector authorization, device authorization), or reviewing provider/method buttons and logo rendering. Do not use for token or session internals that leave sign-in methods unchanged, or for public pages without account controls.
 ---
 
 # Branded Sign-In
@@ -13,6 +13,7 @@ Treat authentication as part of the product's designed experience. Within an aut
 - Give each configured identity provider its recognizable official mark, using current approved artwork, colors, background, spacing and label treatment. Consult its authoritative brand guidance when choosing assets. Approved monochrome variants can be correct; applying the app accent to every provider is not. Distinguish an identity provider from its individual email or other services.
 - Give email, passkey and other methods appropriate icons alongside clear labels. Decorative icons must not duplicate the accessible name; controls still need a readable, accurate name.
 - When an app or agent asks for access to the user's account (OAuth consent, MCP connector authorization, "Allow X to use Y", device authorization, account linking, or a sign-in holding such a pending request), the requesting client is a second brand on the screen. Read [authorization screens](references/authorization-screens.md) before building or reviewing it: it covers the client's official name and artwork, the neutral treatment for unknown clients, where artwork comes from, and the checks.
+- When an account can have more than one sign-in method, read [account linking](references/account-linking.md) before building or reviewing sign-in, the account page or the auth configuration: email matches never merge accounts, other methods link from a signed-in session, the last method can't be removed, email links never enroll, and a provider sign-in that would create a new empty account says so instead.
 - Include branding on sign-in, registration, confirmation, recovery and linking surfaces that are in scope. Carry it through loading, disabled, error and success states without replacing icons or losing focus. Show only configured, available methods and preserve the current enrollment and permission rules.
 
 Complete when the approved identity, configured methods and artwork sources are identified. This prevents polished controls from implying an unavailable sign-in option.
@@ -40,6 +41,7 @@ Use synthetic fixtures for presentation checks. Separate visual acceptance from 
 Completion checklist:
 - [ ] In-scope auth surfaces and operational states carry the approved identity and method artwork.
 - [ ] Authorization screens show the requesting client's official name and artwork (or the labeled neutral treatment), the product, the signed-in account and the access in plain words, with each asset's source and usage rules recorded.
+- [ ] Accounts with several sign-in methods meet the account-linking checklist, with a test for each line.
 - [ ] Computed logo geometry and clipping ancestors preserve the original asset.
 - [ ] Desktop/mobile and keyboard checks are recorded; gaps are explicit.
 - [ ] Authentication behavior and security boundaries are preserved.
