@@ -50,7 +50,7 @@ Every useful rule from the 82 Geist page notes, paraphrased and merged where sev
 - Trim leading and trailing whitespace before submit. (GEIST-input-5)
 - Escape clears a search input. (GEIST-input-6)
 - Helper text is a sibling referenced by `aria-describedby`. (GEIST-input-7)
-- A labelled input is not wrapped in a tooltip trigger; put the hint on a sibling icon button so the label is still announced. (GEIST-input-8, GEIST-select-4)
+- A labeled input is not wrapped in a tooltip trigger; put the hint on a sibling icon button so the label is still announced. (GEIST-input-8, GEIST-select-4)
 - The field stays focusable while saving unless typing is impossible. (GEIST-input-9)
 - Search inputs name their scope in the placeholder; do not embed a search input in an unrelated form.
 
@@ -358,10 +358,10 @@ Every useful rule from the 82 Geist page notes, paraphrased and merged where sev
 - Left and Right move focus; Enter and Space activate. (GEIST-tabs-4)
 - A tablist without a heading has an `aria-label`; the focus ring stays visible. (GEIST-tabs-5)
 - Switching is instant; disable a tab only for permission or emptiness, with a tooltip.
-- Breadcrumbs: an ordered list in a labelled nav; the current page has `aria-current="page"`; disabled crumbs are skipped and `aria-disabled`. (GEIST-breadcrumbs-1 to 3)
+- Breadcrumbs: an ordered list in a labeled nav; the current page has `aria-current="page"`; disabled crumbs are skipped and `aria-disabled`. (GEIST-breadcrumbs-1 to 3)
 
 ### Pagination, load more, show more
-- Pagination links are labelled "Go to {direction} page: {title}"; the missing direction is omitted, not disabled; titles carry no arrows, "Go to" or "Page N of M" and do not wrap. (GEIST-pagination-1 to 4)
+- Pagination links are labeled "Go to {direction} page: {title}"; the missing direction is omitted, not disabled; titles carry no arrows, "Go to" or "Page N of M" and do not wrap. (GEIST-pagination-1 to 4)
 - Load more is full width; while fetching it shows a loading label and cannot fire a second request. (GEIST-load-more-button-1, -2)
 - Show more: a button with `aria-expanded` and `aria-controls`; 5 to 10 rows visible when collapsed; the label includes the hidden count; focus moves to the first new row; hidden rows stay in the DOM for short lists. (GEIST-show-more-1 to 5)
 

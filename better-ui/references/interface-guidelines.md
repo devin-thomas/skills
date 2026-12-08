@@ -45,7 +45,7 @@
 | [Confirm destructive actions](https://vercel.com/design/guidelines#confirm-destructive-actions) | confirm or Undo | manual |
 | [Touch details](https://vercel.com/design/guidelines#prevent-double-tap-zoom-on-controls) | `touch-action: manipulation`, tap highlight set | manual |
 | [Forgiving interactions](https://vercel.com/design/guidelines#design-forgiving-interactions), [no dead zones](https://vercel.com/design/guidelines#no-dead-zones) | generous targets; what looks interactive is | manual |
-| [Tooltip timing](https://vercel.com/design/guidelines#tooltip-timing) | first tooltip waits, neighbours open at once | manual |
+| [Tooltip timing](https://vercel.com/design/guidelines#tooltip-timing) | first tooltip waits, neighbors open at once | manual |
 | [Overscroll behavior](https://vercel.com/design/guidelines#overscroll-behavior), [desktop rubber-banding](https://vercel.com/design/guidelines#desktop-rubber-banding) | `contain` in dialogs and drawers; `none` on `<html>` only for fine pointers | script (dialogs) |
 | [Autofocus for speed](https://vercel.com/design/guidelines#autofocus-for-speed) | single primary input on desktop is focused | manual |
 | [Clean drag](https://vercel.com/design/guidelines#clean-drag-interactions), [gestures have alternatives](https://vercel.com/design/guidelines#gestures-have-alternatives) | no selection while dragging; every gesture has a click and key path | manual |
@@ -83,7 +83,7 @@
 | Rule | In short | Check |
 | --- | --- | --- |
 | [Enter submits](https://vercel.com/design/guidelines#enter-submits), [textarea behavior](https://vercel.com/design/guidelines#textarea-behavior) | Enter submits a single field; Ctrl/⌘+Enter in a textarea | manual |
-| [Labels everywhere](https://vercel.com/design/guidelines#labels-everywhere), [label activation](https://vercel.com/design/guidelines#label-activation), [no dead zones on controls](https://vercel.com/design/guidelines#no-dead-zones-on-controls) | every control labelled; label and control share one target | script (labels) |
+| [Labels everywhere](https://vercel.com/design/guidelines#labels-everywhere), [label activation](https://vercel.com/design/guidelines#label-activation), [no dead zones on controls](https://vercel.com/design/guidelines#no-dead-zones-on-controls) | every control labeled; label and control share one target | script (labels) |
 | [Submission rule](https://vercel.com/design/guidelines#submission-rule), [don't pre-disable submit](https://vercel.com/design/guidelines#dont-pre-disable-submit) | enabled until submitting, then disabled with a spinner and an idempotency key | script (pre-disabled submit) |
 | [Don't block typing](https://vercel.com/design/guidelines#dont-block-typing), [error placement](https://vercel.com/design/guidelines#error-placement), [text replacements](https://vercel.com/design/guidelines#text-replacements-expansions) | accept input and explain; errors beside fields, focus the first; trim | manual |
 | [Autocomplete and names](https://vercel.com/design/guidelines#autocomplete-names), [spellcheck selectively](https://vercel.com/design/guidelines#spellcheck-selectively), [correct types and input modes](https://vercel.com/design/guidelines#correct-types-input-modes) | `autocomplete`, `spellcheck=false` on e-mail and codes, right `type` | script (by field name) |
@@ -109,7 +109,7 @@
 From Linear's practice: the person who built a screen cannot see most of its flaws, small flaws add up to how a product feels, and the habit is what keeps them from shipping.
 
 1. **Fresh eyes.** The pass is done by someone who did not build the screen: a separate agent given the URL and screenshots only (desktop-app calls this the independent critic), or the owner. The builder fixes; the fresh eye finds.
-2. **Hunt papercuts, not bugs.** Imperfections that make the product feel worse though nothing is broken: two neighbouring buttons of different heights, one hover that snaps while its siblings fade, a field that changes height when a line is added, a menu cut at the window edge. Compare like with like: the same kind of element should look and behave the same everywhere.
+2. **Hunt papercuts, not bugs.** Imperfections that make the product feel worse though nothing is broken: two neighboring buttons of different heights, one hover that snaps while its siblings fade, a field that changes height when a line is added, a menu cut at the window edge. Compare like with like: the same kind of element should look and behave the same everywhere.
 3. **Pick a theme per pass** when the screen is large: settings, keyboard paths, accessibility, the narrowest width, the error states.
 4. **Small fixes only.** Most take under 30 minutes; none over an hour. Anything bigger becomes a ticket.
 5. **Keep a log.** Each papercut gets one line (what, where, before and after screenshot) in the project's papercut log or an issue with a `quality` label.

@@ -43,7 +43,7 @@
     {
       "key": "content-app",
       "path": "references/content-app.md",
-      "gitBlobSha": "7802cc615812d6f7649fc1ab403b3ea65604954d",
+      "gitBlobSha": "bfe4004ec2ba73200e78792b5e9b758a3f789ddb",
       "required": "stage",
       "stages": [
         "content-app",
@@ -53,7 +53,7 @@
     {
       "key": "premium-bar",
       "path": "references/premium-bar.md",
-      "gitBlobSha": "b7e5f69f3cccbd2dc5f81682ebb52704ad625792",
+      "gitBlobSha": "53f0d13f21ac25dd80be04d4352b283efb4b3bfe",
       "required": "stage",
       "stages": [
         "content-app",
@@ -63,7 +63,7 @@
     {
       "key": "measurement",
       "path": "references/measurement.md",
-      "gitBlobSha": "d3265a99534abc610790ad95f73e641683a12dca",
+      "gitBlobSha": "a4437f425b3d1f48e73a833ef794a493248a6fb2",
       "required": "stage",
       "stages": [
         "content-app",
@@ -83,7 +83,7 @@
     {
       "key": "packaging",
       "path": "references/packaging.md",
-      "gitBlobSha": "f326b4a2f3295a35ba048367996ab235961b5a01",
+      "gitBlobSha": "c6d57a1dc1567709d918a22c187addc875a8a272",
       "required": "stage",
       "stages": [
         "content-app",
@@ -93,7 +93,7 @@
     {
       "key": "three-systems-readme",
       "path": "starters/web-three-systems/README.md",
-      "gitBlobSha": "1772986b80ec0f6edacb675f371b04df63a99757",
+      "gitBlobSha": "3fbe95471bde0eb2580dcd59db6e705572bd8d85",
       "required": "stage",
       "stages": [
         "content-app",
@@ -103,7 +103,7 @@
     {
       "key": "windows-web-readme",
       "path": "starters/windows-web/README.md",
-      "gitBlobSha": "23f18dd733bc01d5622eb676d5f1653aaa655052",
+      "gitBlobSha": "5a737a2be925359f591222472684f1c049877aa3",
       "required": "stage",
       "stages": [
         "windows-content"
@@ -142,7 +142,7 @@
     {
       "key": "release-evidence",
       "path": "references/release-evidence.md",
-      "gitBlobSha": "e07766424bf8b8f6239437e9e0f99faf3c5b41b9",
+      "gitBlobSha": "647b351f5779a5e5d5dabe104f435fcca462d036",
       "required": "optional"
     }
   ],

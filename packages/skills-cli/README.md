@@ -23,18 +23,18 @@ node bin/uppercut-skills.js doctor --host codex --project /path/to/project
 Run the public npm package:
 
 ```sh
-npx @uppercut-labs/skills@2.0.0 list
-npx @uppercut-labs/skills@2.0.0 add execute-task-cycles --host codex --project /path/to/project
-npx @uppercut-labs/skills@2.0.0 doctor --host codex --project /path/to/project
+npx @uppercut-labs/skills@2.1.0 list
+npx @uppercut-labs/skills@2.1.0 add execute-task-cycles --host codex --project /path/to/project
+npx @uppercut-labs/skills@2.1.0 doctor --host codex --project /path/to/project
 ```
 
 If registry publication is unavailable, use the pinned GitHub release tarball and its adjacent checksum instead:
 
 ```sh
-curl -fL -o uppercut-labs-skills-2.0.0.tgz https://github.com/devin-thomas/skills/releases/download/v2.0.0/uppercut-labs-skills-2.0.0.tgz
-curl -fL -o uppercut-labs-skills-2.0.0.tgz.sha256 https://github.com/devin-thomas/skills/releases/download/v2.0.0/uppercut-labs-skills-2.0.0.tgz.sha256
-shasum -a 256 -c uppercut-labs-skills-2.0.0.tgz.sha256
-npm exec --yes --package=./uppercut-labs-skills-2.0.0.tgz -- uppercut-skills add quick-build --host codex --project /path/to/project
+curl -fL -o uppercut-labs-skills-2.1.0.tgz https://github.com/devin-thomas/skills/releases/download/v2.1.0/uppercut-labs-skills-2.1.0.tgz
+curl -fL -o uppercut-labs-skills-2.1.0.tgz.sha256 https://github.com/devin-thomas/skills/releases/download/v2.1.0/uppercut-labs-skills-2.1.0.tgz.sha256
+shasum -a 256 -c uppercut-labs-skills-2.1.0.tgz.sha256
+npm exec --yes --package=./uppercut-labs-skills-2.1.0.tgz -- uppercut-skills add quick-build --host codex --project /path/to/project
 ```
 
 On Linux, replace `shasum -a 256 -c` with `sha256sum -c`. The checksum must verify before running the archive.
@@ -45,7 +45,7 @@ On Linux, replace `shasum -a 256 -c` with `sha256sum -c`. The checksum must veri
 
 Two different things carry versions:
 
-- **Installer version**: the npm package version, such as `@uppercut-labs/skills@2.0.0`. It fixes the CLI code and the skill snapshot compiled into it. `npx @uppercut-labs/skills@latest` means the newest installer on npm.
+- **Installer version**: the npm package version, such as `@uppercut-labs/skills@2.1.0`. It fixes the CLI code and the skill snapshot compiled into it. `npx @uppercut-labs/skills@latest` means the newest installer on npm.
 - **Skill content**: every skill installs from the snapshot bundled in the installer you run. It needs no network after the package is installed and never refreshes itself from GitHub. A newer snapshot arrives only with a newer installer, so `npx @uppercut-labs/skills@latest update` is how an install gets the newest skills.
 
 The 2.x installers have no GitHub content channel. `--latest` and `--channel github` exit with status 2 and print one line saying the option was removed, that each installer version carries its own pinned catalog, and that `npx @uppercut-labs/skills@latest update` gets the newest skills. `--channel bundled` is still accepted and changes nothing. `update` reads an install receipt that names the GitHub channel as bundled and rewrites it on the roots it refreshes.
@@ -75,7 +75,7 @@ The package declares one npm `postinstall` script. It exists only to fill a fres
 - **Global installs check the machine first.** Even with `npm install -g`, it continues only on Linux, as a non-root user whose home is `/home/box`, where `/home/box/agent-data/workflows` already exists, resolves inside that home, is a real directory, and belongs to the running user. The Bot reports that `agent-data` is a symlink, so the installer resolves the physical directory before writing. On any other computer it writes nothing.
 - **Existing managed installs are preserved.** If the Bot library already has managed skills, postinstall changes nothing and prints the explicit `update --host grokbot --global` command.
 - **Conflicts are skipped, not overwritten.** On a fresh library, a pre-existing folder is adopted only if its complete file set matches the bundle byte for byte. Differing, extra, or unsafe folders and the skills depending on them are skipped and named; the rest install in one transaction.
-- **Scripts must be allowed.** npm 11 blocks package scripts unless allowed, for example `npm install -g @uppercut-labs/skills@2.0.0 --allow-scripts=@uppercut-labs/skills` on the Bot computer. Where scripts stay blocked, run `uppercut-skills add <id> --host grokbot --global` there instead; explicit `add` refuses conflicts rather than skipping them.
+- **Scripts must be allowed.** npm 11 blocks package scripts unless allowed, for example `npm install -g @uppercut-labs/skills@2.1.0 --allow-scripts=@uppercut-labs/skills` on the Bot computer. Where scripts stay blocked, run `uppercut-skills add <id> --host grokbot --global` there instead; explicit `add` refuses conflicts rather than skipping them.
 
 A successful npm install alone does not prove the skills were copied. Check with `uppercut-skills doctor --host grokbot --global --json`. The user's Bot invoked `starter-pack` from an installed account library once; that report is the only Bot account-library acceptance on record.
 

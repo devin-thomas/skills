@@ -119,7 +119,7 @@ def installed_matches(deps: set[str], task: dict) -> list[str]:
     return hits
 
 
-# Any of these gives a project its behaviour and accessibility foundation for everyday controls.
+# Any of these gives a project its behavior and accessibility foundation for everyday controls.
 FOUNDATION_PACKAGES = {"radix-ui", "@base-ui/react", "@base-ui-components/react", "react-aria-components",
                        "@headlessui/react", "@headlessui/vue", "bits-ui", "@kobalte/core", "reka-ui"}
 FOUNDATION_PREFIXES = ("@radix-ui/react-", "@ark-ui/", "@react-aria/", "@angular/cdk", "@melt-ui/")

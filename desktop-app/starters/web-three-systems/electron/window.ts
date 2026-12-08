@@ -1,5 +1,5 @@
 // The main window, the same recipe on every system: created hidden in the
-// theme's colour, revealed once the page has painted, the system's own window
+// theme's color, revealed once the page has painted, the system's own window
 // buttons kept over a page-drawn title bar, size and position remembered.
 // What differs per system comes from platform.ts.
 import fs from 'node:fs';
@@ -272,7 +272,7 @@ export function create({ config, origin, colours, preload, saved, save, inactive
   win.on('leave-full-screen', () => record.fullScreen.push(['leave', Date.now() - createdAt]));
 
   // The page sets its theme from the address before its first paint, so it always matches
-  // the colour the window was created with (index.html).
+  // the color the window was created with (index.html).
   void win.loadURL(`${origin}/index.html#theme=${theme}`);
   return win;
 }
@@ -283,7 +283,7 @@ export function applyTheme(win: BrowserWindow | null, theme: unknown, { config, 
   if (chosen) chosen.theme = theme; // a reload after a renderer crash opens in this theme
   nativeTheme.themeSource = theme;
   win.setBackgroundColor(colours.chrome[theme]);
-  // The traffic lights on macOS colour themselves; elsewhere the glyph colour is ours.
+  // The traffic lights on macOS color themselves; elsewhere the glyph color is ours.
   if (platform.facts(app).overlayColours) win.setTitleBarOverlay({ color: '#00000000', symbolColor: colours.symbol[theme], height: platform.barHeight(config) });
 }
 
@@ -350,7 +350,7 @@ export interface WindowDescription {
   windowButtonPosition?: Point | null;
   mediaSourceId?: string;
   display?: { id: number; scaleFactor: number; hz: number; workArea: Rectangle; primary: boolean };
-  /** The colour the system paints the window with around and before the page, as the window reports it now. */
+  /** The color the system paints the window with around and before the page, as the window reports it now. */
   backgroundColor?: string;
   /** What the app told the system's own parts (menus, scrollbars, frame) to follow. */
   nativeTheme?: { themeSource: string };

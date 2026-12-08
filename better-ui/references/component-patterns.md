@@ -1,9 +1,9 @@
 # Component patterns
 
-**Job:** pick the right component for each need, build it so it behaves the way people expect, and prove the mechanical parts with a script. The reference is Geist, Vercel's design system (https://vercel.com/geist, read 2026-11-19, 82 pages). It is a source for structure and behaviour only.
+**Job:** pick the right component for each need, build it so it behaves the way people expect, and prove the mechanical parts with a script. The reference is Geist, Vercel's design system (https://vercel.com/geist, read 2026-11-19, 82 pages). It is a source for structure and behavior only.
 
 **Sources and limits.**
-- Take: which component fits which job, thresholds, focus and key behaviour, ARIA, state handling, copy patterns, and the shape of its colour, type and elevation systems.
+- Take: which component fits which job, thresholds, focus and key behavior, ARIA, state handling, copy patterns, and the shape of its color, type and elevation systems.
 - Do not take: Vercel's colors, logos, brand names, typeface choice or look, and no "Vercel-style" page. The brand terms forbid using the marks in other products. Apply the project's own tokens and brand (the desktop-app starter has its own tokens).
 - Copy follows the project's rules, not Geist's house style. Geist writes Title Case labels; do not impose it. No slogan headings, no eyebrow labels, no "X, not Y" taglines, plain names for headings (`no-useless-copy`).
 - The full per-component contracts (every rule, grouped by family, with `GEIST-` ids) are in [component-contracts.md](component-contracts.md); the foundations in [component-foundations.md](component-foundations.md).
@@ -102,7 +102,7 @@ Geist names differ from common usage: its **Switch** is a segmented control of 2
 Short contracts for the components people build most; each line is checkable. The rest are in [component-contracts.md](component-contracts.md).
 
 - **Button.** A real `<button>` for actions, a link for navigation. Icon-only buttons have an `aria-label` naming action and target ("Copy deployment URL"); a button with visible text keeps that text as its name. Loading keeps focus and sets `aria-busy`. A disabled button has a tooltip saying why. Label is verb + noun, never "Submit", "OK" or "Confirm".
-- **Input and textarea.** Visible label tied by `for`/`id`. Placeholder is an example value, not an instruction. Helper text is a sibling wired by `aria-describedby`; validation runs on blur, names the field and constraint, ends with a period, no "please". Trim on submit so whitespace cannot pass required. Stays focusable while saving. A labelled field is never wrapped in a tooltip. Escape clears a search field.
+- **Input and textarea.** Visible label tied by `for`/`id`. Placeholder is an example value, not an instruction. Helper text is a sibling wired by `aria-describedby`; validation runs on blur, names the field and constraint, ends with a period, no "please". Trim on submit so whitespace cannot pass required. Stays focusable while saving. A labeled field is never wrapped in a tooltip. Escape clears a search field.
 - **Select and combobox.** Label always visible. Select under about 10 options. Combobox: arrows move the active option (`aria-activedescendant`), Enter does not submit the form while open, async results keep the list mounted with a loading row, empty text echoes the query, focus stays inside the popover in a modal.
 - **Checkbox, radio, toggle, switch (segmented).** Groups sit in a fieldset with a legend. Radio: arrows move and skip disabled, Tab leaves. Checkbox row select: `aria-label` "Select {name}". Required acknowledgment validates on submit. Toggle has an accessible name and persists immediately with a toast; its description explains the on state only. Segmented control: shared `name`, exactly one checked, width does not change on selection. Disabled options say why.
 - **Tabs.** At most 7 on desktop, 4 on a phone, extras in a menu. Left and Right move focus, Enter or Space activates. Active tab is in the URL and survives reload. No counts in the title (use a badge, hidden at zero). A tablist with no heading nearby has `aria-label`.
@@ -124,7 +124,7 @@ Short contracts for the components people build most; each line is checkable. Th
 
 Build these in the project's own tokens; the numbers are Geist's, the colors are not. Detail in [component-foundations.md](component-foundations.md).
 
-- **Colour scale.** Per hue, 10 steps with fixed roles: 1 to 3 component fills (rest, hover, active), 4 to 6 borders (rest, hover, active), 7 to 8 strong fills (rest, hover), 9 secondary text and icons, 10 primary text and icons. Two backgrounds: the default surface and a rarely used secondary. Gray is the default for text, fills, borders and dividers; translucent grays only where the background must show through (overlays, shadows). Hover and active move up one step in the same group. Draw a border once; do not stack two translucent borders on a shared edge. Shadows are translucent.
+- **Color scale.** Per hue, 10 steps with fixed roles: 1 to 3 component fills (rest, hover, active), 4 to 6 borders (rest, hover, active), 7 to 8 strong fills (rest, hover), 9 secondary text and icons, 10 primary text and icons. Two backgrounds: the default surface and a rarely used secondary. Gray is the default for text, fills, borders and dividers; translucent grays only where the background must show through (overlays, shadows). Hover and active move up one step in the same group. Draw a border once; do not stack two translucent borders on a shared edge. Shadows are translucent.
 - **Type ladder.** A closed set of sizes: 72, 64, 56, 48, 40, 32, 24, 20, 18, 16, 14, 13, 12 px, grouped as heading, label (one line), copy (multi-line, taller line height) and button. Body is 14, secondary 13, button 14 (12 only inside an input), inline code 13 mono, uppercase 12 only for tertiary text in dense views. Tabular figures wherever digits line up.
 - **Elevation.** Eight named levels instead of ad hoc shadows: four on the page (base, small, medium, large, radius 6, 6, 12, 12) and four above it (tooltip 6, menu 12, modal 12, full screen 16). One level per element; only tooltips get a pointer stem. Check both themes.
 - **Grid.** Visible-guide layouts set rows and columns at three breakpoints, mark guides decorative, keep guide contrast at 3:1 or more, never nest, and use a plain CSS grid when no guides show.
@@ -177,7 +177,7 @@ Build these in the project's own tokens; the numbers are Geist's, the colors are
 | Menu keys and flip | Arrow, Home, End, Escape, outside click, flip at edges | manual | menu-1 to 3, context-menu-6 |
 | Disabled controls explain themselves | Tooltip or helper text names the reason | manual | button-6, checkbox-6, radio-5 |
 | Tab and URL state | Active tab and filters survive reload | manual | tabs-2, filter-params-1 |
-| Gate behaviour | Primary stays disabled until exact match; Enter does nothing early | manual | destructive-action-modal-1, 7 |
+| Gate behavior | Primary stays disabled until exact match; Enter does nothing early | manual | destructive-action-modal-1, 7 |
 | Copy review | Verb + noun, toast mirrors button, errors name the next step | manual | button-7, toast-4, error-4 |
 | Thresholds | Undo toast 5 to 10 s, tooltip about 150 ms, tabs 4 on phone | manual | toast-2, tooltip-1, tabs-1 |
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "starter-pack",
-  "skillBlobSha": "8bace8746dff07eb22e0f7c5efcbd5997e682ba1",
+  "skillBlobSha": "14fe27784b072eae1e554ffaf38f7865d7feb605",
   "auditComplete": true,
   "resources": [
     {
       "key": "requirements",
       "path": "workbench-steps.json",
-      "gitBlobSha": "4a51aeaade5591a40abb70f726361633991ee296",
+      "gitBlobSha": "dbbd27685fa05ffc2c9731004c8e271e4cef2acc",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "content"
@@ -15,7 +15,7 @@
     {
       "key": "progress",
       "path": "progress/README.md",
-      "gitBlobSha": "99b7b24e361cd5f4c273bddce5d7ae218553eb1f",
+      "gitBlobSha": "a6d8d1f403f29e4ce4b5caa37a006c5975314500",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/artifacts"
@@ -47,7 +47,7 @@
     {
       "key": "workbench",
       "path": "progress-workbench/README.md",
-      "gitBlobSha": "1dd4f04e0ed01dadbc33c925c25f72c733fcbd1d",
+      "gitBlobSha": "072cf63305b8ecb307076e99dd9c575965ab5146",
       "required": "optional",
       "repository": "devin-thomas/starter-pack",
       "root": "public/artifacts"
@@ -63,7 +63,7 @@
     {
       "key": "phase-1",
       "path": "1.md",
-      "gitBlobSha": "61415f738bb852b0942dd105b8ddd5f35e942520",
+      "gitBlobSha": "5805ac140972c4e6f9da7ab4f3ca5a41020479d3",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/phases"
@@ -71,7 +71,7 @@
     {
       "key": "phase-2",
       "path": "2.md",
-      "gitBlobSha": "5380aae8a8e6c8dcd8983c85f9a7d6921adad9f2",
+      "gitBlobSha": "d7830cfee34c8471777cecdc1e4f65e7352e5eb4",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/phases"
@@ -79,7 +79,7 @@
     {
       "key": "phase-2-planning",
       "path": "phase-2-planning.md",
-      "gitBlobSha": "340112c67e5dcbad0dfd1428a0d6b08a05daa7b5",
+      "gitBlobSha": "770bd7d71473a4ed32be275e26b9299f6962bcdf",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/lessons"
@@ -87,7 +87,7 @@
     {
       "key": "phase-3",
       "path": "3.md",
-      "gitBlobSha": "ee5f4d9bdb1c254d0a7c01263598993d79f07787",
+      "gitBlobSha": "cb79da380b985f6c4c852c2633c34ddb6a3b37e3",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/phases"
@@ -95,7 +95,7 @@
     {
       "key": "private-workbench",
       "path": "private-workbench.md",
-      "gitBlobSha": "32a90d4b208a3a816e439e610406373a1acac6a0",
+      "gitBlobSha": "f713391f631eb1e0cd67b6531d394a0a651e45e1",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
@@ -103,7 +103,7 @@
     {
       "key": "workbench-publishing",
       "path": "workbench-publishing.md",
-      "gitBlobSha": "1bb5f1babfc155ace143334fcaafb7f315e9da05",
+      "gitBlobSha": "5a7be03074adf1e2d8dd8eba23892e41f0e1642b",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup",

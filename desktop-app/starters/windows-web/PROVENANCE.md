@@ -39,7 +39,7 @@ Counts: 9 constants, 20 defaults, 7 parameters, 13 lessons, 13 one-offs left beh
 
 1. Electron as the shell. Reason: same screen measured 119.9 fps displayed, 343 MB idle and 540 ms start against Tauri's 437 MB and 663 ms, with native caption buttons for free.
 2. React 19 with the React Compiler, TypeScript, Tailwind v4, Base UI, TanStack Virtual, lucide, Inter, at pinned versions. Reason: what four of five reference apps and the component ecosystem use.
-3. Window created hidden with the theme colour, shown at first paint, 3 s fallback.
+3. Window created hidden with the theme color, shown at first paint, 3 s fallback.
 4. `titleBarOverlay` with native caption buttons at 36 px.
 5. `app://` scheme with `connect-src 'none'`.
 6. Single instance; a second launch carries diagnostics, capture, About and quit requests.
@@ -76,13 +76,13 @@ Counts: 9 constants, 20 defaults, 7 parameters, 13 lessons, 13 one-offs left beh
 12. Time went into locating a conversation thread when the spec was what mattered ("The thread isn't important. You just need to find the build pack where it's described."). Check: step 1 starts from the written spec or build pack.
 13. This repository's `.gitignore` ignores `tokens.json`, which would have dropped the token source silently. Check: the file is `tokens/design-tokens.json`.
 
-**One-offs** (13, left in the subject): the six sender domains and their accounts; the recipients rail, which the owner kept ("I want to keep the recipients rail for now"); recipient search scoring; attachments and drag and drop; account colours; the composer and result-sheet components; the profile dry-run script; the live send-path test; the fixture adapter and its forced outcomes; the Tauri shell; the review page; the ideas-repository lane; the replaced WPF proposal.
+**One-offs** (13, left in the subject): the six sender domains and their accounts; the recipients rail, which the owner kept ("I want to keep the recipients rail for now"); recipient search scoring; attachments and drag and drop; account colors; the composer and result-sheet components; the profile dry-run script; the live send-path test; the fixture adapter and its forced outcomes; the Tauri shell; the review page; the ideas-repository lane; the replaced WPF proposal.
 
 ## Cold start
 
 Instance: a Melee Replay browser for Windows. Method: a paper walk by the extracting agent holding only the skill and this starter. No fresh agent ran it, because this run was told to start none; treat the result as optimistic until one does.
 
-- **Open decisions without the factory: 28.** Framework, shell, primitives, tokens, window chrome, launch flash, process model, how to call the core, bridge surface, crash safety, list virtualization, keyboard model, motion rules, the acceptance bar, displayed-frame method, typing-latency method, memory budget and method, packager, install location, the AppData redirect, inspecting the installed app without focus, who critiques, accessibility tooling, language rule, theming, single-instance behaviour, pinned versions, and who gives the verdict.
+- **Open decisions without the factory: 28.** Framework, shell, primitives, tokens, window chrome, launch flash, process model, how to call the core, bridge surface, crash safety, list virtualization, keyboard model, motion rules, the acceptance bar, displayed-frame method, typing-latency method, memory budget and method, packager, install location, the AppData redirect, inspecting the installed app without focus, who critiques, accessibility tooling, language rule, theming, single-instance behavior, pinned versions, and who gives the verdict.
 - **Open decisions with it: 7**, all on the parameter list. None outside it after two repairs made during the walk: the working-set question was added to the parameter list, and bundling a core inside the package was added to the reference as an unproven note.
 - **Files still written from nothing:** the app's screens; the calls to its core with stand-in tests; a folder picker in the bridge; packaging a bundled core; fixtures for each error state.
 

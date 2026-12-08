@@ -44,10 +44,10 @@ Counts: 10 constants, 35 defaults, 10 parameters, 31 lessons, 16 one-offs left b
 
 1. Electron as the shell (2): measured against Tauri in build 1; build 2 needed one engine on three systems.
 2. React 19, TypeScript, Tailwind v4, Base UI, TanStack Virtual, lucide, Inter at pinned versions (2).
-3. Window created hidden in the theme's colour and shown at first paint, 3 s fallback; on Linux also at the end of the page load (2 on Windows, 1 elsewhere).
+3. Window created hidden in the theme's color and shown at first paint, 3 s fallback; on Linux also at the end of the page load (2 on Windows, 1 elsewhere).
 4. The title bar overlay on all three systems at 36 px (2 on Windows, 1 elsewhere).
 5. The page's title bar laid out inside `env(titlebar-area-*)` (1).
-6. Traffic lights at the system's position or centred by formula (1).
+6. Traffic lights at the system's position or centered by formula (1).
 7. One platform module; the page told the system at bootstrap (1).
 8. A menu bar on macOS only; the shell's own keys on Linux (1).
 9. Closing and quitting as each system expects (1).
@@ -86,7 +86,7 @@ Counts: 10 constants, 35 defaults, 10 parameters, 31 lessons, 16 one-offs left b
 2. An ad-hoc signed app with the hardened runtime verified and then died at launch. Check: `scripts/package.mjs` fails without `disable-library-validation`.
 3. `setTitleBarOverlay` is undefined on macOS; calling it threw and showed a modal error. Check: the `overlayColours` fact in `platform.cjs`.
 4. `frame: false` was assumed necessary on Linux. Check: the container's frameless variant; the recipe leaves `frame` alone.
-5. An overlay height alone did not centre the traffic lights. Check: `trafficLights()` and the shell check.
+5. An overlay height alone did not center the traffic lights. Check: `trafficLights()` and the shell check.
 6. Electron picks Wayland only when the session type says so, and a switch appended in app code is too late. Check: `startAgainOnWayland()` and the container's no-session-type variant.
 7. A child's last progress block described the wrong output. Check: the tool floors its counter by bytes and reads the length from the file (`tool-contract.md`, rule 5).
 8. A relative app path started the wrong program and took focus. Check: `scripts/lib/launch.mjs` resolves the binary absolutely; the shell check fails a script that starts Electron itself.
@@ -126,7 +126,7 @@ Instance: a desktop front end for a command-line mod and patch manager, on Windo
 
 ## Trust checks (2026-11-21)
 
-Premium-bar rules 104 to 111 were first built into the earlier JavaScript version of this starter on 2026-11-19 (crash recovery, window restoration, the security boundary, fuses, forced colours, colour tokens and visual baselines) and proven in a TypeScript app made from the starter. They are ported here as strict TypeScript: `electron/bounds.ts`, `electron/boundary.ts`, `qa/crash-test.ts`, `qa/visual.ts`, `scripts/fuses-check.ts` and `scripts/lib/fuses.ts` come from that app with the app's own screens taken out; the crash handling in `electron/window.ts`, rule 10 of `measure/shell-check.ts`, the `forced` and `tokens` gates of `qa/audit.ts`, the screenshot changes in `qa/shots.ts` and `scripts/package.ts` follow the same changes in the earlier version. `qa/planted-breaks.ts` is new. One bug in the app's copy was fixed on the way: its asar tamper probe changed a byte to the value it already had, so it could never fail.
+Premium-bar rules 104 to 111 were first built into the earlier JavaScript version of this starter on 2026-11-19 (crash recovery, window restoration, the security boundary, fuses, forced colors, color tokens and visual baselines) and proven in a TypeScript app made from the starter. They are ported here as strict TypeScript: `electron/bounds.ts`, `electron/boundary.ts`, `qa/crash-test.ts`, `qa/visual.ts`, `scripts/fuses-check.ts` and `scripts/lib/fuses.ts` come from that app with the app's own screens taken out; the crash handling in `electron/window.ts`, rule 10 of `measure/shell-check.ts`, the `forced` and `tokens` gates of `qa/audit.ts`, the screenshot changes in `qa/shots.ts` and `scripts/package.ts` follow the same changes in the earlier version. `qa/planted-breaks.ts` is new. One bug in the app's copy was fixed on the way: its asar tamper probe changed a byte to the value it already had, so it could never fail.
 
 ## Still a hypothesis
 

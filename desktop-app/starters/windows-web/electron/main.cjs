@@ -1,6 +1,6 @@
 // Main process for a Windows content app.
 //
-// Window recipe: created hidden with the saved theme colour as its background,
+// Window recipe: created hidden with the saved theme color as its background,
 // shown at first paint, native caption buttons kept through titleBarOverlay,
 // page served from the app:// scheme. The page talks to this process only
 // through the functions in preload.cjs.
@@ -36,7 +36,7 @@ if (dataOverride) app.setPath('userData', path.resolve(dataOverride));
 
 const dist = path.join(__dirname, '..', 'dist');
 const ORIGIN = 'app://local';
-// The chrome colour of each theme, as hex: keep in step with `chrome` in tokens/design-tokens.json.
+// The chrome color of each theme, as hex: keep in step with `chrome` in tokens/design-tokens.json.
 const CHROME = { light: '#f6f5f3', dark: '#141413' };
 const SYMBOL = { light: '#1c1c1b', dark: '#f1f1f0' };
 const BAR = config.titleBarHeight;

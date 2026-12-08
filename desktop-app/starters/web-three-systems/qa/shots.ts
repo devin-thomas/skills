@@ -125,7 +125,7 @@ try {
     await mkdir(dir, { recursive: true });
     for (const [name, steps, fixture] of STATES) await capture(dir, name, steps, { width: W.width, height: W.height, scale: 1, theme: 'dark' }, fixture, platform);
   }
-  // A system contrast theme (forced colours), on a dark and a light system, at the default size.
+  // A system contrast theme (forced colors), on a dark and a light system, at the default size.
   for (const theme of ['dark', 'light'] as const) {
     const dir = join(outDir, `forced-colors-${W.width}x${W.height}-${theme}`);
     await mkdir(dir, { recursive: true });

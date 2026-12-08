@@ -7,11 +7,11 @@ use windows_numerics::Vector2;
 
 use crate::text::{Align, Font, TextSys};
 
-/// An sRGB colour packed as 0xRRGGBB.
+/// An sRGB color packed as 0xRRGGBB.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Color(pub u32);
 
-/// Colour from 8-bit red, green, blue.
+/// Color from 8-bit red, green, blue.
 pub const fn rgb(r: u8, g: u8, b: u8) -> Color { Color(((r as u32) << 16) | ((g as u32) << 8) | b as u32) }
 
 impl Color {
@@ -54,7 +54,7 @@ pub struct Theme {
     pub faint: Color,
     /// Accent (buttons, focus).
     pub accent: Color,
-    /// Text drawn on the accent colour.
+    /// Text drawn on the accent color.
     pub on_accent: Color,
     /// Scrollbar thumb.
     pub thumb: Color,
@@ -181,7 +181,7 @@ impl<'a> Canvas<'a> {
         self.fill(rect(x, y, w, p), c);
     }
 
-    /// Single-line text in `r`, vertically centred; the layout is cached across frames.
+    /// Single-line text in `r`, vertically centered; the layout is cached across frames.
     pub fn text(&mut self, s: &str, r: Rect, f: Font, al: Align, c: Color) {
         if s.is_empty() || r.w <= 0.0 { return; }
         self.col(c);

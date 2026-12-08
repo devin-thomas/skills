@@ -60,7 +60,7 @@ cat > "$PKG/usr/share/doc/$LINUX_NAME/copyright" <<EOF
 $PRODUCT_NAME $VERSION
 Copyright $COMPANY
 
-Third-party software in this package, with licence texts, build
+Third-party software in this package, with license texts, build
 configuration and where to get the source:
   /opt/$LINUX_NAME/resources/THIRD-PARTY-NOTICES.txt   (the bundled programs)
   /opt/$LINUX_NAME/LICENSE                             (Electron)

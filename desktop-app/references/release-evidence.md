@@ -7,7 +7,7 @@ Facts the skill relies on, each with its source and the date it was read. "Verif
 | Fact | Status | Source |
 | --- | --- | --- |
 | SmartScreen scores publisher and file reputation; a newly signed binary can still warn; EV no longer bypasses SmartScreen; only the Microsoft Store has no download warning | verified 2026-11-19 | Microsoft Learn, SmartScreen reputation page (updated 2026-05-04) |
-| Smart App Control in enforcement mode runs only apps Microsoft recognises or signed with a trusted certificate; no Run anyway; RSA, not ECC; enabled only by a clean install, in some regions | verified 2026-11-19 | Microsoft Learn, Smart App Control |
+| Smart App Control in enforcement mode runs only apps Microsoft recognizes or signed with a trusted certificate; no Run anyway; RSA, not ECC; enabled only by a clean install, in some regions | verified 2026-11-19 | Microsoft Learn, Smart App Control |
 | Azure Artifact Signing: Basic US$9.99 a month (5,000 signatures), Premium US$99.99; individuals only in the US or Canada; paid Azure subscription; ID and Face Check | verified 2026-11-19 | Microsoft Learn, Artifact Signing quickstart and change-SKU pages |
 | Microsoft Store signs MSIX free; individual registration free in most markets | verified (blog 2025-09-10); a company-account fee page conflicts | Microsoft Store developer blog |
 | Apple Developer Program US$99 a year | verified 2026-11-19 | developer.apple.com/programs/enroll |

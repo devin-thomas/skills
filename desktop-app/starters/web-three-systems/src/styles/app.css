@@ -332,7 +332,7 @@
     background: var(--danger);
   }
 
-  /* Focus wins over the invalid colour so the focused row is always marked. */
+  /* Focus wins over the invalid color so the focused row is always marked. */
   .focus-mark:focus-within::before {
     background: var(--accent);
   }

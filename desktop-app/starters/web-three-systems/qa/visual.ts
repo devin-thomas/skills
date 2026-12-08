@@ -3,11 +3,11 @@
 //
 //   node qa/visual.ts             compare; exits 1 on any difference, a missing or an extra picture
 //   node qa/visual.ts --update    accept the current pictures as the baselines (review them first)
-//   node qa/visual.ts --full      the full matrix of shots.ts instead of --quick plus forced colours
+//   node qa/visual.ts --full      the full matrix of shots.ts instead of --quick plus forced colors
 //
 // Baselines live in qa/baselines/<this machine's system>/ because fonts are drawn differently on
 // each system. The starter keeps none (.gitignore); an app removes that line and commits its own.
-// Differences are measured with pixelmatch: a pixel counts as changed when its colour distance is
+// Differences are measured with pixelmatch: a pixel counts as changed when its color distance is
 // over THRESHOLD (anti-aliasing excluded), and a picture fails when more than MAX_RATIO of its
 // pixels changed. Each failure writes a diff image to qa/visual/diff/ with changed pixels in red.
 // Writes qa/evidence/visual.json.
@@ -18,7 +18,7 @@ import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { root } from './lib.ts';
 
-// 0.02, not pixelmatch's default 0.1: the starter's smallest colour step (a 4% to 7% fill) is
+// 0.02, not pixelmatch's default 0.1: the starter's smallest color step (a 4% to 7% fill) is
 // about 0.024 apart, and 0.1 cannot see it (qa/planted-breaks.ts shows it). Anti-aliased pixels are
 // excluded, which is what keeps a low threshold from flagging font edges.
 // VISUAL_THRESHOLD overrides it only to show what a looser threshold misses.

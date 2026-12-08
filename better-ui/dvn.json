@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
   "skillName": "better-ui",
-  "skillBlobSha": "f1e73260b3b85c0b261ea5bbfc2ff7091d07d8d1",
+  "skillBlobSha": "dcb865ff8f746aaeaf99a651818df30d1b580efc",
   "auditComplete": true,
   "resources": [
     {
       "key": "component-contracts",
       "path": "references/component-contracts.md",
-      "gitBlobSha": "7d1a688295220b424bd6eae69f2ee6c0830775df",
+      "gitBlobSha": "17bdbc70fb4e5a5d25ad18d768b79c2c4223880e",
       "required": "optional"
     },
     {
       "key": "component-foundations",
       "path": "references/component-foundations.md",
-      "gitBlobSha": "76be52f26309f22542a6e840d5245e8bd06cee88",
+      "gitBlobSha": "41c55225155c91149a7faa0f6524f093458edbec",
       "required": "optional"
     },
     {
       "key": "component-patterns",
       "path": "references/component-patterns.md",
-      "gitBlobSha": "8e41b4ed6247827e076abb85915c4baf30e1eb9b",
+      "gitBlobSha": "28282ad0ba791a948172dbd728e000829c168822",
       "required": "mandatory"
     },
     {
       "key": "interface-guidelines",
       "path": "references/interface-guidelines.md",
-      "gitBlobSha": "1e657d7952361b59cc016dacc9764ff7b1809350",
+      "gitBlobSha": "90ab661047bda1bd0ca222ae2661dd2e34d8d91a",
       "required": "mandatory"
     },
     {
@@ -61,7 +61,7 @@
     {
       "key": "polish-review",
       "path": "references/polish-review.md",
-      "gitBlobSha": "55e45d969aedd83b1e999d4ef527201e6f62d80f",
+      "gitBlobSha": "dcbfab136dd55ae97d5a946e592385ba554e03f2",
       "required": "mandatory"
     },
     {
@@ -79,13 +79,13 @@
     {
       "key": "component-check",
       "path": "scripts/component_check.mjs",
-      "gitBlobSha": "90c4e4b1e50f3df39ae64f0b84c9cac9e6df6fce",
+      "gitBlobSha": "487ab860e61e7a91ad465220514b297f752f3639",
       "required": "optional"
     },
     {
       "key": "guidelines-check",
       "path": "scripts/guidelines_check.mjs",
-      "gitBlobSha": "17bafa8f4dd327e07f1ab0606dc57553d29e7f5d",
+      "gitBlobSha": "e00d17fcb383c35ff9a7e009d9fb0ee3c98bc9e1",
       "required": "optional"
     },
     {
@@ -109,7 +109,7 @@
     {
       "key": "ui-library-audit",
       "path": "scripts/ui_library_audit.py",
-      "gitBlobSha": "9511c00fe45f4ed35772411e5d9542cedc5ae3d0",
+      "gitBlobSha": "c00be3891aaa4c83536eb90fe602e43eb2881e78",
       "required": "mandatory"
     },
     {

@@ -12,7 +12,7 @@
  * Escape closes it, focus returns to the trigger). With no --open only the state on screen is read.
  * Writes DIR/NAME.json and one screenshot per state, prints one line per rule:
  *   fail   the rule is broken on this page (exit 1)
- *   warn   likely broken or a judgement call (exit 1 only with --strict)
+ *   warn   likely broken or a judgment call (exit 1 only with --strict)
  *   pass   checked and held
  *   n/a    nothing on the page the rule applies to
  * A clean run means "nothing scriptable is broken", not "good". Rules that need a person are
@@ -204,7 +204,7 @@ const PAGE = (dialogSelector) => {
   // A class marks the button itself as destructive (bg-destructive, text-destructive, btn-danger). Two kinds
   // of class only mention the word: ones behind a variant prefix (aria-invalid:border-destructive,
   // focus-visible:ring-destructive/20, dark:aria-invalid:ring-destructive/40), which style another state, and
-  // border, ring and outline colours, which shadcn/ui puts on every control for its invalid state.
+  // border, ring and outline colors, which shadcn/ui puts on every control for its invalid state.
   const destructiveClass = (cls) =>
     String(cls ?? "")
       .split(/\s+/)

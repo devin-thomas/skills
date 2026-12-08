@@ -90,7 +90,7 @@ export async function openPage(browser: Browser, { width, height, scale = 1, the
     deviceScaleFactor: scale,
     colorScheme: theme,
     reducedMotion,
-    // 'active' is a system contrast theme (Windows "Contrast themes"): the page's colours are
+    // 'active' is a system contrast theme (Windows "Contrast themes"): the page's colors are
     // replaced by the system's few, and box-shadow focus rings and background-only shapes vanish.
     forcedColors,
     locale: 'en-US',
@@ -115,7 +115,7 @@ export async function openPage(browser: Browser, { width, height, scale = 1, the
       return command === 'copy';
     };
   });
-  // The app starts dark whatever the system says (D-020), so the colour scheme alone cannot open
+  // The app starts dark whatever the system says (D-020), so the color scheme alone cannot open
   // a light page: a light run stores the person's choice the way the toggle does, with the mark
   // that says it was a choice (index.html reads both, D-022).
   await context.addInitScript((chosen: string) => {

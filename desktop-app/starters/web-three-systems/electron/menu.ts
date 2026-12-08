@@ -1,7 +1,7 @@
 // The application menu, the Dock menu and the path a command takes from
 // outside the page into it.
 //
-// The behaviour lives in @uppercut-labs/electron-command-menu: building the menus from
+// The behavior lives in @uppercut-labs/electron-command-menu: building the menus from
 // the one shortcut table, sending a chosen item's id to the page on `app:menu-command`
 // (the page runs it through its command registry), dimming items the page reports it
 // cannot run on `app:menu-state`, ignoring an item fired by its key while the page had
