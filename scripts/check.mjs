@@ -37,6 +37,8 @@ const steps = [
   ['frozen 1.x manifest bytes', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_manifest_freeze.py']],
   ['catalog and pointer validator tests', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_catalog.py']],
   ['1.x manifest validator tests', ['tests/test-manifest.py']],
+  ['dvn.json hashes equal the files they name', ['scripts/dvn-hashes.mjs', '--check'], 'node'],
+  ['dvn.json hash check tests', ['--test', 'tests/dvn-hashes.test.mjs'], 'node'],
   ['derived versions and counts', ['scripts/check-versions.mjs'], 'node'],
   ['release command tests', ['--test', 'tests/release-command.test.mjs'], 'node'],
 ];
