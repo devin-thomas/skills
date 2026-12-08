@@ -1,8 +1,8 @@
 ---
 name: computer-setup
 description: Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, private saving, file transfer, and actual phone-to-harness control.
-version: 1.1.3
-updated: 2026-12-05
+version: 1.2.0
+updated: 2026-12-08
 ---
 
 # Computer Setup
@@ -36,7 +36,7 @@ Ask once about missing development-account and notification-email preferences; e
 
 When Python is verified, start the local viewer independently of GitHub. Inspect port 8000 and reuse a listener only if its exact progress directory and loopback binding match; otherwise choose 8001 through 8010. Invoke the resolved interpreter with `-m http.server PORT --bind 127.0.0.1 --directory "ABS_PROGRESS_FOLDER"`. Record the managed process, binding, actual port and resume/stop action. Use a hidden window for a Windows background process. Never stop unrelated listeners or serve a broader workspace. Refresh after saves; direct-file mode needs the saved JSON selected again. Viewer failure never blocks other setup or graduation.
 
-A phone's localhost is not this server. Optional [Tailscale Serve access](https://starter.uppercut-labs.com/setup/private-workbench.md) requires separate approval and an isolated allowlisted snapshot, not a proxy to this repository-root listener. Later [Cloudflare Access hosting](https://starter.uppercut-labs.com/setup/workbench-publishing.md) is a different optional route, lower priority than instant-app deployment extra credit. Neither is required.
+A phone's localhost is not this server. Optional [Tailscale Serve access](https://starter.uppercut-labs.com/setup/private-workbench.md) requires separate approval and an isolated allowlisted snapshot, not a proxy to this repository-root listener. It is not required. Never put the Workbench, its JSON or the progress repository on a public host. The same tailnet lets a learner's Phase 2 project run on this computer behind Tailscale Serve, never Funnel, with a link only their own devices can open.
 
 ## Inspect, approve, install, verify, checkpoint
 

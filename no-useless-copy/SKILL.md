@@ -12,6 +12,7 @@ Make every visible string earn its place. Copy must help the user understand the
 - Delete labels, subtitles, slogans, and eyebrow text that only repeat or code the heading below them.
 - Do not expose route names, sequence numbers, lifecycle enums, provider payloads, internal thresholds, hashes, or implementation terminology as product copy.
 - Do not add descriptive text solely to fill space, balance a layout, explain an obvious control, or create visual atmosphere.
+- Do not reassure people about a harm they had no reason to expect. "Your accounts stay yours", "Starter Pack stays free", "Nothing is sent to our servers" and "We never see your data" make the reader wonder whether the opposite was possible. Say what the product does and where things are kept. Keep such a statement only where a person is deciding whether to share something private, at the control that shares it, or on a privacy page they open themselves.
 - Do not repeat a recovery action in an error message when the correct action is already clear and available on the same screen.
 - Use direct task nouns for headings and direct verbs for actions. Keep necessary explanations concrete and short.
 - Preserve copy that carries a distinct function: field labels, accessible names, validation, consequences, safety warnings, confirmation requirements, status, scope, or genuinely necessary next steps.
@@ -60,6 +61,14 @@ Couldn't sign in. Try again.
 
 The generic retry instruction does not identify which sign-in method failed. Name that failure when known and keep the applicable recovery controls; do not remove a distinct recovery path.
 
+```text
+Work on it with Devin
+In a session on Google Meet, Devin helps you take your project further. Your accounts stay yours.
+Sessions are paid. Starter Pack stays free.
+```
+
+"Your accounts stay yours" and "Starter Pack stays free" answer worries the reader did not have, and raise them. Keep the heading and the first sentence.
+
 ## Completion Check
 
 Before finishing, verify that:
@@ -67,6 +76,7 @@ Before finishing, verify that:
 - every visible string has a distinct purpose;
 - no small label merely restates or codes its heading;
 - no decorative or SEO copy entered the product interface;
+- no line reassures the reader about something they did not ask about;
 - errors are safe, descriptive, and paired with one clear recovery path;
 - required labels, warnings, consequences, and accessible names remain intact;
 - tests or review evidence cover removed copy when the project normally tests UI behavior.
