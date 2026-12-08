@@ -4,6 +4,24 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.1.0
+
+<!-- prose for 2.1.0: what this release means for users -->
+Skills for Starter Pack 2.1.
+
+- starter-pack 1.2.0 leads the learner into Phase 3 after Phase 2, because Phase 3 is part of the course. It asks for the most useful agent interface for the chosen level, starts Level 1 with Prerender for Agents, names the guided /phase-2 and /phase-3 pages, and teaches Tailscale (Internal) hosting for a private Phase 2 project.
+- computer-setup 1.2.0 drops the Cloudflare Access route. The Workbench reaches a phone only over Tailscale Serve, and the same tailnet can serve a private Phase 2 project.
+- no-useless-copy 1.2.0 adds a rule: do not reassure people about a harm they had no reason to expect.
+- style 1.1.2, better-ui 1.1.1 and desktop-app 1.0.2 use United States spelling in their prose.
+<!-- end of prose for 2.1.0 -->
+
+Generated from `manifest/catalog.lock.json` against v2.0.0:
+
+- Skills added: none
+- Skills changed: `starter-pack` 1.1.3 to 1.2.0, `computer-setup` 1.1.3 to 1.2.0, `no-useless-copy` 1.1.0 to 1.2.0, `style` 1.1.1 to 1.1.2, `branded-sign-in` 1.2.0 to 1.3.1, `better-ui` 1.1.0 to 1.1.1, `desktop-app` 1.0.1 to 1.0.2
+- Skills retired: none
+- Unchanged: 28 skills keep their version
+
 ## 2.0.0
 
 <!-- prose for 2.0.0: what this release means for users -->
