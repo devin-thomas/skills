@@ -32,7 +32,15 @@ socialProviders: {
 plugins: [magicLink({ disableSignUp: true /* … */ })],
 ```
 
-The client links with `linkSocial({ provider, callbackURL })` and removes with `unlinkAccount({ accountId })`; `listUserAccounts` feeds the method list. Map the `account_not_linked` error to the "sign in another way, then link" message, and give a closed product a user-create hook that refuses anyone outside its enrollment rule. On a managed Better Auth service (Neon Auth), check which of these settings it exposes; where one is missing, enforce the same rule in the app and say so in the project.
+The client links with `linkSocial({ provider, callbackURL })` and removes with `unlinkAccount({ accountId })`; `listUserAccounts` feeds the method list. Map the `account_not_linked` error to the "sign in another way, then link" message, and give a closed product a user-create hook that refuses anyone outside its enrollment rule. On a managed Better Auth service, check which of these settings it exposes; for Neon Auth see below.
+
+### Neon Auth
+
+Checked 2026-12-07 on Better Auth 1.7.29 under Neon Auth: it cannot enforce the rules above, so prefer a self-run Better Auth (like Uppercut Account) whenever they matter.
+
+- `linkSocial` from a signed-in session fails with `state_mismatch`: it sets its state cookie on the app's domain and Neon's callback runs on Neon's host. Sign-in works because it goes through Neon's `/sign-in/social/init` hop.
+- `allowDifferentEmails`, `trustedProviders` and `disableImplicitLinking` cannot be set (the auth config update takes only `name`). Neon links by verified email alone, and ties a provider account to a new user before the app sees the sign-in, so the app can warn but not refuse. `/delete-user` returns 404.
+- What works: list linked methods with `/list-accounts`; say on the sign-in page which email each provider uses; on a brand-new empty account, warn with Sign out / Keep. For a provider with a different email, the person makes the product's email primary there first (GitHub: add, confirm, set primary), then signs in with it.
 
 Reference implementation: Uppercut Account (`uppercut-labs/uppercut-account`, private), in `src/account/auth.ts` (config), `src/account/browser.ts` (link, unlink and sign-in actions), `src/account/app.ts` (method list and error messages) and `tests/account-ui.test.ts`.
 
