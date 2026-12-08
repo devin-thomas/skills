@@ -19,7 +19,7 @@ Bring these to the build. Each has a recommended answer.
 ## What is decided for you
 
 - **Stack:** Electron 45, React 19 with the React Compiler, TypeScript, Tailwind v4 tokens in OKLCH, Base UI primitives, TanStack Virtual, lucide icons, Inter Variable. Versions are pinned in `package.json` and `pnpm-lock.yaml`.
-- **Shell (`electron/main.cjs`):** the window is created hidden with the saved theme colour and shown at first paint with a 3 s fallback; `titleBarStyle: hidden` with `titleBarOverlay` keeps the native caption buttons and snap layouts; the page is served from `app://local` with a strict Content-Security-Policy; one instance, and a second launch can ask the first for diagnostics, a capture, About or quit; window position and theme are remembered; a native edit menu replaces the browser's context menu.
+- **Shell (`electron/main.cjs`):** the window is created hidden with the saved theme color and shown at first paint with a 3 s fallback; `titleBarStyle: hidden` with `titleBarOverlay` keeps the native caption buttons and snap layouts; the page is served from `app://local` with a strict Content-Security-Policy; one instance, and a second launch can ask the first for diagnostics, a capture, About or quit; window position and theme are remembered; a native edit menu replaces the browser's context menu.
 - **Bridge (`electron/preload.cjs`, `src/bridge.ts`):** the page gets a few named functions and nothing else. Every handler checks that the caller is the app's own page.
 - **Saved work:** the main process writes each saved document to a file atomically, so a kill loses at most the last moment of typing.
 - **Command-line tool (`electron/cli/run.cjs`):** the `.cmd` shim is read to find its script; the system `node.exe` runs it with an argument array, a time limit, capped output and an abort signal.
@@ -29,7 +29,7 @@ Bring these to the build. Each has a recommended answer.
 
 ## What you still choose
 
-The screens, the journeys, the banned terms, the accent colour and product mark, which preferences exist, and whether the tool adapter needs a frozen-attempt record (see `references/content-app.md`).
+The screens, the journeys, the banned terms, the accent color and product mark, which preferences exist, and whether the tool adapter needs a frozen-attempt record (see `references/content-app.md`).
 
 ## From request to delivery
 

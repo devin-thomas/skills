@@ -15,7 +15,7 @@ import { ROOT } from './paths.ts';
 /** app.config.json, plus the one optional key it may gain (macTitleBarHeight). */
 export type AppConfig = typeof appConfigJson & { macTitleBarHeight?: number };
 export type Theme = 'light' | 'dark';
-/** The page's own colours as hex: the window's background (chrome) and the window-button glyphs (symbol). */
+/** The page's own colors as hex: the window's background (chrome) and the window-button glyphs (symbol). */
 export interface Colours {
   chrome: Record<Theme, string>;
   symbol: Record<Theme, string>;
@@ -99,7 +99,7 @@ export interface Facts {
   canShowInactive: boolean;
   /** Window positions can be read and set. False on Wayland, where the compositor places windows. */
   positionIsReal: boolean;
-  /** The title bar overlay takes colours (window buttons drawn by Electron or Windows). */
+  /** The title bar overlay takes colors (window buttons drawn by Electron or Windows). */
   overlayColours: boolean;
   /** Window events that mean the page has painted, earliest first. */
   revealOn: ('ready-to-show' | 'did-finish-load')[];
@@ -170,7 +170,7 @@ export function facts(app?: SwitchesApp): Facts {
       ],
     };
   }
-  return common; // Windows: round 1's behaviour, unchanged.
+  return common; // Windows: round 1's behavior, unchanged.
 }
 
 // ---- window options -------------------------------------------------------
@@ -178,7 +178,7 @@ export function facts(app?: SwitchesApp): Facts {
 // macOS 27.2, measured: a window button is 14 pt high;
 // the system puts the first one at (9, 9) in a 32 pt title bar, (12, 13) in a
 // 40 pt compact toolbar and (19, 19) in a 52 pt toolbar. For any other bar
-// height the buttons are centred by the formula the admired apps use (report
+// height the buttons are centered by the formula the admired apps use (report
 // 08), with the same distance from the left edge as from the top.
 const LIGHT_HEIGHT = 14;
 const SYSTEM_LIGHTS: Record<number, { x: number; y: number }> = { 32: { x: 9, y: 9 }, 40: { x: 12, y: 13 }, 52: { x: 19, y: 19 } };
@@ -202,7 +202,7 @@ function iconFile(name: string): string | undefined {
 
 /**
  * The BrowserWindow options that differ between systems, and nothing else.
- * `theme` is 'light' or 'dark'; `colours.symbol[theme]` is the colour of the
+ * `theme` is 'light' or 'dark'; `colors.symbol[theme]` is the color of the
  * window-button glyphs where the app chooses it.
  *
  * All three keep the system's own window buttons over a page-drawn title bar,
@@ -216,7 +216,7 @@ export function windowOptions({ theme, config, colours }: { theme: Theme; config
   const overlay = { color: '#00000000', symbolColor: colours.symbol[theme], height: bar };
   switch (SYSTEM) {
     case 'macos':
-      // Traffic lights stay native and are moved to the centre line of the page's bar.
+      // Traffic lights stay native and are moved to the center line of the page's bar.
       // Only `height` of the overlay applies here; it switches the overlay values on for the page.
       return { titleBarStyle: 'hidden', trafficLightPosition: trafficLights(bar), titleBarOverlay: { height: bar } };
     case 'linux':
@@ -248,7 +248,7 @@ export function identify(app: Pick<App, 'setAppUserModelId' | 'setDesktopName'>,
 
 /**
  * Show a window for the first time. `inactive` asks for no focus change
- * (--no-activate): honoured on Windows, macOS and X11; on Wayland the
+ * (--no-activate): honored on Windows, macOS and X11; on Wayland the
  * compositor decides and Electron's showInactive is not supported, so the
  * window is simply shown.
  */
@@ -267,7 +267,7 @@ export function show(win: Pick<BrowserWindow, 'show' | 'showInactive'>, app: Swi
 //   - The window has the plain title-bar shape. The larger corner radius and glass
 //     toolbar of a toolbar window need a native toolbar, which Electron does not have.
 //   - The bar is this app's height (app.config.json), not one of the system's three
-//     (32, 40, 52 pt). The traffic lights are the system's own and are centred in it.
+//     (32, 40, 52 pt). The traffic lights are the system's own and are centered in it.
 //   - Settings, if the app has any, open in the main window, not a separate settings
 //     window: one window keeps the memory budget. Record it if the app differs.
 //   - Full screen is named "Toggle Full Screen" (Electron's role label), not

@@ -1,8 +1,8 @@
 # Foundations
 
-Geist's colour, type, elevation, grid, terminal and typeface pages, read 2026-11-19 (https://vercel.com/geist/colors, /typography, /materials, /grid, /terminal, /font). They are written here as patterns to rebuild in the project's own tokens. Numbers, hex values and contrast ratios are facts and stay exact; Vercel's palette, look and brand do not carry over. The desktop-app starter has its own tokens.
+Geist's color, type, elevation, grid, terminal and typeface pages, read 2026-11-19 (https://vercel.com/geist/colors, /typography, /materials, /grid, /terminal, /font). They are written here as patterns to rebuild in the project's own tokens. Numbers, hex values and contrast ratios are facts and stay exact; Vercel's palette, look and brand do not carry over. The desktop-app starter has its own tokens.
 
-## Colour scale
+## Color scale
 
 Geist has one scale per hue (gray, a translucent gray, blue, red, amber, green, teal, purple, pink), each with 10 steps, plus a pair of background values. Build the same structure from your own hues.
 
@@ -98,7 +98,7 @@ Geist is a free typeface a project may choose to use; it is not required by this
 
 - Families: Geist Sans, Geist Serif, Geist Mono and Geist Pixel. Mono came first, then Sans, then Serif and Pixel. Stated principles: simplicity, minimalism, speed, with a Swiss-design lineage.
 - Nine weights: Thin, Ultra Light, Light, Regular, Medium, Semi Bold, Bold, Black, Ultra Black.
-- Licence: SIL Open Font License (OFL), free on sites and projects; ship the licence text with bundled font files. Source: the vercel/geist-font GitHub releases (otf, woff2, variable files).
+- License: SIL Open Font License (OFL), free on sites and projects; ship the license text with bundled font files. Source: the vercel/geist-font GitHub releases (otf, woff2, variable files).
 - Install, npm (recommended; full glyph set and OpenType feature settings): `npm i geist`. In Next.js import `GeistSans` from `geist/font/sans` and `GeistMono` from `geist/font/mono`. Pixel shapes (`GeistPixelSquare`, `GeistPixelGrid`, `GeistPixelCircle`, `GeistPixelTriangle`, `GeistPixelLine`) come from `geist/font/pixel`, the variable pixel font from `geist/font/pixel/variable`, and the serif styles from `geist/font/serif`.
 - Install, Google Fonts (quick, but partial glyphs and no font-feature-settings): `import { Geist, Geist_Mono, Geist_Pixel } from 'next/font/google'`. Serif was listed as coming soon there. Pixel is one variable family; keep `axes: ['ELSH']`, and use `display: 'swap'`.
 - Pixel shape is chosen by the ELSH axis: square 1, circle 20, grid 40, triangle 60, line 80. Serif can also pick a style with that axis.
@@ -108,4 +108,4 @@ Geist is a free typeface a project may choose to use; it is not required by this
 
 ## Brand page (not reusable)
 
-The brand page covers Vercel, Next.js, Turbo, v0, eve and AI SDK logos, spelling and trademark rules. Vercel's marks stay Vercel's: do not use them in our own product, business or domain names, do not show them more prominently than our own brand, do not alter them, and do not imply endorsement; a software licence is not a trademark licence. Habits that do carry over: keep any partner's mark unmodified with clear space, never larger than our own, spell other people's names the way they spell them, and include a trademark attribution where we show a partner's marks. (GEIST-brands-1 to 5)
+The brand page covers Vercel, Next.js, Turbo, v0, eve and AI SDK logos, spelling and trademark rules. Vercel's marks stay Vercel's: do not use them in our own product, business or domain names, do not show them more prominently than our own brand, do not alter them, and do not imply endorsement; a software license is not a trademark license. Habits that do carry over: keep any partner's mark unmodified with clear space, never larger than our own, spell other people's names the way they spell them, and include a trademark attribution where we show a partner's marks. (GEIST-brands-1 to 5)

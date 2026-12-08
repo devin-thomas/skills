@@ -7,10 +7,10 @@
 //   2. The macOS menu carries every command in shortcuts.json with the same keys,
 //      and nothing that is not there.
 //   3. No key the shell takes for itself is a key the page's table uses, on any system.
-//   4. Traffic lights are centred for the bar heights the system itself uses and for this app's.
+//   4. Traffic lights are centered for the bar heights the system itself uses and for this app's.
 //   5. Focus: every call in the main process that can show, raise, activate or focus a window,
 //      or open a dialog (which takes focus), is one of the reviewed places below, each of which
-//      honours --no-activate. A new one fails this check until it is reviewed and listed.
+//      honors --no-activate. A new one fails this check until it is reviewed and listed.
 //   6. Every main-process source parses (scripts/lib/syntax.ts), and so does each built file in
 //      dist/electron/, whose first statement is the no-dialog handler (electron/no-dialog.ts):
 //      Electron answers a file that does not load with a modal error box, which takes focus.

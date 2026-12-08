@@ -33,7 +33,7 @@ Read each step's reference whole before starting the step; the reference holds t
 Supporting files, opened from the reference that names them:
 
 - Library selection: [library-selection-evidence.md](references/library-selection-evidence.md) (source and test evidence), [library-selection-tooling.md](references/library-selection-tooling.md) (when an install, scaffold or typecheck fails).
-- Component patterns: [component-contracts.md](references/component-contracts.md) (every rule by family, with `GEIST-` ids), [component-foundations.md](references/component-foundations.md) (colour scale, type ladder, elevation, grid).
+- Component patterns: [component-contracts.md](references/component-contracts.md) (every rule by family, with `GEIST-` ids), [component-foundations.md](references/component-foundations.md) (color scale, type ladder, elevation, grid).
 - Polish review: [polish-review-prompts.md](references/polish-review-prompts.md) (one fix prompt per question), [polish-review-evidence.md](references/polish-review-evidence.md).
 
 Where two references disagree, the reference names the exception: a type-to-confirm submit is disabled on purpose (component patterns), although the guidelines checker flags pre-disabled submits.

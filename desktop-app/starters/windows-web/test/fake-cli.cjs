@@ -1,4 +1,4 @@
-// A stand-in command-line tool for tests. The first argument picks a behaviour.
+// A stand-in command-line tool for tests. The first argument picks a behavior.
 'use strict';
 
 const [mode] = process.argv.slice(2);

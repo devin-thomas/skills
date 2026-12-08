@@ -65,7 +65,7 @@ Windows only. Each of these cost a rerun in build 1. `measure/run.py` is laid ou
 - **One capture per launch.** A capture that follows another capture of the same process comes back empty.
 - **After a pause in rendering the service stops seeing the presents.** Capture one continuous phase. The scroll is the displayed-frame evidence; the palette and typing phases have the in-page clock only.
 - **WebView2 could not be observed at all.** In the Tauri shell the service attributed 2 presents to the GPU process during a ten-second scroll. A WebView2 host therefore has no displayed-frame evidence by this method.
-- **Typing presents at half the display rate in the workload** because the script changes the text every other frame, and the app presents only on change. That is correct behaviour, not a dropped frame.
+- **Typing presents at half the display rate in the workload** because the script changes the text every other frame, and the app presents only on change. That is correct behavior, not a dropped frame.
 
 ## Frame rate off Windows
 
@@ -104,5 +104,5 @@ A new app that is far from these on the same machine has a cause worth finding b
 - **Presents while idle.** The service quirk above. Idle CPU is the substitute.
 - **Displayed frames for the palette, sheets and typing**, and **any displayed frame on macOS or Linux.**
 - **Window resize, a second display, a cold start, the packaged app's start-up.** Not attempted.
-- **Narrator, VoiceOver, Orca and IME.** Not attempted; they are behaviour checks, covered by the shared verification contract's A08 and A09.
+- **Narrator, VoiceOver, Orca and IME.** Not attempted; they are behavior checks, covered by the shared verification contract's A08 and A09.
 - **The headless audit runs in Edge or Chrome, not in the shell.** It checks the page, and Electron's Chromium is a different build of the same engine.

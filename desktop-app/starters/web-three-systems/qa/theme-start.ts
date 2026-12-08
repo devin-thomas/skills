@@ -3,7 +3,7 @@
 //
 //   unmarked  window.json holds light with no mark of a choice (what a page that reports its
 //             starting theme, or an older build, can leave behind): the window opens dark, its
-//             colour is the dark chrome colour, the page is dark, and window.json is rewritten dark.
+//             color is the dark chrome color, the page is dark, and window.json is rewritten dark.
 //   chosen    window.json holds light with themeChosenBy "user": the window opens light, and the
 //             mark survives the start.
 //   fresh     no window.json: dark.
@@ -23,10 +23,10 @@ import { launchDev, root } from '../scripts/lib/launch.ts';
 const evidence = join(root, 'qa', 'evidence');
 const at = process.argv.find((a) => a.startsWith('--show-at='))?.slice(10).split(',').map(Number);
 const bounds = at && at.length === 2 ? { x: at[0], y: at[1], width: 1180, height: 760 } : undefined;
-// The window's background colours, as electron/main.ts gives them (COLOURS.chrome).
+// The window's background colors, as electron/main.ts gives them (COLOURS.chrome).
 const DARK = '#141413';
 const LIGHT = '#f6f5f3';
-/** getBackgroundColor() answers #AARRGGBB or #RRGGBB depending on the system; compare the colour part. */
+/** getBackgroundColor() answers #AARRGGBB or #RRGGBB depending on the system; compare the color part. */
 const rgb = (hex: string): string => hex.replace('#', '').slice(-6).toLowerCase();
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const failures: string[] = [];

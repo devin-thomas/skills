@@ -30,7 +30,7 @@ function useTheme(desktop: DesktopBridge): [Theme, () => void] {
   // The theme is saved only when the person picks it (toggle, menu, palette), never because the
   // page opened with one (electron/theme.ts, D-022).
   const picked = useRef(false);
-  // Keep the window's own colours (background, window-button glyphs) in step with the page.
+  // Keep the window's own colors (background, window-button glyphs) in step with the page.
   useEffect(() => {
     desktop.setTheme(theme, picked.current);
   }, [desktop, theme]);

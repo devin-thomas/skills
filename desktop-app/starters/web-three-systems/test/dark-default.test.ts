@@ -68,7 +68,7 @@ interface Appearance {
   systemIsDark: boolean;
 }
 
-/** What the page shows: its theme name, its colour scheme and how light its background is (0 black, 1 white). */
+/** What the page shows: its theme name, its color scheme and how light its background is (0 black, 1 white). */
 const appearance = (page: Page): Promise<Appearance> => page.evaluate(APPEARANCE);
 
 test('the shell starts dark with no saved choice, and keeps only a light the person picked', () => {

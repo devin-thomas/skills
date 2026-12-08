@@ -35,10 +35,10 @@
 //   shortcuts  every command is in the palette with its shortcut written as the system writes
 //              it, tooltips show shortcuts, and each shortcut works on both key families [46]
 //   overlay    keys typed straight after the key that opens an overlay land in it [6]
-//   forced     under a system contrast theme (forced colours), on a light and a dark system,
+//   forced     under a system contrast theme (forced colors), on a light and a dark system,
 //              every keyboard-focusable element in every state still changes on focus [109]
-//   tokens     no colour literal or palette colour in src/ outside the token layer, and every
-//              theme defines the same colour names [110]
+//   tokens     no color literal or palette color in src/ outside the token layer, and every
+//              theme defines the same color names [110]
 //   job        cancel is acknowledged at once; each failure's filled button can succeed for
 //              its cause; "Copy details" copies the developer text without showing it, into
 //              a clipboard the audit captures (never the machine's) [50, 58, 65, 73]
@@ -474,7 +474,7 @@ async function motionGate() {
     await context.close();
   }
 
-  // Popovers animate from their trigger: the origin must not be the centre.
+  // Popovers animate from their trigger: the origin must not be the center.
   {
     const { context, page } = await openPage(browser, { width: 1280, height: 800 });
     await load(page, url);
@@ -727,9 +727,9 @@ const PAGE_CHECKS = async (terms: BannedTerms) => {
     })
     .map(describe);
 
-  // What a person could see change on focus: only paint that exists. An outline or border colour
-  // counts only where a line is drawn (a colour on an outline of style none is not a change, and
-  // under forced colours it is the only part of a ring that still shows).
+  // What a person could see change on focus: only paint that exists. An outline or border color
+  // counts only where a line is drawn (a color on an outline of style none is not a change, and
+  // under forced colors it is the only part of a ring that still shows).
   const signature = (el: HTMLElement): string => {
     const parts: string[] = [];
     let node: HTMLElement | null = el;
@@ -907,8 +907,8 @@ async function stateGates() {
 }
 
 // --------------------------------------------------------------- forced ---
-// A system contrast theme (Windows "Contrast themes", forced colours): Chromium replaces the
-// page's colours with the system's few and drops box shadows, so a focus ring drawn as a shadow
+// A system contrast theme (Windows "Contrast themes", forced colors): Chromium replaces the
+// page's colors with the system's few and drops box shadows, so a focus ring drawn as a shadow
 // vanishes. Every state, on a light and a dark system: every keyboard-focusable element still
 // changes appearance on focus, and no page error.
 
@@ -933,10 +933,10 @@ async function forcedGate(): Promise<void> {
 }
 
 // --------------------------------------------------------------- tokens ---
-// Colour comes only from the token layer (tokens/design-tokens.json, built into
-// src/styles/tokens.css): no colour literal in the page's code or its own stylesheet, and no
-// Tailwind palette colour that bypasses the semantic names. An alpha mask (mask-image) may use
-// #000 and transparent, which are not colours a person sees.
+// Color comes only from the token layer (tokens/design-tokens.json, built into
+// src/styles/tokens.css): no color literal in the page's code or its own stylesheet, and no
+// Tailwind palette color that bypasses the semantic names. An alpha mask (mask-image) may use
+// #000 and transparent, which are not colors a person sees.
 
 /** The parts of tokens/design-tokens.json that the audit reads. */
 interface DesignTokens {
@@ -965,7 +965,7 @@ function tokensGate(): void {
       if (PALETTE.test(code)) fail('tokens', `${file}:${i + 1}: a palette colour that bypasses the semantic tokens: ${text.trim().slice(0, 100)}`);
     });
   }
-  // The light and dark themes define the same colour names (other groups under `color`, such
+  // The light and dark themes define the same color names (other groups under `color`, such
   // as `tier`, are shared by both and are not themes).
   const tokens = JSON.parse(readFileSync(join(root, 'tokens', 'design-tokens.json'), 'utf8')) as DesignTokens;
   const themes: string[] = (['light', 'dark'] as const).filter((t) => tokens.color?.[t]);

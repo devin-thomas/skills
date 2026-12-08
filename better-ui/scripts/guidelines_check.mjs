@@ -9,7 +9,7 @@
  * Runs the page at desktop 1280x800 (light and dark) and phone 390x844 (touch).
  * Writes DIR/NAME.json and one screenshot per pass, prints one line per rule:
  *   fail   the rule is broken on this page (exit 1)
- *   warn   likely broken or a judgement call (exit 1 only with --strict)
+ *   warn   likely broken or a judgment call (exit 1 only with --strict)
  *   pass   checked and held
  *   n/a    nothing on the page the rule applies to
  * Rules that need a person (taste, copy, real devices) are listed in references/interface-guidelines.md as manual
@@ -88,7 +88,7 @@ const PAGE = () => {
     if (by) return by.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" ").trim();
     if (el.labels && el.labels.length) return [...el.labels].map((l) => l.textContent).join(" ").trim();
     if (el.matches("input,textarea,select")) return (el.getAttribute("title") ?? "").trim();
-    // Names that come from inside: an image's alt, an SVG's title or aria-label, a labelled role=img.
+    // Names that come from inside: an image's alt, an SVG's title or aria-label, a labeled role=img.
     const alt = [...el.querySelectorAll("img[alt],svg title,svg[aria-label],[role=img][aria-label]")]
       .map((n) => n.getAttribute("alt") ?? n.getAttribute("aria-label") ?? n.textContent)
       .join(" ");

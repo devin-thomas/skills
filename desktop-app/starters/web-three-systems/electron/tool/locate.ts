@@ -5,7 +5,7 @@
 //   development  <project>/tool/dist/<platform>-<arch>/<tool>[.exe]; helpers beside it, or
 //                failing that on PATH (development only).
 //   override     a test hook: run this script with this Node in place of the tool
-//                (the stand-in in test/standin-tool.ts). Never honoured in a packaged app.
+//                (the stand-in in test/standin-tool.ts). Never honored in a packaged app.
 //
 // The folder is named as Node names the system and processor, and only so:
 // win32-x64, darwin-arm64, linux-x64, linux-arm64. A universal macOS tool is

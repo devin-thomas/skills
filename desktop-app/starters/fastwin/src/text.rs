@@ -29,12 +29,12 @@ impl Font {
     pub const fn family(self, family: &'static str) -> Font { Font { family, ..self } }
 }
 
-/// Horizontal alignment of single-line text; text is vertically centred in its rect.
+/// Horizontal alignment of single-line text; text is vertically centered in its rect.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Align {
     /// Left, ellipsis when too long.
     Left,
-    /// Centre, ellipsis when too long.
+    /// Center, ellipsis when too long.
     Center,
     /// Right, ellipsis when too long.
     Right,

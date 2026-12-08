@@ -4,7 +4,7 @@ This skill folds four earlier parts into one: library selection, component patte
 
 ## Vercel Geist design system (component patterns)
 
-[component-patterns.md](references/component-patterns.md), [component-contracts.md](references/component-contracts.md) and [component-foundations.md](references/component-foundations.md) use Vercel's Geist design system documentation (https://vercel.com/geist, read 2026-11-19) as their reference for which component fits which job, behaviour, accessibility and copy patterns. The rules are paraphrased and reorganized in this skill's own words; no Geist text, artwork, icons, typeface files or code are copied. Numeric facts (thresholds, contrast ratios, colour-scale values) are cited as facts.
+[component-patterns.md](references/component-patterns.md), [component-contracts.md](references/component-contracts.md) and [component-foundations.md](references/component-foundations.md) use Vercel's Geist design system documentation (https://vercel.com/geist, read 2026-11-19) as their reference for which component fits which job, behavior, accessibility and copy patterns. The rules are paraphrased and reorganized in this skill's own words; no Geist text, artwork, icons, typeface files or code are copied. Numeric facts (thresholds, contrast ratios, color-scale values) are cited as facts.
 
 Geist, Vercel and their logos are trademarks of Vercel, Inc. This skill is not affiliated with or endorsed by Vercel, and it tells agents not to reproduce Vercel's visual identity. The Geist documentation keeps its own terms.
 
@@ -12,7 +12,7 @@ Geist, Vercel and their logos are trademarks of Vercel, Inc. This skill is not a
 
 The rules in [interface-guidelines.md](references/interface-guidelines.md) are restated, briefly and in this skill's own words, from Vercel's Web Interface Guidelines (https://vercel.com/design/guidelines, read 2026-11-19), published in the repository https://github.com/vercel-labs/web-interface-guidelines under the MIT License, Copyright (c) 2025 Vercel Labs. Each rule links to its anchor on the guidelines page.
 
-The quality loop is modelled on Linear's "Quality Wednesdays" post (https://linear.app/now/quality-wednesdays, Tuomas Artman, 2025-08-13), summarized here, not copied. This skill is not affiliated with or endorsed by Vercel or Linear.
+The quality loop is modeled on Linear's "Quality Wednesdays" post (https://linear.app/now/quality-wednesdays, Tuomas Artman, 2025-08-13), summarized here, not copied. This skill is not affiliated with or endorsed by Vercel or Linear.
 
 ## Videos by Griffin Wooldridge (library selection and polish review)
 

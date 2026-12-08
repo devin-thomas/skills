@@ -10,7 +10,7 @@
 // Rules (premium bar, "Window restoration"):
 //   - The window opens on the display it was saved on, at its saved size, when that display is
 //     still connected and the saved title bar would be on it.
-//   - Otherwise it opens centred on the primary display at its saved size. A saved position is
+//   - Otherwise it opens centered on the primary display at its saved size. A saved position is
 //     never trusted only because some display exists.
 //   - It always fits the work area of the display it opens on: never larger, never partly
 //     outside, never smaller than the app's minimum.

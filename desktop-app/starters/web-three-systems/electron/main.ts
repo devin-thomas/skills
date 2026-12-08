@@ -1,6 +1,6 @@
 // Main process for a content app on Windows, macOS and Linux.
 //
-// Window recipe: created hidden with the saved theme colour as its background,
+// Window recipe: created hidden with the saved theme color as its background,
 // shown at first paint, the system's own window buttons kept over a page-drawn
 // title bar, page served from the app:// scheme. The page talks to this process
 // only through the functions in preload.ts. Everything that differs between the
@@ -70,8 +70,8 @@ if (dataOverride) app.setPath('userData', path.resolve(dataOverride));
 // The built page (vite build writes dist/page; dist/electron holds this process).
 const dist = path.join(ROOT, 'dist', 'page');
 const ORIGIN = 'app://local';
-// The page's own colours, as hex, for what the system draws before and around the page: the
-// window's background is the page's chrome colour, the window-button glyphs are its text colour.
+// The page's own colors, as hex, for what the system draws before and around the page: the
+// window's background is the page's chrome color, the window-button glyphs are its text color.
 // Keep them equal to tokens/design-tokens.json.
 const COLOURS: Colours = { chrome: { light: '#f6f5f3', dark: '#141413' }, symbol: { light: '#1c1c1b', dark: '#f1f1f0' } };
 

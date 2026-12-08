@@ -323,7 +323,7 @@ async function motionGate() {
     await context.close();
   }
 
-  // Popovers animate from their trigger: the origin must not be the centre.
+  // Popovers animate from their trigger: the origin must not be the center.
   {
     const { context, page } = await openPage(browser, { width: 1280, height: 800 });
     await load(page, url);
