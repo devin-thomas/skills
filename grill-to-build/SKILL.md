@@ -47,17 +47,21 @@ Do not ask for information already present in the request, repository, or existi
 
 Before each round, rank unknowns by downstream impact. Ask approximately 3-4 short, independently answerable questions. Default to no more than 5 rounds or 20 total questions, and stop earlier once remaining ambiguity is inexpensive and reversible.
 
-Track discovery rounds and question count in `PROJECT.md` so resuming does not reset the budget. Count each independently answerable product question; the default presentation selection is silent and costs no question. At the limit, record unresolved material questions and the blocked specification sections. Continue independent work, but do not invent answers or call the pack implementation-ready. Ask whether to extend discovery when more answers are necessary.
+Track discovery rounds, the question numbers asked in each round and the running total in `PROJECT.md` so resuming does not reset the budget. Count each independently answerable product question; the default presentation selection is silent and costs no question. At the limit, record unresolved material questions and the blocked specification sections. Continue independent work, but do not invent answers or call the pack implementation-ready. Ask whether to extend discovery when more answers are necessary.
 
 Prioritize product boundaries, domain/state semantics, data integrity, user workflow, platform architecture, persistence, external dependencies, destructive behavior, and acceptance criteria. Deprioritize cosmetics, speculative features, and reversible implementation details.
 
-When useful, give concrete options. Clearly label a recommendation and its consequence; never turn a recommendation into a hidden decision. Present questions and visual models through the active host-native surface only when the content merits it; keep controls actionable, responses conversationally answerable, and unsubmitted UI selections non-binding. Read [grilling-and-modeling.md](references/grilling-and-modeling.md) for question selection, vocabulary, state, diagram, and completion rules.
+When useful, give concrete options. Clearly label a recommendation and its consequence; never turn a recommendation into a hidden decision. Present questions and visual models through the active host-native surface only when the content merits it; keep controls actionable, responses conversationally answerable, and unsubmitted UI selections non-binding. Read [grilling-and-modeling.md](references/grilling-and-modeling.md) for question selection, numbering, vocabulary, state, diagram, and completion rules.
+
+**Number every question by hand.** Each question carries a permanent number across all rounds, written into the question's own text ("Question 6"), whether it appears in chat, an Artifact, a review page, or a form. Take the next number from the running total in `PROJECT.md`. Never renumber, never reuse a number, and never leave the number to a numbered list, a form, or a page that numbers its own items. Open each round with its range and the running total ("Questions 5 to 8; 8 asked so far, budget 20"). A comment box is not a question and takes no number.
+
+**Let the user step outside the options.** Every question offers its listed options, a way to answer in the user's own words, and a comment field. A comment can override the selected option, so read it before acting on the selection. Show informational material (a recommendation, a model, a summary) as information with an optional comment; do not force it into approve-or-reject verdicts. [presentation-and-interaction.md](references/presentation-and-interaction.md) has the rules.
 
 After every round:
 
-1. Rewrite `PROJECT.md` coherently; do not append a conversation transcript.
+1. Rewrite `PROJECT.md` coherently; do not append a conversation transcript. Record the round's question numbers and the new running total.
 2. Update `GLOSSARY.md` (or its mapped glossary) **only** when a new domain term has become canonical; do not dump answers into it.
-3. Append or supersede only consequential ADR entries.
+3. Append or supersede only consequential ADR entries, citing the question numbers they came from.
 4. Park useful deferred ideas immediately.
 5. Update the living model when entities, relationships, flows, states, systems, or storage boundaries change.
 6. Refresh any useful in-chat/Artifact visual from canonical understanding; never let a temporary UI become the only copy of a decision.
@@ -112,3 +116,5 @@ Verify ticket acceptance criteria and repository-standard tests before marking w
 9. Stop grilling when remaining decisions are inexpensive and reversible.
 10. Finish with a synchronized, executable pack rather than a discussion transcript.
 11. Name every human action against its ticket before the build reaches it. A human action is only what needs the user's identity, money, a judgement not yet given, legal acceptance or hands; the steps a recorded decision covers are done and reported afterwards.
+12. Number every question by hand, in its own text, from the running total in `PROJECT.md`. A number is never renumbered, reused or left to automatic list numbering.
+13. Every question can be answered outside its options and carries a comment field. Read the comment before acting on the selected option, and do not turn information into approve-or-reject verdicts.

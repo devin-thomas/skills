@@ -12,7 +12,7 @@ Grill's historical `Context.md` was **broader** than Matt's glossary: it stored 
 
 - `GLOSSARY.md`: only canonical domain terms (brief definitions and optionally `_Avoid_` synonyms). Create lazily when a term is settled.
 - `GLOSSARY-MAP.md`: optional pointer to multiple bounded per-domain `GLOSSARY.md` files, not a dumping ground.
-- `PROJECT.md`: living project brief, constraints, agreed behavior, open questions, question/round count, models and explicit workflow preferences.
+- `PROJECT.md`: living project brief, constraints, agreed behavior, open questions, question/round count with each round's question numbers, models and explicit workflow preferences.
 - Keep `ADR.md`, `Ideas.md`, `SPEC.md`, and tickets as before; preserve compatible alternative ADR or ticket layouts.
 
 ## Migrating an existing repository
