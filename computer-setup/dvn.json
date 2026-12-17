@@ -63,7 +63,7 @@
     {
       "key": "setup-manifest",
       "path": "computer-setup.manifest.json",
-      "gitBlobSha": "53fc6665440062cf8b3e3f671b41e476cf9602de",
+      "gitBlobSha": "9f6db97c1330b85b2eb46e828ab264b2c6dc3bde",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"
