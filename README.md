@@ -24,7 +24,7 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Delegate a bounded task or hand off an agent session | [agent-cli](agent-cli/SKILL.md) | Supported vendor CLI workflow with separate execution, output and handoff evidence |
 | Preserve plans and verification history | [immutable-reports](immutable-reports/SKILL.md) | Append-only snapshots and a mutable evidence-linked index |
 | Finish setup that needs a third-party dashboard's values | [credential-handoff](credential-handoff/SKILL.md) | One human login, then values captured, routed to their destinations and verified without being shown |
-| Follow my coding conventions | [style](style/SKILL.md) | Report of guide deviations (starter.uppercut-labs.com/style); `refactor` applies them |
+| Follow my coding conventions | [style](style/SKILL.md) | Code refactored to the guide (starter.uppercut-labs.com/style), or a report of deviations when you ask for an audit |
 | Build or refine account interfaces | [branded-sign-in](branded-sign-in/SKILL.md) | Branded auth methods, account linking across sign-in methods, authorization screens that show the requesting app, original logo geometry and browser acceptance |
 | Build branded agent handoffs | [agent-prompt](agent-prompt/SKILL.md) | Short guide-backed prompts, authentic product marks, host styling with optional defaults |
 | Make a web UI look and behave finished | [better-ui](better-ui/SKILL.md) | The full run before and after building any web UI: a component foundation, library choices, components built to their behaviour contracts, interface-guideline and polish checks, closed by a gate script |

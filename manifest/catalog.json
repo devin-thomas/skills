@@ -181,10 +181,10 @@
     {
       "id": "style",
       "title": "Style",
-      "summary": "Scan code against the matching Starter Pack style guide and report changes, or apply them with refactor.",
+      "summary": "Refactor code to the matching Starter Pack style guide and run the checks, or audit it and report changes without editing.",
       "category": "build",
       "order": 7,
-      "version": "1.1.2",
+      "version": "1.2.0",
       "relatedSkills": [],
       "prerequisites": []
     },
