@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.1.0",
+  "packageVersion": "2.2.0",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",
@@ -233,15 +233,15 @@
       }
     },
     "computer-setup": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "computer-setup/"
       },
-      "tree": "9baab21c37155ac53ad65496f7693e16e0591c7c",
+      "tree": "fbb754d26525ea256334caf14e14512e8edfa01c",
       "files": {
         "SKILL.md": "20bde0995cb31e263e78c062a490889fe32ee3cc",
-        "dvn.json": "fcb5259b91c054028c34bf029f674b778997dfad"
+        "dvn.json": "5a647a0c2266232b1ff9204eac3635fbd804cd88"
       }
     },
     "credential-handoff": {
@@ -778,42 +778,42 @@
       }
     },
     "review-page": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "review-page/"
       },
-      "tree": "045fd3dc58df99fa5d163b1e64580765ee8c4125",
+      "tree": "e46aa43a6417979e7590b1829eaa6b0579116852",
       "files": {
         "LICENSE": "96315711128c98716a8caf78a1a834874aeb57d5",
-        "SKILL.md": "c47f9a295856767a5f3a9f8cefa595ee071dcfc3",
+        "SKILL.md": "2ee9ac1bbceb67c63870f381a8ee5fa1c8f11054",
         "agents/openai.yaml": "1227696c6baac97b176f9486d73d050210a70101",
-        "dvn.json": "96a05ab61be01a30f72525aec5ebc2432dc58270"
+        "dvn.json": "25ad0109f08d1858eb2304f60a1fad154ef67fbc"
       }
     },
     "starter-pack": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "starter-pack/"
       },
-      "tree": "91dbd6e9f00002d019689474e268493bfff91b05",
+      "tree": "e793c4b680f65cb58cc8b5f9104f644dc2df99b0",
       "files": {
         "SKILL.md": "14fe27784b072eae1e554ffaf38f7865d7feb605",
-        "dvn.json": "a5a4eefc307b664ad9b63776ebf9e2eee40e2e11"
+        "dvn.json": "7f691b75753d7943f48bb00ec664064855a2bbed"
       }
     },
     "style": {
-      "version": "1.1.2",
+      "version": "1.2.0",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "style/"
       },
-      "tree": "43fa2527e25b969ae71359f97d082acf4145ab3d",
+      "tree": "40c737f8ccb424664c37178e77173dc7292d4ada",
       "files": {
-        "SKILL.md": "6d52812e9b753e06b1efbf6023bb9a7c0d81a75b",
-        "agents/openai.yaml": "76a0c5b468c9af21f8605bbdb49f74f043b26c0e",
-        "dvn.json": "7c5587ea9a39edd21680498441a0b4b7fe34f608"
+        "SKILL.md": "a2e42132f74bea8948360dbe936891b813944b9c",
+        "agents/openai.yaml": "35334752745efb4e88c4c1d5064c90acf3349c55",
+        "dvn.json": "26f114ab522282243b1615494185ae00b2d569ea"
       }
     },
     "subagent-orchestration": {

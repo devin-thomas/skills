@@ -1,11 +1,10 @@
 name: Skills CLI
 
 # Advisory only. Release acceptance uses the local gate (distribution/release-gate.mjs), never this workflow.
+# It runs only when dispatched by hand, because its jobs use GitHub-hosted runners.
 # No hosted Mac runners: macOS is covered by running the local gate on a self-hosted Mac.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   package:

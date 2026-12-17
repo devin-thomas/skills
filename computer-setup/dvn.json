@@ -23,7 +23,7 @@
     {
       "key": "progress-schema",
       "path": "starter-progress.schema.json",
-      "gitBlobSha": "9c8964dbe43a37998f6c79f17fea845e9de07e34",
+      "gitBlobSha": "a1815a86db3aa6b6c110a3fe66daf81f6f90cc0f",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/schemas"

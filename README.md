@@ -24,7 +24,7 @@ For guided onboarding, start at [Starter Pack](https://starter.uppercut-labs.com
 | Delegate a bounded task or hand off an agent session | [agent-cli](agent-cli/SKILL.md) | Supported vendor CLI workflow with separate execution, output and handoff evidence |
 | Preserve plans and verification history | [immutable-reports](immutable-reports/SKILL.md) | Append-only snapshots and a mutable evidence-linked index |
 | Finish setup that needs a third-party dashboard's values | [credential-handoff](credential-handoff/SKILL.md) | One human login, then values captured, routed to their destinations and verified without being shown |
-| Follow my coding conventions | [style](style/SKILL.md) | Report of guide deviations (starter.uppercut-labs.com/style); `refactor` applies them |
+| Follow my coding conventions | [style](style/SKILL.md) | Code refactored to the guide (starter.uppercut-labs.com/style), or a report of deviations when you ask for an audit |
 | Build or refine account interfaces | [branded-sign-in](branded-sign-in/SKILL.md) | Branded auth methods, account linking across sign-in methods, authorization screens that show the requesting app, original logo geometry and browser acceptance |
 | Build branded agent handoffs | [agent-prompt](agent-prompt/SKILL.md) | Short guide-backed prompts, authentic product marks, host styling with optional defaults |
 | Make a web UI look and behave finished | [better-ui](better-ui/SKILL.md) | The full run before and after building any web UI: a component foundation, library choices, components built to their behaviour contracts, interface-guideline and polish checks, closed by a gate script |
@@ -61,7 +61,7 @@ Use the host's supported installation mechanism; for Codex, skill-installer is o
 
 The portable skill content targets **Codex, Claude Code, Grok Build (formerly Cursor), Google Antigravity, and Grok Bot**. Grok Bot can load project skills while working in a repository; its chat-wide private library is a separate account surface. Grok Build's desktop app and `grok` CLI both read `.agents/skills`. See [host compatibility](docs/host-compatibility.md) for researched paths and the native acceptance boundary.
 
-The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@2.1.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
+The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@2.2.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
 
 Agent Prompt's [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) gives the npm installation command.
 

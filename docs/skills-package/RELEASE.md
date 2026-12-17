@@ -4,6 +4,23 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.2.0
+
+<!-- prose for 2.2.0: what this release means for users -->
+Style 1.2.0 adds the C and C++ guides, so it now covers eleven languages and frameworks. C is Uppercut Engine's approved C23 guide, C001–C039. C++ has 52 rules, CPP001–CPP052, that start from the C rules. The `cpp` stage also loads C.
+
+Style now refactors an existing codebase to the guide by default and runs the project's checks. Ask for an audit to get a report without edits.
+
+Starter Pack 1.2.1 and Computer Setup 1.2.1 pin the current learner progress schema, which now records the companion app.
+<!-- end of prose for 2.2.0 -->
+
+Generated from `manifest/catalog.lock.json` against v2.1.0:
+
+- Skills added: none
+- Skills changed: `starter-pack` 1.2.0 to 1.2.1, `computer-setup` 1.2.0 to 1.2.1, `style` 1.1.2 to 1.2.0, `review-page` 1.0.0 to 1.0.1
+- Skills retired: none
+- Unchanged: 31 skills keep their version
+
 ## 2.1.0
 
 <!-- prose for 2.1.0: what this release means for users -->
