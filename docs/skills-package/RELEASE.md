@@ -4,6 +4,27 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.3.0
+
+<!-- prose for 2.3.0: what this release means for users -->
+Grill to Build 1.4.0 numbers every question and lets every question be answered outside its options.
+
+Each discovery question carries a permanent number written into its own text, such as "Question 6", in chat, an Artifact, a review page or a form. The number comes from the running total in `PROJECT.md`, is never renumbered or reused, and is never left to a list or form that numbers its own items. `PROJECT.md` records each round's question numbers and the running total, and answers and decision records cite them. A comment box is a comment, not a numbered question.
+
+Every question now lets the user answer in their own words and add a comment. A comment can override the selected option and is read before acting on it. Information such as a recommendation or a summary is shown as information, not forced into approve-or-reject verdicts.
+
+Starter Pack 1.2.2 and Computer Setup 1.2.2 declare the same version in their SKILL.md frontmatter as in the catalog, so the course site can take the release.
+
+Review Page 1.1.0 documents the review page kit's 1.2.0 fields. Authors set a question's `number` by hand from the project's running total, keep the Something else choice and the question comment on, mark information-only items with `verdict: false` so they carry no Approve or Needs changes, and read `comments` and `other` before acting on a selected option.
+<!-- end of prose for 2.3.0 -->
+
+Generated from `manifest/catalog.lock.json` against v2.2.0:
+
+- Skills added: none
+- Skills changed: `starter-pack` 1.2.1 to 1.2.2, `computer-setup` 1.2.1 to 1.2.2, `grill-to-build` 1.3.0 to 1.4.0, `review-page` 1.0.1 to 1.1.0
+- Skills retired: none
+- Unchanged: 31 skills keep their version
+
 ## 2.2.0
 
 <!-- prose for 2.2.0: what this release means for users -->

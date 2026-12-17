@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "grill-to-build",
-  "skillBlobSha": "40fd69d7eabf22cca3ab9374c92401df1690be11",
+  "skillBlobSha": "a613ed7a3cd27668bc1ef7a098485d52f0c332fd",
   "auditComplete": true,
   "resources": [
     {
       "key": "artifact-contracts",
       "path": "references/artifact-contracts.md",
-      "gitBlobSha": "32f4bb41381afef50b8c1035865cb0520a5fba75",
+      "gitBlobSha": "96de19c46a6f5dd4df69e0e5138c5d46054d95f0",
       "required": "stage",
       "stages": [
         "discovery",
@@ -21,7 +21,7 @@
     {
       "key": "migration-from-context",
       "path": "references/migration-from-context.md",
-      "gitBlobSha": "0f4da34e4bb13554af299a329eeffc345b395f7c",
+      "gitBlobSha": "3e39192e6d9263c4838d38ded2f01b2fcc8b34c8",
       "required": "stage",
       "stages": [
         "discovery",
@@ -32,7 +32,7 @@
     {
       "key": "presentation-and-interaction",
       "path": "references/presentation-and-interaction.md",
-      "gitBlobSha": "02af43261d0a9452b5e739098a6621273f016475",
+      "gitBlobSha": "4b8a2cd8a629f3721a375a6c31be5fe847c339b6",
       "required": "stage",
       "stages": [
         "discovery",
@@ -60,7 +60,7 @@
     {
       "key": "grilling-and-modeling",
       "path": "references/grilling-and-modeling.md",
-      "gitBlobSha": "3119e538233af0a83e008b9defb4c23d614ed524",
+      "gitBlobSha": "143f4025d4b4e22168d84f98956802fd79dde392",
       "required": "stage",
       "stages": [
         "discovery",
@@ -102,7 +102,7 @@
     {
       "key": "readme",
       "path": "README.md",
-      "gitBlobSha": "c2f7426d3f775d9f8464660faf1287c8e8e1b146",
+      "gitBlobSha": "86dd668ff349218a03b78365953c13ddd53119b4",
       "required": "optional"
     },
     {

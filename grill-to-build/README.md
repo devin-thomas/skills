@@ -24,6 +24,8 @@ Without a setup question, Grill chooses the richest **useful** presentation the 
 
 The agent must check actual host capabilities; it cannot assume a Claude Code terminal offers Claude Artifacts or that every ChatGPT client supports identical native controls. If richer presentation is unavailable, fall back silently to the next supported option. Do not ask the user to choose a presentation tool unless they request a non-default path that needs clarification. Short conversational questions remain preferable to needlessly large forms.
 
+**Numbered questions and open answers.** Every question carries a permanent number written into its text ("Question 6") on every surface, assigned by hand from the running total in `PROJECT.md`, never renumbered or reused. Each question also lets the user answer outside the listed options and add a comment, and a comment can override the selected option. Information, such as a recommendation or a summary, is shown as information and is not forced into approve-or-reject verdicts.
+
 **Presentation is not persistence.** The source for the living model stays editable and portable, defaulting to Markdown/Mermaid in `PROJECT.md`. Choosing a host-native UI does not change `PROJECT.md`, `GLOSSARY.md`, ADR, Ideas, SPEC, or tickets. An explicit user choice of Graphviz DOT, Figma/FigJam, Excalidraw, diagrams.net, Markdown/Mermaid, or no persistent diagram overrides the model-source default. **No persistent diagram** can coexist with an intelligent in-chat model visualization; an explicit **no diagrams anywhere** instruction suppresses even in-chat visuals.
 
 For shared preferences, use project-root `grill-to-build.preferences.md` or skill-root `PREFERENCES.md`; overrides in current instructions or `PROJECT.md` take priority. Old `Diagram format: ...` settings continue to apply to living-model sources. The selected editable source remains a hard constraint. Do not replace it with an AI-generated look-alike; image generation requires explicit selection as the source/output method. `Excalidraw to PNG` means author the native editable Excalidraw scene, then render it.
@@ -44,6 +46,7 @@ External integrations can be appropriate when collaborative editing matters, but
 
 - Existing project meaning and compatible ADR/ticket layouts are preserved; legacy Context filenames require explicit migration.
 - Product questions stay within five rounds or twenty questions by default; unresolved material choices remain explicit blockers.
+- Question numbers are permanent: `PROJECT.md` records each round's numbers and the running total, and answers and ADR entries cite them.
 - External diagrams have a textual counterpart, so collaborators can use the pack without service access.
 - Invoking the skill does not itself authorize publishing, deployment, paid tools, or public sharing.
 - No personal account identifiers, local absolute paths, or credentials are required.
@@ -61,6 +64,11 @@ Before changing the workflow, review these cases against the entry point and ref
 | Simple single Grill question | Conversational prose, not a large form |
 | User types option instead of using interactive control | Fully valid response; accepted decision synchronized |
 | User clicks a control but does not submit | No accepted decision recorded |
+| Round 2 begins after four questions in round 1 | First question reads "Question 5"; `PROJECT.md` records Q1 to Q4 and Q5 onward with the running total |
+| Question withdrawn or an Artifact list reordered | No other question changes its number; the withdrawn number stays recorded |
+| Option selected, but the comment says neither fits | The comment decides; the selected option is not recorded |
+| Question with no fitting option | Answer in own words or comment only; still a valid answer |
+| Round ends with a summary of what changed | Shown as information with an optional comment, not approve or needs changes |
 | Product answers omit presentation preference | Host-native default remains; no new setup question |
 | Explicit Figma profile | Model authored in Figma when possible; ChatGPT/Claude interview presentation may remain native |
 | Figma unavailable | Preferred Figma retained; active Markdown model fallback disclosed |

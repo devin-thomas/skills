@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "computer-setup",
-  "skillBlobSha": "20bde0995cb31e263e78c062a490889fe32ee3cc",
+  "skillBlobSha": "77877232f4b000ed6d154572fb2a01983944ae49",
   "auditComplete": true,
   "resources": [
     {
@@ -63,7 +63,7 @@
     {
       "key": "setup-manifest",
       "path": "computer-setup.manifest.json",
-      "gitBlobSha": "53fc6665440062cf8b3e3f671b41e476cf9602de",
+      "gitBlobSha": "9f6db97c1330b85b2eb46e828ab264b2c6dc3bde",
       "required": "mandatory",
       "repository": "devin-thomas/starter-pack",
       "root": "public/setup"

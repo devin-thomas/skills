@@ -17,7 +17,20 @@ Use the exact uppercase `GLOSSARY.md` convention from Matt Pocock skills v1.3. I
 
 ## Project brief
 
-`PROJECT.md` is the living shared understanding that Grill's former `Context.md` actually represented. It answers what is being built, why, for whom, which behavior and constraints are agreed, what is excluded, which questions remain, how many Grill questions have been used, the workflow preferences, and the current system model.
+`PROJECT.md` is the living shared understanding that Grill's former `Context.md` actually represented. It answers what is being built, why, for whom, which behavior and constraints are agreed, what is excluded, which questions remain, how many Grill questions have been used and which numbers each round asked, the workflow preferences, and the current system model.
+
+Record discovery progress as the running total plus, for each round, the question numbers asked and where each stands. Numbers are assigned by hand, never renumbered or reused, and a withdrawn question keeps its number (see [grilling-and-modeling.md](grilling-and-modeling.md#numbering-questions)). A free-text comment is not a question and is not counted.
+
+```md
+## Discovery progress
+
+Questions asked: 8 (the next is Question 9). Budget: 20 questions in 5 rounds.
+
+| Round | Questions | State |
+| --- | --- | --- |
+| 1 | Q1 to Q4 | All answered |
+| 2 | Q5 to Q8 | Q5, Q6 and Q8 answered; Q7 open |
+```
 
 Keep it descriptive rather than argumentative. Rewrite sections so it remains coherent and current. Include a visual model only when it materially clarifies the product, domain, state, flow, or system boundary. Link an external editable artifact from `PROJECT.md` when the chosen format does not embed in Markdown. Reference terms from `GLOSSARY.md` instead of redefining them.
 
@@ -34,6 +47,8 @@ Do not create ADRs for trivial implementation details. Use this shape:
 
 **Status:** Accepted | Superseded | Rejected | Proposed
 
+**Questions:** Q5, Q6 (the numbered discovery questions it came from; omit when it came from none)
+
 **Decision:** What was decided.
 
 **Rationale:** Why.
@@ -41,7 +56,7 @@ Do not create ADRs for trivial implementation details. Use this shape:
 **Consequences:** What follows.
 ```
 
-Preserve repository conventions if an existing ADR uses a compatible structure. Supersede earlier entries rather than rewriting their history.
+Preserve repository conventions if an existing ADR uses a compatible structure; where it has no place for the line, cite the question numbers in the rationale. Supersede earlier entries rather than rewriting their history.
 
 ## Ideas
 

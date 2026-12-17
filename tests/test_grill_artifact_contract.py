@@ -111,6 +111,49 @@ class GlossaryContractTests(unittest.TestCase):
         self.assertIn("before anything is put to the user", step4)
         self.assertIn("State each uncertainty that remains once", step4)
 
+    def test_questions_are_numbered_by_hand_and_cited(self):
+        skill = read("grill-to-build/SKILL.md")
+        grilling = read("grill-to-build/references/grilling-and-modeling.md")
+        presentation = read("grill-to-build/references/presentation-and-interaction.md")
+        contracts = read("grill-to-build/references/artifact-contracts.md")
+        readme = read("grill-to-build/README.md")
+        for name, body in (("SKILL.md", skill), ("presentation", presentation), ("README", readme)):
+            with self.subTest(file=name):
+                self.assertIn("Question 6", body)
+        section = grilling[grilling.index("## Numbering questions"):grilling.index("## Selecting questions")]
+        for item in (
+            "running total",
+            "Write the number into the question's own text",
+            "Never renumber and never reuse",
+            "numbered list",
+            "A comment box is not a question",
+            "Cite the number in the answer",
+            "Never restart at 1",
+        ):
+            with self.subTest(item=item):
+                self.assertIn(item, section)
+        self.assertIn("Q1 to Q4", contracts)
+        self.assertIn("**Questions:**", contracts)
+        self.assertIn("Number every question by hand", skill)
+
+    def test_every_question_can_be_answered_outside_its_options(self):
+        skill = read("grill-to-build/SKILL.md")
+        presentation = read("grill-to-build/references/presentation-and-interaction.md")
+        readme = read("grill-to-build/README.md")
+        for name, body in (("SKILL.md", skill), ("presentation", presentation), ("README", readme)):
+            with self.subTest(file=name):
+                self.assertIn("comment", body.lower())
+                self.assertRegex(body, r"approve[- ]or[- ]reject|approve or needs changes")
+        for item in (
+            "comment field on every question",
+            "Read the comment before acting on a selection",
+            "the comment states the decision",
+            "Do not force information into verdicts",
+            "A comment alone is a valid answer",
+        ):
+            with self.subTest(item=item):
+                self.assertIn(item, presentation)
+
     def test_no_active_context_as_glossary_claims(self):
         files = (
             "grill-to-build/SKILL.md",
