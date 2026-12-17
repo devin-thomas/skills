@@ -1,8 +1,8 @@
 ---
 name: starter-pack
 description: Start, resume, or inspect Starter Pack learner progress; route the current phase to its focused resources.
-version: 1.2.0
-updated: 2026-12-08
+version: 1.2.2
+updated: 2026-12-17
 ---
 
 # Starter Pack

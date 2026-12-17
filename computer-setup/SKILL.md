@@ -1,8 +1,8 @@
 ---
 name: computer-setup
 description: Prepare or resume the Starter Pack computer baseline with approved capability installs, cross-context command checks, private saving, file transfer, and actual phone-to-harness control.
-version: 1.2.0
-updated: 2026-12-08
+version: 1.2.2
+updated: 2026-12-17
 ---
 
 # Computer Setup
