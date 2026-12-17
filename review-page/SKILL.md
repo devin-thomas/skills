@@ -1,6 +1,6 @@
 ---
 name: review-page
-description: Put finished work on a phone-friendly review page where a person watches, listens or opens each item, marks it approved or needing changes with a note, and answers any decisions, then read those answers back. Use after producing videos, renders, images, audio, running apps, builds or files for a person to check, when asked to send work for review, or when a list of items needs the person's verdicts.
+description: Put finished work on a phone-friendly review page where a person watches, listens or opens each item, comments on it, marks it approved or needing changes where a verdict is asked for, and answers any decisions in the offered options or in their own words, then read those answers back. Use after producing videos, renders, images, audio, running apps, builds or files for a person to check, when asked to send work for review, or when a list of items needs the person's verdicts.
 ---
 
 # Review Page
@@ -31,7 +31,7 @@ Create `review.json` in a folder that also holds the media (paths in `src`, `pos
   "title": "Spring promo cuts",
   "summary": "I made three cuts of the promo at 60 fps. Choose which ones you want me to publish.",
   "questions": [
-    {"id": "caption-style", "prompt": "Which caption style should I use?", "type": "choice",
+    {"id": "caption-style", "number": 6, "prompt": "Which caption style should I use?", "type": "choice",
      "options": [{"value": "bold", "label": "Bold", "detail": "My recommendation"}, {"value": "plain", "label": "Plain"}],
      "default": "bold",
      "media": [{"kind": "image", "src": "caption-bold.png", "caption": "Bold"}]}
@@ -41,7 +41,9 @@ Create `review.json` in a folder that also holds the media (paths in `src`, `pos
      "status": "I'll publish this Friday if you approve it.", "facts": ["0:42", "1080x1920", "60 fps"],
      "sections": [{"heading": "Suggested title", "text": "Spring, in 42 seconds", "copy": true}]},
     {"id": "preview", "kind": "link", "title": "Preview", "href": "https://preview.example.com/",
-     "status": "I deployed this preview. If you approve it, I'll publish this build. Opening it takes you outside this page."}
+     "status": "I deployed this preview. If you approve it, I'll publish this build. Opening it takes you outside this page."},
+    {"id": "recording-notes", "kind": "link", "title": "Recording notes", "href": "https://notes.example.com/spring", "verdict": false,
+     "status": "I wrote down what changed between the recordings. I don't need a verdict on this."}
   ],
   "footer": "I cut these from the spring recordings."
 }
@@ -49,6 +51,9 @@ Create `review.json` in a folder that also holds the media (paths in `src`, `pos
 
 - **One item per deliverable**, `kind` one of `video`, `image`, `audio`, `link`, `file`. A `link` item takes `href` instead of `src`.
 - **Questions only for real decisions** the work cannot continue without. Give each a `default` holding your recommendation, so one tap confirms it. When a `detail` marks that recommendation, write "My recommendation". Question types are `choice`, `multi` and `text`. The prompt names the decision you are asking them to make, as the example does.
+- **Number every question by hand.** `number` is the question's running number across the whole discovery, not its position on this page, and the page shows it as "Question 6". Read the last number the project used, continue from it on every page and round, and record the last one you used. Set it on every question, every time. The kit never computes or renumbers it, so do not drop a number to tidy a sequence and do not reuse one.
+- **Keep the opt-out and the comment on.** The kit gives every `choice` and `multi` question a "Something else" choice with a text box for the reviewer's own answer, and every question a comment box. Leave `allowOther` and `allowComment` at their default (on) unless a question truly has no other answer. The reviewer is never forced into your options, and a question is not a verdict.
+- **Ask for a verdict only where they can approve or send the work back.** An item that only informs (background, a report, a status) takes `"verdict": false`: no Approve or Needs changes, and the comment box stays. Say in its `status` that you don't need a verdict.
 - **Status and facts decide the verdict.** Status says what you will do if they approve, or what you changed, in the perspective above. Facts stay short: duration, resolution, size. Use `sections` for tables, lists, or text they may copy.
 - **Write every owner-facing sentence in that perspective:** `summary`, item `status`, question `prompt`, a `detail` that is your recommendation, section prose where you are speaking, a media `caption` that states what you did, `footer`, a notice that a link opens outside the page, and an index entry's `status`. A caption, table cell, `detail`, list entry, download `label`, or `alt` that only names a measurement or a choice stays a short label. Text they will publish, such as the example's suggested title, stays in the words they would publish.
 - **Plain text only.** Every string is rendered as text. Leave secrets, tokens and private paths out of the manifest and the media folder; anyone who can reach the page can read them.
@@ -93,9 +98,9 @@ The reviewer's Send button saves everything at once. Read it from the serving ma
 - `GET http://127.0.0.1:<n>/<id>/api/review` returns the manifest with the latest answers.
 - `<dir>/answers.json` holds the latest answers; `<dir>/answers.jsonl` keeps every submission with its timestamp.
 
-Answers hold `verdicts` (`approved` or `changes` per item id), `notes` per item id, and `answers` per question id. An item without a verdict is unreviewed; silence is not approval, and a page with no saved answers means the reviewer has not sent yet. Treat notes as the reviewer's feedback on the work.
+Answers hold `verdicts` (`approved` or `changes` per item id), `notes` per item id, `answers` per question id, `other` (the reviewer's own words, per question id, where `answers` holds `"other"`, alone for a `choice` or among the values for a `multi`) and `comments` per question id. An item without a verdict is unreviewed, and an item with `verdict: false` never has one; silence is not approval, and a page with no saved answers means the reviewer has not sent yet. Treat notes and comments as the reviewer's feedback. Read `comments` and `other` before acting on a selected option: a comment can override the option they picked, and "Something else" text is their answer.
 
-Complete when every item and question is classified as answered, approved, needing changes, or unanswered.
+Complete when every item and question is classified as answered, approved, needing changes, or unanswered, and every comment has been read against the option it sits under.
 
 ## 7. Act on the verdicts
 
@@ -116,10 +121,11 @@ Complete when the URL no longer serves, `answers.json` says archived, and the me
 ## Completion checklist
 
 - [ ] The page exists because there was something to look at, with one item per deliverable and a question only for each real decision.
+- [ ] Every question has its running `number`, set by hand from the project's last number; the opt-out and comment are on; items that only inform have `verdict: false`.
 - [ ] Every owner-facing sentence on the page, on the index, and in the message that sends the link follows the section 2 perspective. I, me, and my mean you. You and your mean the owner. We and our are for work you and the owner genuinely share. Finished work is past tense, the decision you need is present tense, and what you will do if they approve is a conditional future that names the object and the action. That covers summaries, item statuses, question prompts, recommendation details, section prose, captions, footers, and notices that a link opens outside the page. Quoted deliverables and the owner's answer labels keep their own words. Facts and action labels stay short. The check is who acts and what an approval allows. Counting pronouns does not decide it.
 - [ ] Build exits 0; page, range request and `/api/review` succeed on loopback.
 - [ ] The reviewer's URL works from another device, reaches only the intended audience, and range requests succeed through it.
 - [ ] The link was sent with what you made, what you are waiting on, and what you will do after they answer.
-- [ ] Answers were read from `/api/review` or `answers.json`, and every item is classified.
+- [ ] Answers were read from `/api/review` or `answers.json`, comments and `other` were read before the selected options, and every item is classified.
 - [ ] Each verdict was acted on, or reported as waiting.
 - [ ] After the review: archived, server stopped by recorded name, proxy path removed, media kept.
