@@ -93,7 +93,7 @@
     {
       "key": "cpp",
       "path": "cpp.md",
-      "gitBlobSha": "b150d8166fa3f829cea7922e82d2914e652a5a66",
+      "gitBlobSha": "4c62ab8d7522b52992a64a550721bef395fa9182",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style",
