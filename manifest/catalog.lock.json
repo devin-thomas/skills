@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.3.0",
+  "packageVersion": "2.3.1",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",
@@ -804,16 +804,16 @@
       }
     },
     "style": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "style/"
       },
-      "tree": "40c737f8ccb424664c37178e77173dc7292d4ada",
+      "tree": "a5f149187aa2bd60df622bfcc74757fc9aad70d9",
       "files": {
         "SKILL.md": "a2e42132f74bea8948360dbe936891b813944b9c",
         "agents/openai.yaml": "35334752745efb4e88c4c1d5064c90acf3349c55",
-        "dvn.json": "26f114ab522282243b1615494185ae00b2d569ea"
+        "dvn.json": "04e9fa5a3e90866a2627b1c25652ca2862c2c4b1"
       }
     },
     "subagent-orchestration": {

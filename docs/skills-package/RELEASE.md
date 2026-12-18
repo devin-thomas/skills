@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.3.1
+
+<!-- prose for 2.3.1: what this release means for users -->
+Style 1.2.1 points the C++ stage at Uppercut C++ 2.0.0, which replaces the 1.0.0 that 2.2.0 shipped before its rules were decided. Functions open their brace on the same line, exceptions and RTTI are off in all first-party C++, and one size rule decides what may cross a call by value: it must fit in the smallest pointer of every target that builds the file. Namespaces are PascalCase, a type used by one file lives in a namespace named for the file, and called-now callbacks are template parameters. Every example compiles with GCC, Clang and the PS2 EE compiler.
+<!-- end of prose for 2.3.1 -->
+
+Generated from `manifest/catalog.lock.json` against v2.3.0:
+
+- Skills added: none
+- Skills changed: `style` 1.2.0 to 1.2.1
+- Skills retired: none
+- Unchanged: 34 skills keep their version
+
 ## 2.3.0
 
 <!-- prose for 2.3.0: what this release means for users -->
