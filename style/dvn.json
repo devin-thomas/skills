@@ -85,7 +85,7 @@
     {
       "key": "c",
       "path": "c.md",
-      "gitBlobSha": "3f787fae35e85ac80925d560e9eff288c3f1a4dd",
+      "gitBlobSha": "9b5b03e092c7d131c9e568fff7d44d7f655cbea2",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"

@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.3.2
+
+<!-- prose for 2.3.2: what this release means for users -->
+Style 1.2.2 points the C stage at Uppercut C 2.0.0, which replaces the 1.0.0 that put a function's brace on its own line. Every brace, a function's included, now opens on the same line (C031), and the guide's examples follow. The guide no longer carries an approval line or internal references in its header and text, matching the engine's own copy.
+<!-- end of prose for 2.3.2 -->
+
+Generated from `manifest/catalog.lock.json` against v2.3.1:
+
+- Skills added: none
+- Skills changed: `style` 1.2.1 to 1.2.2
+- Skills retired: none
+- Unchanged: 34 skills keep their version
+
 ## 2.3.1
 
 <!-- prose for 2.3.1: what this release means for users -->
