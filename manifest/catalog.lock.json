@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.3.2",
+  "packageVersion": "2.3.3",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",

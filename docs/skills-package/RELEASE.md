@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.3.3
+
+<!-- prose for 2.3.3: what this release means for users -->
+Releases now upload to npm from GitHub through trusted publishing. The npm tarball is still built and checked before the release is made, and npm receives the same file that the GitHub release carries. No skill changes in this version.
+<!-- end of prose for 2.3.3 -->
+
+Generated from `manifest/catalog.lock.json` against v2.3.2:
+
+- Skills added: none
+- Skills changed: none
+- Skills retired: none
+- Unchanged: 35 skills keep their version
+
 ## 2.3.2
 
 <!-- prose for 2.3.2: what this release means for users -->
