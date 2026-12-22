@@ -1,0 +1,54 @@
+name: Publish to npm
+
+# Publishing a GitHub release is the whole release decision. This job uploads the npm tarball attached to
+# the release through npm trusted publishing (OIDC): no npm token exists here and nobody approves the upload.
+# The tarball is built, tested and gated before the release is created, so no package code runs in this job.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Publish the attached tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          tarball=$(grep -E '^uppercut-labs-.*\.tgz$' <<<"$assets" || true)
+          if [ -z "$tarball" ]; then
+            echo "$TAG carries no npm tarball, so there is nothing to publish."
+            exit 0
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$tarball"
+          manifest=$(tar -xOzf "$tarball" package/package.json)
+          name=$(jq -r .name <<<"$manifest")
+          version=$(jq -r .version <<<"$manifest")
+          if [[ "$TAG" != *"$version" ]]; then
+            echo "::error::$tarball holds $name@$version, which does not match the tag $TAG."
+            exit 1
+          fi
+          if [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "$name@$version is already on npm."
+            exit 0
+          fi
+          # A fix to an older line must not become what `npm install` picks up.
+          latest=$(npm view "$name" version)
+          dist_tag=latest
+          if [ "$(printf '%s\n' "$latest" "$version" | sort -V | tail -1)" != "$version" ]; then
+            dist_tag="line-${version%.*}"
+          fi
+          # Provenance would claim this job built the tarball. It only uploads it.
+          npm publish "./$tarball" --access public --tag "$dist_tag" --provenance=false

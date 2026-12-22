@@ -15,8 +15,9 @@
 //
 // Publish (after that commit is merged to main): reruns the gate on the merge commit, tags
 // v<version>, creates the GitHub release with the npm tarball, the distribution artifact and their
-// SHA-256 files, publishes the tarball to npm, and compares what was published. --dry-run does
-// everything except the tag, the GitHub release and npm, and leaves the files in --out.
+// SHA-256 files, waits until npm serves the version, and compares what was published. Publishing the
+// GitHub release starts .github/workflows/publish.yml, which uploads the attached tarball to npm.
+// --dry-run does everything except the tag, the GitHub release and npm, and leaves the files in --out.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,8 +29,11 @@ import {
   externalResources, extractReleaseNotes, git, gitBlobId, insertReleaseNotes, lastReleaseTag, listTreeFiles,
   npmCommand,
   parseVersion, previousRelease, readBlobs, readJsonAt, readSources, regenerateDeclaration, releaseNotesSection,
-  remoteDefaultRef, sha256, skillFolders, skillSource, writePackageJson, writePackageLock, writeVersionMentions,
+  remoteDefaultRef, sha256, skillFolders, skillSource, waitUntil, writePackageJson, writePackageLock, writeVersionMentions,
 } from '../distribution/release-lib.mjs';
+
+const NPM_WORKFLOW = 'Publish to npm'; // the name in .github/workflows/publish.yml
+const NPM_WAIT_MINUTES = 10;
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const options = parseArguments(process.argv.slice(2));
@@ -205,7 +209,6 @@ function publish({ version, dryRun, out, sourceRepos }) {
   const notes = extractReleaseNotes(readFileSync(join(root, RELEASE_NOTES_PATH), 'utf8'), version);
   if (!notes) throw new Error(`${RELEASE_NOTES_PATH} has no section for ${version}`);
   if (!dryRun) {
-    if (run('npm', ['whoami']).status !== 0) throw new Error('npm is not signed in (npm whoami failed); sign in with the publishing account and run again');
     if (run('gh', ['auth', 'status']).status !== 0) throw new Error('gh is not signed in (gh auth status failed); set GH_TOKEN for devin-thomas/skills and run again');
   }
 
@@ -236,12 +239,13 @@ function publish({ version, dryRun, out, sourceRepos }) {
   }
   git(root, ['push', '--quiet', 'origin', `refs/tags/${tagName}`]);
   const repository = 'devin-thomas/skills';
-  const view = run('gh', ['release', 'view', tagName, '--repo', repository, '--json', 'assets']);
+  const view = run('gh', ['release', 'view', tagName, '--repo', repository, '--json', 'assets,isDraft']);
   if (view.status !== 0) {
     must(run('gh', ['release', 'create', tagName, ...assets, '--repo', repository, '--title', version, '--notes-file', notesFile, '--verify-tag']), 'gh release create');
     log(`Created the GitHub release ${tagName}`);
   } else {
-    const present = new Set(JSON.parse(view.stdout).assets.map(({ name }) => name));
+    const existing = JSON.parse(view.stdout);
+    const present = new Set(existing.assets.map(({ name }) => name));
     // Files an earlier run already uploaded must be the bytes this gate accepted, or npm would
     // receive a tarball the GitHub release does not carry.
     const uploaded = assets.filter((asset) => present.has(basename(asset)));
@@ -255,14 +259,22 @@ function publish({ version, dryRun, out, sourceRepos }) {
     const missing = assets.filter((asset) => !present.has(basename(asset)));
     if (missing.length) must(run('gh', ['release', 'upload', tagName, ...missing, '--repo', repository]), 'gh release upload');
     log(`GitHub release ${tagName} already existed; uploaded ${missing.length} missing file(s)`);
+    // An interrupted run can leave a draft, and only publishing the release starts the npm upload.
+    if (existing.isDraft) must(run('gh', ['release', 'edit', tagName, '--repo', repository, '--draft=false']), 'gh release edit');
   }
-  const published = run('npm', ['view', `${PACKAGE_NAME}@${version}`, 'version']);
-  if (published.status === 0 && published.stdout.trim() === version) log(`${PACKAGE_NAME}@${version} is already on npm; comparing it`);
-  else {
-    const tagArgs = parseVersion(version).prerelease.length ? ['--tag', 'next'] : [];
-    must(run('npm', ['publish', tarball, '--access', 'public', ...tagArgs]), 'npm publish');
-    log(`Published ${PACKAGE_NAME}@${version}`);
+  log(`Waiting for the "${NPM_WORKFLOW}" workflow to put ${PACKAGE_NAME}@${version} on npm (at most ${NPM_WAIT_MINUTES} minutes)`);
+  const served = waitUntil(() => {
+    const lookup = run('npm', ['view', `${PACKAGE_NAME}@${version}`, 'version']);
+    return lookup.status === 0 && lookup.stdout.trim() === version;
+  }, { minutes: NPM_WAIT_MINUTES, everySeconds: 15 });
+  if (!served) {
+    throw new Error([
+      `npm does not serve ${PACKAGE_NAME}@${version} after ${NPM_WAIT_MINUTES} minutes. Read the "${NPM_WORKFLOW}" run for ${tagName}: https://github.com/${repository}/actions/workflows/publish.yml`,
+      'Fix the cause and rerun that workflow run. When npm serves the version, compare it with what the gate accepted:',
+      `  node distribution/release-gate.mjs --compare "${join(outDir, 'release-record.json')}" --npm ${version}`,
+    ].join('\n'));
   }
+  log(`npm serves ${PACKAGE_NAME}@${version}`);
   const compareNpm = spawnSync(process.execPath, [join(root, 'distribution', 'release-gate.mjs'), '--compare', join(outDir, 'release-record.json'), '--npm', version], { cwd: root, stdio: 'inherit' });
   const download = mkdtempSync(join(tmpdir(), 'uppercut-skills-download-'));
   temporary.push(download);
@@ -321,6 +333,7 @@ function refuseInvalidVersion(version) {
   const parsed = parseVersion(version);
   if (!parsed) throw new Error(`${version} is not a semantic version (for example 2.0.0)`);
   if (parsed.major < 1) throw new Error(`${version} is below 1.0.0; nothing ships below 1.0.0`);
+  if (parsed.prerelease.length) throw new Error(`${version} is a prerelease; releases go to npm as full versions only (for example ${parsed.major}.${parsed.minor}.${parsed.patch})`);
 }
 
 function requireCleanTree() {
