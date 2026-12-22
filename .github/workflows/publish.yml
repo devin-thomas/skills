@@ -45,7 +45,8 @@ jobs:
             exit 0
           fi
           # A fix to an older line must not become what `npm install` picks up.
-          latest=$(npm view "$name" version)
+          # A new package has no latest yet (E404). Any other failure stops here, or an old line could become latest.
+          latest=$(npm view "$name" version 2>view.log) || grep -q E404 view.log || { cat view.log >&2; exit 1; }
           dist_tag=latest
           if [ "$(printf '%s\n' "$latest" "$version" | sort -V | tail -1)" != "$version" ]; then
             dist_tag="line-${version%.*}"
