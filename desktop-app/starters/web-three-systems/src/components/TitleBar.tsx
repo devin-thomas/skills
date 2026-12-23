@@ -1,4 +1,4 @@
-import { List, Moon, Search, Sun } from 'lucide-react';
+import { Moon, PanelRightClose, PanelRightOpen, Search, Sun } from 'lucide-react';
 import config from '../../app.config.json';
 import type { Platform } from '../bridge';
 import { SHORTCUTS, ariaKeys, keysOf } from '../state/shortcuts';
@@ -55,14 +55,16 @@ export function TitleBar({
           ))}
         </span>
       </button>
-      <Tip label={railLabel} keys={keysOf(SHORTCUTS['show-items'])}>
-        <button type="button" className="btn btn-icon only-narrow" aria-label={railLabel} aria-expanded={railOpen} onClick={onToggleRail}>
-          <List size={16} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </Tip>
       <Tip label={themeLabel} keys={keysOf(SHORTCUTS['toggle-theme'])}>
         <button type="button" className="btn btn-icon" aria-label={themeLabel} onClick={onToggleTheme}>
           {theme === 'dark' ? <Sun size={16} strokeWidth={1.75} aria-hidden="true" /> : <Moon size={16} strokeWidth={1.75} aria-hidden="true" />}
+        </button>
+      </Tip>
+      {/* The pane's own toggle, at the bar's edge on the pane's side, drawn as the systems draw
+          it: a split square whose chevron points the way the pane will move. */}
+      <Tip label={railLabel} keys={railOpen ? undefined : keysOf(SHORTCUTS['show-items'])}>
+        <button type="button" className="btn btn-icon" aria-label={railLabel} aria-controls="rail" aria-expanded={railOpen} onClick={onToggleRail}>
+          {railOpen ? <PanelRightClose size={16} strokeWidth={1.75} aria-hidden="true" /> : <PanelRightOpen size={16} strokeWidth={1.75} aria-hidden="true" />}
         </button>
       </Tip>
     </header>

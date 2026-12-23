@@ -17,7 +17,16 @@
 //   text       no text under 12 px [31]
 //   language   no banned term (qa/banned-terms.json), matched as a whole word, in any text
 //              a person can read, Details and About included [49]
-//   buttons    no filled button reads Details, Show details or OK [73]
+//   buttons    no filled button reads Details, Show details or OK [73]; no button is a bare verb
+//              whose object is missing ("Change…", "Browse…") [116]
+//   panes      a side pane that lists names has a visible show/hide button that names it, and
+//              where it sits beside the content a focusable edge (role separator) that changes
+//              its width by arrow keys and by a 40 px drag, kept after a reload [113]
+//   wheel      every slider moves with a wheel notch, by the wheel's distance rather than its
+//              count of events (ten 12 px steps move it as far as one 120 px step), and a
+//              horizontal one also with a horizontal wheel or tilt (deltaX) [114]
+//   handles    every row a person can reorder (draggable, or sortable) shows a drag handle,
+//              marked data-drag-handle [115]
 //   desktop    nothing that reads as a web form: no native range, select, number, checkbox
 //              or radio input, no title tooltip, no pointer cursor, no capitals or
 //              letter-spaced label, no blur, glow or gradient, no slogan heading [80]
@@ -52,7 +61,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { readdirSync, readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Page } from 'playwright-core';
+import type { Locator, Page } from 'playwright-core';
 import { fill, launch, load, openPage, park, readConfig, root, serve, settle } from './lib.ts';
 import type { MotionRecord, PageOptions } from './lib.ts';
 
@@ -143,6 +152,7 @@ interface Gates {
   overlay?: Record<string, { query: string | null; body: string }>;
   job?: JobGate;
   progress?: Record<string, unknown>;
+  controls?: { separators: Record<string, number[]>; sliders: Record<string, { notch: number; fine: number; tilt: number | null }> };
 }
 interface Report {
   generatedFor: string;
@@ -727,6 +737,37 @@ const PAGE_CHECKS = async (terms: BannedTerms) => {
     })
     .map(describe);
 
+  // A button names what it acts on: "Change save location", never "Change…" alone (an owner's
+  // review of an app built from this starter, 2026-12-22).
+  const bareVerb = interactive
+    .filter((el) => el.matches('button, [role="button"]'))
+    .filter((el) => /^(change|browse|choose|select|pick|set|edit|locate|rename|move)\s*(…|\.\.\.)?$/i.test(nameOf(el)))
+    .map((el) => `${describe(el)} names an action without its object`);
+
+  // A side pane that lists names is never a fixed width, and can be hidden from a button that
+  // names it (the same review: long names in a fixed playlist pane could never be read).
+  const panes: string[] = [];
+  for (const pane of document.querySelectorAll<HTMLElement>('aside, nav, [role="complementary"], [role="navigation"]')) {
+    if (!pane.querySelector('[role="listbox"], [role="list"], [role="tree"], [role="grid"], ul, ol, table')) continue;
+    if (!pane.id) {
+      panes.push(`${describe(pane)} lists names but has no id for its toggle and its edge to name`);
+      continue;
+    }
+    const id = CSS.escape(pane.id);
+    const toggle = [...document.querySelectorAll(`button[aria-controls~="${id}"][aria-expanded]`)].some(visible);
+    if (!toggle) panes.push(`${describe(pane)} has no visible show/hide button (aria-controls="${pane.id}" with aria-expanded)`);
+    const overlay = /absolute|fixed/.test(getComputedStyle(pane).position);
+    if (visible(pane) && !overlay && ![...document.querySelectorAll(`[role="separator"][aria-controls~="${id}"]`)].some((el) => visible(el) && (el as HTMLElement).tabIndex >= 0)) {
+      panes.push(`${describe(pane)} lists names at a fixed width: no focusable edge (role separator, aria-controls="${pane.id}") resizes it`);
+    }
+  }
+
+  // A row a person can reorder shows where to grab it.
+  const noHandle = [...document.querySelectorAll<HTMLElement>('[draggable="true"], [aria-roledescription="sortable"]')]
+    .filter(visible)
+    .filter((row) => ![...row.querySelectorAll('[data-drag-handle]')].some(visible))
+    .map((row) => `${describe(row)} can be reordered but shows no drag handle`);
+
   // What a person could see change on focus: only paint that exists. An outline or border color
   // counts only where a line is drawn (a color on an outline of style none is not a change, and
   // under forced colors it is the only part of a ring that still shows).
@@ -839,6 +880,9 @@ const PAGE_CHECKS = async (terms: BannedTerms) => {
     focusableCount: focusable.length,
     unnamed,
     labelNotInName,
+    bareVerb,
+    panes,
+    noHandle,
     noFocusStyle,
     notFocusable,
     smallTargets,
@@ -885,6 +929,9 @@ async function stateGates() {
         c.unnamed.forEach((t) => fail('names', `${name}/${theme}: no accessible name: ${t}`));
         c.labelNotInName.forEach((t) => fail('names', `${name}/${theme}: the accessible name does not contain the visible label: ${t}`));
         c.filledWrong.forEach((t) => fail('buttons', `${name}/${theme}: ${t}`));
+        c.bareVerb.forEach((t) => fail('buttons', `${name}/${theme}: ${t}`));
+        c.panes.forEach((t) => fail('panes', `${name}/${theme}: ${t}`));
+        c.noHandle.forEach((t) => fail('handles', `${name}/${theme}: ${t}`));
         c.webForm.forEach((t) => fail('desktop', `${name}/${theme}: ${t}`));
         c.noFocusStyle.forEach((t) => fail('focus', `${name}/${theme}: no focus-visible change: ${t}`));
         c.notFocusable.forEach((t) => fail('focus', `${name}/${theme}: cannot take focus: ${t}`));
@@ -1018,6 +1065,99 @@ async function overflowGate() {
   }
   report.gates.overflow = out;
   report.gates.stable = { sizes: SIZES.map(([l]) => l), anchors: ANCHORS, statesPerSize: Object.keys(STATES).length };
+}
+
+// ------------------------------------------------------------- controls ---
+// What a pointer and a wheel do, in every state: a side pane's edge takes the arrow keys and a
+// drag, and the width survives a reload [113]; a slider moves with the wheel by the wheel's
+// distance, and a horizontal one with a horizontal wheel or tilt too [114]. The starter has no
+// slider, so the wheel half runs on the app's own.
+
+async function controlsGate() {
+  const out: NonNullable<Gates['controls']> = { separators: {}, sliders: {} };
+  const reloaded = new Set<string>();
+  const frames = (page: Page) => page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  // A control under an open dialog or palette is out of reach in that state, and is tested in the others.
+  const reachable = (el: Locator) =>
+    el.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    });
+  for (const name of Object.keys(STATES)) {
+    await inState(name, VIEW, async (page) => {
+      const sliders = page.locator('[role="slider"]:visible:not([aria-disabled="true"])');
+      for (let i = 0; i < (await sliders.count()); i++) {
+        const slider = sliders.nth(i);
+        if (!(await reachable(slider))) continue;
+        const key = `${name}: ${(await slider.getAttribute('aria-label')) ?? `slider ${i + 1}`}`;
+        const value = async () => Number(await slider.getAttribute('aria-valuenow'));
+        // From the minimum (Home, the APG slider key), so a move can only go up.
+        const fromMin = async (move: () => Promise<void>) => {
+          await slider.focus();
+          await page.keyboard.press('Home');
+          await frames(page);
+          const min = await value();
+          const box = await slider.boundingBox();
+          if (!box) return 0;
+          await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+          await move();
+          await frames(page);
+          await page.waitForTimeout(50);
+          return (await value()) - min;
+        };
+        const notch = await fromMin(() => page.mouse.wheel(0, -120));
+        const fine = await fromMin(async () => {
+          for (let n = 0; n < 10; n++) await page.mouse.wheel(0, -12);
+        });
+        const horizontal = (await slider.getAttribute('aria-orientation')) !== 'vertical';
+        const tilt = horizontal ? await fromMin(() => page.mouse.wheel(120, 0)) : null;
+        out.sliders[key] = { notch, fine, tilt };
+        if (!(notch > 0)) fail('wheel', `${key}: a wheel notch up from its minimum does not raise it`);
+        else if (!(fine >= notch / 2 && fine <= notch * 2)) fail('wheel', `${key}: ten 12 px wheel steps move it ${fine}, one 120 px step ${notch}; the step must follow the wheel's distance`);
+        if (tilt !== null && !(tilt > 0)) fail('wheel', `${key}: a horizontal wheel or tilt to the right (deltaX) does not move it`);
+      }
+
+      const edges = page.locator('[role="separator"][aria-controls]:visible');
+      for (let i = 0; i < (await edges.count()); i++) {
+        const edge = edges.nth(i);
+        if (!(await reachable(edge))) continue;
+        const id = (await edge.getAttribute('aria-controls')) ?? '';
+        const key = `${name}: ${id}`;
+        const pane = page.locator(`[id="${id}"]`);
+        const width = async () => Math.round((await pane.boundingBox())?.width ?? 0);
+        const start = await width();
+        await edge.focus();
+        await page.keyboard.press('ArrowLeft');
+        await frames(page);
+        const left = await width();
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowRight');
+        await frames(page);
+        const right = await width();
+        const box = await edge.boundingBox();
+        if (!box) continue;
+        const x = box.x + box.width / 2;
+        const y = box.y + box.height / 2;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x - 40, y, { steps: 4 });
+        await page.mouse.up();
+        await frames(page);
+        const dragged = await width();
+        out.separators[key] = [start, left, right, dragged];
+        if (left === start || right === left) fail('panes', `${key}: the arrow keys on its edge do not change its width (${start}, ${left}, ${right} px)`);
+        if (Math.abs(dragged - right) < 20) fail('panes', `${key}: a 40 px drag of its edge changed its width by ${dragged - right} px`);
+        if (reloaded.has(id)) continue;
+        reloaded.add(id);
+        await page.waitForTimeout(350); // let the layout save
+        await page.reload();
+        await page.waitForSelector('.app');
+        const after = await width();
+        if (Math.abs(after - dragged) > 1) fail('panes', `${key}: its width of ${dragged} px came back as ${after} px after a reload`);
+      }
+    });
+  }
+  report.gates.controls = out;
 }
 
 // -------------------------------------------------------------- restore ---
@@ -1420,6 +1560,7 @@ try {
   await forcedGate();
   tokensGate();
   await overflowGate();
+  await controlsGate();
   await restoreGate();
   await journeyGate();
   await shortcutsGate();
@@ -1445,6 +1586,7 @@ console.log(`focus      ${g.focus?.focusableElementsChecked ?? 0} focus checks; 
 console.log(`forced     ${g.forced ? `${g.forced.focusableElementsChecked} focus checks in ${g.forced.stateAndThemeRuns} state and theme runs under forced colours` : 'not run'}`);
 console.log(`tokens     ${g.tokens ? `${g.tokens.linesRead} lines in ${g.tokens.filesRead} files, themes ${g.tokens.themes.join(', ')}` : 'not run'}`);
 console.log(`overflow   ${g.overflow ? Object.keys(g.overflow).length : 0} layout cases at ${SIZES.length} sizes, spill and stable checked in each`);
+console.log(`controls   ${g.controls ? `${Object.keys(g.controls.separators).length} pane edges, ${Object.keys(g.controls.sliders).length} sliders` : 'not run'}`);
 console.log(`restore    ${g.restore ? `reload ${g.restore.restoredAfterReload}, corrupt storage ${g.restore.survivesCorruptStorage}` : 'not run'}`);
 console.log(`journeys   ${g.journeys ? Object.entries(g.journeys).map(([id, j]) => `${id} ${j.steps}/${j.stepBudget} steps`).join(', ') : 'not run'}`);
 console.log(`shortcuts  ${g.shortcuts ? Object.entries(g.shortcuts).map(([p, r]) => `${p}: ${r.withShortcut} of ${r.commands} commands, ${r.worked.length} worked`).join('; ') : 'not run'}`);
