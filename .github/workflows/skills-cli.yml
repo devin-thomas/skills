@@ -1,45 +1,73 @@
 name: Skills CLI
 
 # Advisory only. Release acceptance uses the local gate (distribution/release-gate.mjs), never this workflow.
-# It runs only when dispatched by hand, because its jobs use GitHub-hosted runners.
-# No hosted Mac runners: macOS is covered by running the local gate on a self-hosted Mac.
+# macOS is covered by running the local gate on a Mac.
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skills-cli-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   package:
+    name: Package (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
-            node: '22'
+            node: 22
           - os: windows-latest
-            node: '22'
+            node: 22
           - os: ubuntu-latest
-            node: '24'
-    runs-on: ${{ matrix.os }}
+            node: 24
+    defaults:
+      run:
+        working-directory: packages/skills-cli
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: packages/skills-cli/package-lock.json
       - run: npm ci
-        working-directory: packages/skills-cli
       - run: npm test
-        working-directory: packages/skills-cli
       - run: npm run smoke
-        working-directory: packages/skills-cli
 
-  source-validation:
+  source:
+    name: Skills and catalog
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/validate-skills.py
-      - run: python3 tests/test-manifest.py
-      - run: python3 tests/test-freshness.py
+      # The release command's tests clone this checkout and read its release tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python3 -m pip install -r requirements-dev.txt
+      # The checks AGENTS.md lists before publishing.
+      - run: npm run check
       - run: python3 -m unittest discover -s tests -p 'test_grill_artifact_contract.py'
       - run: python3 -m unittest discover -s tests -p 'test_agent_cli_contract.py'
-      - run: node --test tests/pwa-helpers.test.mjs
+      - run: python3 -m unittest discover -s tests -p 'test_dvn_declarations.py'
+      - run: python3 -m unittest discover -s tests -p 'test_invocability.py'
+      - run: node --test tests/pwa-helpers.test.mjs tests/invocability.test.mjs tests/blocked-resources.test.mjs
