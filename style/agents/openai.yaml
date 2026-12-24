@@ -1,4 +1,4 @@
 interface:
   display_name: "Style"
   short_description: "Refactor or audit code against the matching style guide"
-  default_prompt: "Refactor this code to the matching style guide from starter.uppercut-labs.com/style, run the checks and report what changed."
+  default_prompt: "Refactor this code to the matching style guide from starter.uppercut-labs.com/style, run uppercut-style-check until it is clean and report what changed."
