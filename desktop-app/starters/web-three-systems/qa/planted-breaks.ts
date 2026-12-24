@@ -1,4 +1,4 @@
-// Proves each check of premium-bar rules 104 to 111 fails when its rule is broken. For every
+// Proves each check of premium-bar rules 104 to 111, 113 and 116 fails when its rule is broken. For every
 // planted break it copies the project to a throwaway folder (node_modules linked, not copied),
 // makes one edit, runs the check that is meant to catch it and requires a non-zero exit with
 // the expected message in the output. A planted break the check lets through fails this run.
@@ -144,6 +144,26 @@ const PLANTED: Planted[] = [
       { edit: { file: 'src/styles/app.css', from: '    outline: var(--focus-width) solid var(--accent);\n    outline-offset: var(--focus-offset);', to: '    outline: none;\n    box-shadow: 0 0 0 var(--focus-width) var(--accent);' } },
       { run: viteBuild, passes: true },
       { run: node('qa/audit.ts'), fails: /no visible focus change under forced colours/ },
+    ],
+  },
+  {
+    rule: 113,
+    name: 'the items pane has no edge to resize it',
+    check: 'pnpm qa:audit',
+    steps: [
+      { edit: { file: 'src/App.tsx', from: '{!narrow && railShown && <Splitter', to: '{false && <Splitter' } },
+      { run: viteBuild, passes: true },
+      { run: node('qa/audit.ts'), fails: /lists names at a fixed width/ },
+    ],
+  },
+  {
+    rule: 116,
+    name: 'a button names its action without its object',
+    check: 'pnpm qa:audit',
+    steps: [
+      { edit: { file: 'src/App.tsx', from: '                  Show all items\n', to: '                  Change…\n' } },
+      { run: viteBuild, passes: true },
+      { run: node('qa/audit.ts'), fails: /names an action without its object/ },
     ],
   },
   {

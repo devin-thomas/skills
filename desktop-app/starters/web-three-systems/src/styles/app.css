@@ -189,9 +189,21 @@
     --rail-w: var(--rail-compact);
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--rail-w);
+    /* A width the person dragged to never takes the note below 400 px. */
+    grid-template-columns: minmax(0, 1fr) min(var(--rail-w), calc(100% - 400px));
     min-height: 0;
     padding: 0 0 var(--gutter) var(--gutter);
+  }
+
+  @container app (min-width: 860px) {
+    .workspace[data-rail="hidden"] {
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: var(--gutter);
+    }
+
+    .workspace[data-rail="hidden"] > .rail {
+      display: none;
+    }
   }
 
   @container app (min-width: 1180px) {
@@ -213,10 +225,42 @@
   }
 
   .rail {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
     min-height: 0;
+  }
+
+  /* The pane's edge: an 8 px target over the seam, drawn only while it is used. */
+  .splitter {
+    position: absolute;
+    z-index: var(--z-raised);
+    top: 0;
+    bottom: var(--gutter);
+    left: -6px;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .splitter[data-side="left"] {
+    left: auto;
+    right: -6px;
+  }
+
+  .splitter::after {
+    content: "";
+    position: absolute;
+    inset: 0 3px;
+    border-radius: 1px;
+    background: transparent;
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+
+  .splitter:hover::after,
+  .splitter:active::after {
+    background: var(--stroke-2);
   }
 
   .only-narrow {

@@ -1,11 +1,12 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { Tooltip } from '@base-ui/react/tooltip';
 import { Search } from 'lucide-react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import config from '../app.config.json';
 import type { Bootstrap, DesktopBridge, Platform } from './bridge';
 import { CommandPalette, type Command } from './components/CommandPalette';
 import { ItemList, type Item } from './components/ItemList';
+import { Splitter } from './components/Splitter';
 import { StatusBar } from './components/StatusBar';
 import { TitleBar } from './components/TitleBar';
 import { Toaster } from './components/Toaster';
@@ -13,6 +14,7 @@ import { Tip, formatTime } from './components/ui';
 import { useDraft } from './state/draft';
 import { cancelExample, jobRunning, runExample, useJob, useTool } from './state/job';
 import { SHORTCUTS, keysOf, matches, type CommandId } from './state/shortcuts';
+import { read, write } from './state/storage';
 import { toast } from './state/toast';
 
 // The starter screen: a note with a title and a body, beside a 10,000-row list
@@ -62,6 +64,18 @@ function useNarrow() {
   );
 }
 
+// The side pane's width and whether it is hidden, saved so the window opens as it was left.
+const LAYOUT_KEY = `${config.storagePrefix}.layout.v1`;
+interface Layout {
+  railWidth: number | null;
+  railHidden: boolean;
+}
+function readLayout(): Layout {
+  const saved = read<Partial<Layout>>(LAYOUT_KEY);
+  const width = saved?.railWidth;
+  return { railWidth: typeof width === 'number' && Number.isFinite(width) ? width : null, railHidden: saved?.railHidden === true };
+}
+
 export const FIELD = { title: 'field-title', body: 'field-body', filter: 'rail-filter' } as const;
 // Focus moves in the same turn as the key that asked for it, so keys typed
 // straight after a shortcut land in the new field. Only an element that is not
@@ -97,13 +111,24 @@ export function App({ boot, desktop, platform }: { boot: Bootstrap; desktop: Des
   const tool = useTool();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
+  const [layout, setLayout] = useState(readLayout);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [filter, setFilter] = useState('');
   const [items] = useState(() => makeItems(10_000));
 
   const query = filter.trim().toLowerCase();
   const rows = query ? items.filter((item) => item.label.toLowerCase().includes(query)) : items;
-  const railShown = narrow ? railOpen : true;
+  // Narrow, the pane opens over the note; wide, it sits beside it unless the person hid it.
+  const railShown = narrow ? railOpen : !layout.railHidden;
+
+  useEffect(() => {
+    write(LAYOUT_KEY, layout);
+  }, [layout]);
+
+  function toggleRail() {
+    if (narrow) setRailOpen(!railOpen);
+    else setLayout({ ...layout, railHidden: !layout.railHidden });
+  }
 
   function clearNote() {
     const before = draft;
@@ -120,7 +145,8 @@ export function App({ boot, desktop, platform }: { boot: Bootstrap; desktop: Des
       setRailOpen(false);
       return;
     }
-    setRailOpen(true);
+    if (narrow) setRailOpen(true);
+    else if (layout.railHidden) setLayout({ ...layout, railHidden: false });
     focusField(FIELD.filter);
   }
 
@@ -207,9 +233,13 @@ export function App({ boot, desktop, platform }: { boot: Bootstrap; desktop: Des
           railOpen={railShown}
           onToggleTheme={toggleTheme}
           onOpenPalette={() => setPaletteOpen(true)}
-          onToggleRail={() => setRailOpen(!railOpen)}
+          onToggleRail={toggleRail}
         />
-        <div className="workspace">
+        <div
+          className="workspace"
+          data-rail={railShown ? undefined : 'hidden'}
+          style={layout.railWidth === null ? undefined : ({ '--rail-w': `${layout.railWidth}px` } as CSSProperties)}
+        >
           <main className="card">
             <div className="row focus-mark">
               <label className="row-label" htmlFor={FIELD.title}>
@@ -246,7 +276,8 @@ export function App({ boot, desktop, platform }: { boot: Bootstrap; desktop: Des
             </footer>
           </main>
 
-          <aside className="rail" data-open={railShown} inert={!railShown} aria-label="Items">
+          <aside id="rail" className="rail" data-open={railShown} inert={!railShown} aria-label="Items">
+            {!narrow && railShown && <Splitter controls="rail" side="right" label="Width of items" min={240} room={400} onWidth={(railWidth) => setLayout({ ...layout, railWidth })} />}
             <div className="focus-mark relative flex h-11 flex-none items-center gap-2.5 px-4">
               <Search size={16} strokeWidth={1.75} className="flex-none text-fg-3" aria-hidden="true" />
               <input

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "desktop-app",
-  "skillBlobSha": "e77bf4504b06f71c2aefdc4bdbe0ec3c09dd5165",
+  "skillBlobSha": "56dc8509e41044acd0a7b41a9c2d72ae3775b97c",
   "auditComplete": true,
   "resources": [
     {
@@ -53,7 +53,7 @@
     {
       "key": "premium-bar",
       "path": "references/premium-bar.md",
-      "gitBlobSha": "53f0d13f21ac25dd80be04d4352b283efb4b3bfe",
+      "gitBlobSha": "86c81682a0a6e5522939f03af2bd8a0f5d02868b",
       "required": "stage",
       "stages": [
         "content-app",
@@ -93,7 +93,7 @@
     {
       "key": "three-systems-readme",
       "path": "starters/web-three-systems/README.md",
-      "gitBlobSha": "3fbe95471bde0eb2580dcd59db6e705572bd8d85",
+      "gitBlobSha": "a67a797e01716d8681b03befaeafaf1bdfcb9603",
       "required": "stage",
       "stages": [
         "content-app",
