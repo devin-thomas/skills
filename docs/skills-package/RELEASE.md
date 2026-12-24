@@ -4,6 +4,21 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.4.0
+
+<!-- prose for 2.4.0: what this release means for users -->
+- **Style 1.3.0** runs `uppercut-style-check`, which decides 213 of the 384 style-guide rules in full or in part, and leaves an agent to review only the rest.
+- **Desktop app 1.0.3** covers resizable side panes, wheel input, drag handles and named buttons.
+- Releases upload to npm from GitHub through trusted publishing.
+<!-- end of prose for 2.4.0 -->
+
+Generated from `manifest/catalog.lock.json` against v2.3.2:
+
+- Skills added: none
+- Skills changed: `style` 1.2.2 to 1.3.0, `desktop-app` 1.0.2 to 1.0.3
+- Skills retired: none
+- Unchanged: 33 skills keep their version
+
 ## 2.3.3
 
 <!-- prose for 2.3.3: what this release means for users -->

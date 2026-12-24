@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.3.3",
+  "packageVersion": "2.4.0",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",
@@ -259,24 +259,24 @@
       }
     },
     "desktop-app": {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "desktop-app/"
       },
-      "tree": "461e41a24a928a1c5dedfef0ff3a6e955d65ef0d",
+      "tree": "e452f075721897e1f59dc597e86160f1057912e4",
       "files": {
         "LICENSE": "ee8787df1d2222bb716351e62993484aa6d4e980",
-        "SKILL.md": "e77bf4504b06f71c2aefdc4bdbe0ec3c09dd5165",
+        "SKILL.md": "56dc8509e41044acd0a7b41a9c2d72ae3775b97c",
         "agents/openai.yaml": "4210ea72d710ccf65b10d057007a4ebddae70cd7",
-        "dvn.json": "d612670a2487c966f10c5b68a215dfbd7fe4f171",
+        "dvn.json": "ff402955a01961fdc51efc35e26251d387c7075b",
         "references/content-app.md": "bfe4004ec2ba73200e78792b5e9b758a3f789ddb",
         "references/data-architecture-evidence.md": "30fb5722464c91ad69c82ec89b460269dacf1a1d",
         "references/data-architecture.md": "1db7cebc446203d78c0af4203ba6e11836ca55a8",
         "references/macos.md": "0596c60d1f31450ff8aff43daa25154f884e9599",
         "references/measurement.md": "a4437f425b3d1f48e73a833ef794a493248a6fb2",
         "references/packaging.md": "c6d57a1dc1567709d918a22c187addc875a8a272",
-        "references/premium-bar.md": "53f0d13f21ac25dd80be04d4352b283efb4b3bfe",
+        "references/premium-bar.md": "86c81682a0a6e5522939f03af2bd8a0f5d02868b",
         "references/release-evidence.md": "647b351f5779a5e5d5dabe104f435fcca462d036",
         "references/release.md": "9c0cc9d333f07f60cc234eef2703caf9d925522b",
         "references/tool-contract.md": "1228f5aa48715be09509a289ef413b398e982fde",
@@ -319,7 +319,7 @@
         "starters/web-three-systems/.gitattributes": "2eb9d96ab4a63fd431c56794ac646d5461c798dc",
         "starters/web-three-systems/.gitignore": "505eb8cadcc088d64ebe419141debe987759edb3",
         "starters/web-three-systems/PROVENANCE.md": "9c9e661fa4a4125480f209e0c867ca5f46c6b608",
-        "starters/web-three-systems/README.md": "3fbe95471bde0eb2580dcd59db6e705572bd8d85",
+        "starters/web-three-systems/README.md": "a67a797e01716d8681b03befaeafaf1bdfcb9603",
         "starters/web-three-systems/app.config.json": "f64ce280cb7f4574885bd08766ebc07a18260974",
         "starters/web-three-systems/docs/BRIDGE.md": "6b603e7fec3221e99e16c5d13496889a08cf0a92",
         "starters/web-three-systems/docs/DECISIONS.md": "8bd9e50e72c308f19b5aacc1cc8e30ca9aac37b1",
@@ -358,13 +358,13 @@
         "starters/web-three-systems/measure/workload.js": "3a12537cba225c088e019fa38c449dee845462ec",
         "starters/web-three-systems/package.json": "ccb7c5b9191da9d333380d8c65099d3cbe1330d0",
         "starters/web-three-systems/pnpm-lock.yaml": "31f6a60cb5f06ffafe32ce1d8508c919222eb068",
-        "starters/web-three-systems/qa/audit.ts": "ce354d4316d912bda10f17549f65367f6b35a4d0",
+        "starters/web-three-systems/qa/audit.ts": "667cd00b83a0a4a9b0b52a96b32a49688599edbf",
         "starters/web-three-systems/qa/banned-terms.json": "df8772b6f15d1df34aeac866d4f5b75130bb3305",
         "starters/web-three-systems/qa/crash-test.ts": "50f661fcf6971d8b97950f20b424cb7dce6e8309",
         "starters/web-three-systems/qa/journeys.json": "76df0f1a15d52ab18930625cd42271e6a43d7e20",
         "starters/web-three-systems/qa/kill-test.ts": "2c30d4ed56ec23ed53d21690759f9ce72b86448d",
         "starters/web-three-systems/qa/lib.ts": "799b4ebaa416b5337d982779cc1e0b6401af7c16",
-        "starters/web-three-systems/qa/planted-breaks.ts": "166b69025eea415bc40b219b556b10a62986adeb",
+        "starters/web-three-systems/qa/planted-breaks.ts": "09a47eec3069a24b7368716625534c185cb4b7ba",
         "starters/web-three-systems/qa/premium-gate.ts": "be1d5d635094f78ceb9e905203976166b74af4b9",
         "starters/web-three-systems/qa/shots.ts": "a259b2b70b35b72a6bbd1da5a5d3a9cb639140dd",
         "starters/web-three-systems/qa/theme-start.ts": "5e2886973d1d263f0cf5dbc6ad34a232ee85943c",
@@ -418,13 +418,14 @@
         "starters/web-three-systems/scripts/run-as-user.ps1": "8de3b9a352af3ff9b2e592dcf18a9aeec5e134d6",
         "starters/web-three-systems/scripts/stage.ts": "522816dcd1856e335a1ff38c8c54d41c127cd007",
         "starters/web-three-systems/shortcuts.json": "cf0e9391ded483573fcdc274ebd5e6900805f69e",
-        "starters/web-three-systems/src/App.tsx": "de95be18d4dcabd9cfec41848cb58394ce7fd1da",
+        "starters/web-three-systems/src/App.tsx": "e99e17789e3cd2981b9f0255d72dd29384b43b7d",
         "starters/web-three-systems/src/bridge.fake.ts": "2608d3a858f6755983c4a0b2e889e1c5acc9fd32",
         "starters/web-three-systems/src/bridge.ts": "d31e3b51a1cad1ec05bb602a745d08c849229fbd",
         "starters/web-three-systems/src/components/CommandPalette.tsx": "18578dee623cbbdc01ed6d1f1a2d1a1c41d7f4b9",
         "starters/web-three-systems/src/components/ItemList.tsx": "69a9c49016233255b855fbcb980b28d933e8f33a",
+        "starters/web-three-systems/src/components/Splitter.tsx": "1c19663e069078e5783ad1fc69c86517e307393a",
         "starters/web-three-systems/src/components/StatusBar.tsx": "ec88e116fca2752dd99c914d9c2c96c32d0796b3",
-        "starters/web-three-systems/src/components/TitleBar.tsx": "ab38e9cd01b5211a5b0ed89e28f5bc2c8bae9a64",
+        "starters/web-three-systems/src/components/TitleBar.tsx": "c1d30c7aba809ee3d3f1fff0ae4dc1ee2dad6c5f",
         "starters/web-three-systems/src/components/Toaster.tsx": "f57635a23d2c8a67c62409a17197df75ed3318fc",
         "starters/web-three-systems/src/components/ui.tsx": "1e5733ff952d45cfbb145f523795684ce042625f",
         "starters/web-three-systems/src/desktop.ts": "6e1dbc46e409b942fef7c430a7ef04a4707396a7",
@@ -436,7 +437,7 @@
         "starters/web-three-systems/src/state/storage.ts": "e77c9d0e2e10d461588ddba0e3789cde9ce1e2b2",
         "starters/web-three-systems/src/state/store.ts": "81be292aff0ec3be0b9eb272904d07edc2648b69",
         "starters/web-three-systems/src/state/toast.ts": "4c52497a95230c0f3456ed2118d921c59bc30931",
-        "starters/web-three-systems/src/styles/app.css": "1d2ee79653a14485118f14f2ec9a6689fe113991",
+        "starters/web-three-systems/src/styles/app.css": "862985d765cb31a3d6cbcd8c295c22f85e6dc374",
         "starters/web-three-systems/test/adapter.test.ts": "2e34e3ab0199f29504efab7b36a06873a040ae07",
         "starters/web-three-systems/test/boundary.test.ts": "ad09c9136cd0b4419a640fcfae73a126b48d4d04",
         "starters/web-three-systems/test/bounds.test.ts": "555bbc8bd04a32306b8a36cfc94c38c7b3677ff5",
@@ -804,16 +805,16 @@
       }
     },
     "style": {
-      "version": "1.2.2",
+      "version": "1.3.0",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "style/"
       },
-      "tree": "06ab6562091c72ebc8fecfc1a61416e542e2a998",
+      "tree": "a0fd9ad79d36d8490aae756105f030002f13bcc5",
       "files": {
-        "SKILL.md": "a2e42132f74bea8948360dbe936891b813944b9c",
-        "agents/openai.yaml": "35334752745efb4e88c4c1d5064c90acf3349c55",
-        "dvn.json": "ba926c47b732a790cb93cb7b2bd8b59b7dd4925b"
+        "SKILL.md": "cb9e5fbb9cfdc47c23e8e8305272569e36e1d65c",
+        "agents/openai.yaml": "ca385a6dac7bc30c0f2bc6b47a2986512e88b97f",
+        "dvn.json": "7891b9caa0b8fcb2bf39cce09aaaaae7a4802bc6"
       }
     },
     "subagent-orchestration": {
