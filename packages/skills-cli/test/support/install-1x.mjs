@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 export const fixture = JSON.parse(readFileSync(fileURLToPath(new URL('../fixtures/install-1.7.0.json', import.meta.url)), 'utf8'));
 
 export function makeProject(t) {
-  const project = realpathSync(mkdtempSync(join(tmpdir(), 'uppercut-skills-retired-')));
+  // The installer resolves the project with fs/promises realpath, which expands a short Windows name such as
+  // RUNNER~1. realpathSync does not, so use its native form to get the same path and the same state folder.
+  const project = realpathSync.native(mkdtempSync(join(tmpdir(), 'uppercut-skills-retired-')));
   t.after(() => rmSync(project, { recursive: true, force: true }));
   return project;
 }

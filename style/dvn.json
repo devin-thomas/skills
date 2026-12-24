@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "skillName": "style",
-  "skillBlobSha": "a2e42132f74bea8948360dbe936891b813944b9c",
+  "skillBlobSha": "cb9e5fbb9cfdc47c23e8e8305272569e36e1d65c",
   "auditComplete": true,
   "resources": [
     {
       "key": "typescript",
       "path": "typescript.md",
-      "gitBlobSha": "c9245e44e4cef993bfc00a7550413767ed1b309f",
+      "gitBlobSha": "64a068c77bf9b25ae12813f45030bee1b5a7d1a0",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -15,7 +15,7 @@
     {
       "key": "godot",
       "path": "godot.md",
-      "gitBlobSha": "0fd2d583e2216505ea7a629a595217deaa33df9b",
+      "gitBlobSha": "e4e049f8a7e5a3236d13e4aece93c3ff5378081e",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -23,7 +23,7 @@
     {
       "key": "kotlin",
       "path": "kotlin.md",
-      "gitBlobSha": "5be63e47548bccce64b05d5d74bbabdc3e3c4438",
+      "gitBlobSha": "8c0bd247bce5652aeb6d3d2cb1a1713051e6e232",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -31,7 +31,7 @@
     {
       "key": "react-typescript",
       "path": "react-typescript.md",
-      "gitBlobSha": "edfa8951dd33a8e482b230fc46fac9de438dd512",
+      "gitBlobSha": "a7d95dfce448a4e24813827c45d2cfb8970a7c7d",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style",
@@ -42,7 +42,7 @@
     {
       "key": "python",
       "path": "python.md",
-      "gitBlobSha": "66e08e35f92a4a8080996c9bdfb539dd416b7087",
+      "gitBlobSha": "dba6e3bdfa730fd888aa6cf900f1105b6babc227",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -50,7 +50,7 @@
     {
       "key": "swift-swiftui",
       "path": "swift-swiftui.md",
-      "gitBlobSha": "62de525d2242404a89d1c34d116d9768ce4f3113",
+      "gitBlobSha": "82db09e42f9d2ef8a71faca7ae8db91902d04ef2",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -58,7 +58,7 @@
     {
       "key": "javascript",
       "path": "javascript.md",
-      "gitBlobSha": "828f00299f9d716f6c70be3606e2045e5319c8a9",
+      "gitBlobSha": "72493589d1e7daeb8f06c53e8cb663136c64dbed",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style",
@@ -69,7 +69,7 @@
     {
       "key": "dart-flutter",
       "path": "dart-flutter.md",
-      "gitBlobSha": "87b422d27da1379805cb9f021b03ca098d795ad1",
+      "gitBlobSha": "66627bcba86eae517e4ef9cc15bfc8d4d020c434",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -77,7 +77,7 @@
     {
       "key": "rust",
       "path": "rust.md",
-      "gitBlobSha": "9abe48f815e74801831e248624c1a0e86ad5c330",
+      "gitBlobSha": "47129f04de1bd7999b56f40eaa1802b6131e61fc",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -85,7 +85,7 @@
     {
       "key": "c",
       "path": "c.md",
-      "gitBlobSha": "9b5b03e092c7d131c9e568fff7d44d7f655cbea2",
+      "gitBlobSha": "30882b03c8309f4c5d3332c4c8cd5017dbe00a5a",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style"
@@ -93,7 +93,7 @@
     {
       "key": "cpp",
       "path": "cpp.md",
-      "gitBlobSha": "4c62ab8d7522b52992a64a550721bef395fa9182",
+      "gitBlobSha": "a0df3752afeef24343a8d612bce322a434331dc6",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/style",
