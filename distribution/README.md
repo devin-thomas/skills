@@ -1,6 +1,6 @@
 # Releasing skills
 
-`devin-thomas/skills` is the only place a public skill file is edited. Every other form (the npm installer's bundle, its tarball, the GitHub release files and the distribution artifact that the Starter Pack site and its `starterpack` plugin unpack) is generated from one commit by one command. Nothing here depends on GitHub Actions.
+`devin-thomas/skills` is the only place a public skill file is edited. Every other form (the npm installer's bundle, its tarball, the GitHub release files and the distribution artifact that the Starter Pack site and its `starterpack` plugin unpack) is generated from one commit by one command. Building, testing and the release gate run locally; GitHub Actions only uploads the finished tarball to npm.
 
 ## Release command
 
@@ -21,13 +21,15 @@ The command:
 5. Adds the `<version>` section to [`docs/skills-package/RELEASE.md`](../docs/skills-package/RELEASE.md): skills added, changed (old and new version) and retired, from the lock diff, under a marked place for prose (filled from `--notes`, or written in the pull request).
 6. Makes one commit, `Release <version>`, and runs the [release gate](#release-gate) on it. If the gate fails, the commit is undone and the branch is back where it started.
 
-Push the branch, open a pull request and merge it. Then, on the merge commit of `main`, with npm and `gh` signed in:
+Push the branch, open a pull request and merge it. Then, on the merge commit of `main`, with `gh` signed in:
 
 ```sh
 npm run release -- <version> --publish
 ```
 
-It refuses any commit but the one that brought the `Release <version>` commit onto `main` (a later commit would publish changes the reviewed release did not contain). It reruns the gate on that commit, tags `v<version>`, creates the GitHub release with the npm tarball, the distribution artifact and a `.sha256` file for each, publishes that same tarball to npm (a prerelease goes to the `next` tag), and compares the npm and GitHub copies with what the gate accepted. Running it again after an interruption resumes: an existing tag at HEAD is kept, files already on the GitHub release must equal the ones the gate just accepted (otherwise it stops before npm), and an npm version that is already published is never published again. Add `--dry-run` to do everything except the tag, the GitHub release and npm; the files stay in `--out` (default: a `uppercut-skills-publish-<version>` folder in the system temporary folder).
+It refuses any commit but the one that brought the `Release <version>` commit onto `main` (a later commit would publish changes the reviewed release did not contain). It reruns the gate on that commit, tags `v<version>`, creates the GitHub release with the npm tarball, the distribution artifact and a `.sha256` file for each, waits up to 10 minutes until npm serves the version, and compares the npm and GitHub copies with what the gate accepted. Running it again after an interruption, before npm has the version, resumes: an existing tag at HEAD is kept, files already on the GitHub release must equal the ones the gate just accepted (otherwise it stops), and a GitHub release left as a draft is published. Add `--dry-run` to do everything except the tag, the GitHub release and npm; the files stay in `--out` (default: a `uppercut-skills-publish-<version>` folder in the system temporary folder).
+
+Publishing the GitHub release starts the [Publish to npm](../.github/workflows/publish.yml) workflow, which uploads the attached tarball to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers). It builds nothing, and no npm sign-in or token is needed. If npm does not serve the version in time, the command stops and names the workflow run to read. Fix the cause, rerun that workflow run, and then check npm's copy with the `--compare` command it prints. Prerelease versions are refused.
 
 Then run `npm run sync-skills -- <version>` in `devin-thomas/starter-pack` and `devin-thomas/starter-pack-v2`.
 

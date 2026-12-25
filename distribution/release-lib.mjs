@@ -815,6 +815,19 @@ export function fileExists(root, path) {
   return existsSync(join(root, path));
 }
 
+/** Call `probe` now and then every `everySeconds` until it is true (returns true) or `minutes` have passed (false). */
+export function waitUntil(probe, { minutes, everySeconds, sleep = sleepSeconds }) {
+  for (let waited = 0; ; waited += everySeconds) {
+    if (probe()) return true;
+    if (waited + everySeconds > minutes * 60) return false;
+    sleep(everySeconds);
+  }
+}
+
+function sleepSeconds(seconds) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, seconds * 1000);
+}
+
 /** [node, npm-cli.js]: npm without a shell on every platform. */
 export function npmCommand() {
   // npm on PATH is a symlink to npm-cli.js on macOS/Linux and an npm.cmd shim beside node_modules on Windows.

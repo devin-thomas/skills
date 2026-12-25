@@ -61,7 +61,7 @@ Use the host's supported installation mechanism; for Codex, skill-installer is o
 
 The portable skill content targets **Codex, Claude Code, Grok Build (formerly Cursor), Google Antigravity, and Grok Bot**. Grok Bot can load project skills while working in a repository; its chat-wide private library is a separate account surface. Grok Build's desktop app and `grok` CLI both read `.agents/skills`. See [host compatibility](docs/host-compatibility.md) for researched paths and the native acceptance boundary.
 
-The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@2.3.2 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
+The public npm installer, [`@uppercut-labs/skills`](https://www.npmjs.com/package/@uppercut-labs/skills), uses this repository's catalog ([`manifest/catalog.json`](manifest/catalog.json)), installs required skill dependencies automatically, and bundles every catalog skill. Run `npx @uppercut-labs/skills@2.4.0 list` to browse the collection. Each installer version installs the skills bundled in it, offline; to move to newer skills, run `npx @uppercut-labs/skills@latest update`. See the [CLI guide](packages/skills-cli/README.md) and [release record](docs/skills-package/RELEASE.md).
 
 Agent Prompt's [public guide](https://starter.uppercut-labs.com/skills/agent-prompt) gives the npm installation command.
 
@@ -79,7 +79,7 @@ Upstream engineering skills, including selected Matt Pocock skills, can compleme
 
 Use this table as a routing index, then read the selected entry point and only relevant references. Do not activate every workflow just because this repo is open. [AGENTS.md](AGENTS.md) explains maintenance checks.
 
-Releasing is one command, `npm run release -- <version>`, which writes the lock, `dvn.json` hashes, installer bundle, package-version mentions and release notes; see [distribution/README.md](distribution/README.md#release-command). By hand you edit only skill files, `manifest/catalog.json`, `pointers/`, this routing table, NOTICE lines and the release prose.
+Releasing is one command, `npm run release -- <version>`, which writes the lock, `dvn.json` hashes, installer bundle, package-version mentions and release notes. After the merge, the same command with `--publish` creates the GitHub release, and that release's tarball goes to npm from GitHub. See [distribution/README.md](distribution/README.md#release-command). By hand you edit only skill files, `manifest/catalog.json`, `pointers/`, this routing table, NOTICE lines and the release prose.
 
 ```sh
 python3 -m pip install --user -r requirements-dev.txt   # PyYAML, once

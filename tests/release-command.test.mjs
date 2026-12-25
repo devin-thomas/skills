@@ -14,7 +14,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   buildLock, checkReleaseRules, collectSkills, compareVersions, extractReleaseNotes, gitBlobId, insertReleaseNotes, LOCK_PATH, lastReleaseTag, NOTES_INTRO_END,
-  previousRelease, readSources, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, verifyDeclarations, versionMentions, writeVersionMentions,
+  previousRelease, readSources, readTarGzip, regenerateDeclaration, releaseNotesSection, tarGzip, verifyDeclarations, versionMentions, waitUntil, writeVersionMentions,
 } from '../distribution/release-lib.mjs';
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -28,6 +28,18 @@ test('semantic versions compare by precedence, prereleases below their release',
   assert.ok(compareVersions('2.0.0-rc.2', '2.0.0-rc.10') < 0);
   assert.ok(compareVersions('1.10.0', '1.9.9') > 0);
   assert.equal(compareVersions('1.2.3', '1.2.3'), 0);
+});
+
+test('waiting ends as soon as the probe succeeds, and gives up at the time limit', () => {
+  const slept = [];
+  const sleep = (seconds) => slept.push(seconds);
+  let probes = 0;
+  assert.equal(waitUntil(() => { probes += 1; return probes === 3; }, { minutes: 10, everySeconds: 15, sleep }), true);
+  assert.deepEqual(slept, [15, 15]);
+
+  slept.length = 0;
+  assert.equal(waitUntil(() => false, { minutes: 10, everySeconds: 15, sleep }), false);
+  assert.equal(slept.reduce((total, seconds) => total + seconds, 0), 600);
 });
 
 test('release rules refuse each case the specification names, and only those', () => {
@@ -279,6 +291,15 @@ function skillAtReleasedVersion() {
   assert.ok(entry, 'no skill is still at its last released version');
   return entry.id;
 }
+
+test('the command refuses a prerelease version, when preparing and when publishing', (t) => {
+  const fixture = cloneFixture(t);
+  const before = fixture.head();
+  assertRefused(fixture, fixture.release('9.0.0-rc.1'), /9\.0\.0-rc\.1 is a prerelease/);
+  assertRefused(fixture, fixture.release('9.0.0-rc.1', '--publish', '--dry-run'), /9\.0\.0-rc\.1 is a prerelease/);
+  assert.equal(fixture.head(), before);
+  assert.equal(fixture.status(), '');
+});
 
 test('the command refuses a changed skill folder without a higher version, and a lowered version', (t) => {
   const fixture = cloneFixture(t);
