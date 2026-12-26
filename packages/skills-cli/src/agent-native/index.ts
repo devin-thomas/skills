@@ -9,7 +9,7 @@ import {
   type ExecutionCaller,
   type RuntimeTarget,
   executeCapability,
-} from '@uppercut-labs/agent-native';
+} from '#agent-native';
 
 export type SkillsCapabilityName =
   | 'catalog.list'

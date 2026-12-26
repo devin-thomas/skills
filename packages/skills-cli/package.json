@@ -30,6 +30,16 @@
   "bin": {
     "uppercut-skills": "./bin/uppercut-skills.js"
   },
+  "imports": {
+    "#agent-native": {
+      "types": "./vendor/agent-native/index.d.ts",
+      "import": "./vendor/agent-native/index.js"
+    },
+    "#agent-native/mcp": {
+      "types": "./vendor/agent-native/mcp.d.ts",
+      "import": "./vendor/agent-native/mcp.js"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -49,7 +59,8 @@
     "bin",
     "README.md",
     "LICENSE",
-    "NOTICE.md"
+    "NOTICE.md",
+    "vendor"
   ],
   "scripts": {
     "prepack": "npm run build",
@@ -66,9 +77,6 @@
     "@modelcontextprotocol/server": {
       "optional": true
     }
-  },
-  "dependencies": {
-    "@uppercut-labs/agent-native": "1.1.0"
   },
   "devDependencies": {
     "@modelcontextprotocol/server": "2.3.0",
