@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.4.1
+
+<!-- prose for 2.4.1: what this release means for users -->
+The installer has no runtime dependencies any more: the parts of Agent Native it uses ship inside it, at version 1.5.0. No skill changes in this version.
+<!-- end of prose for 2.4.1 -->
+
+Generated from `manifest/catalog.lock.json` against v2.4.0:
+
+- Skills added: none
+- Skills changed: none
+- Skills retired: none
+- Unchanged: 35 skills keep their version
+
 ## 2.4.0
 
 <!-- prose for 2.4.0: what this release means for users -->
