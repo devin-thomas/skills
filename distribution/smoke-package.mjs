@@ -31,7 +31,7 @@ try {
     const packed = JSON.parse(npm(['pack', '--json', '--pack-destination', scratch], packageRoot));
     artifact = Array.isArray(packed) ? packed[0] : packed['@uppercut-labs/skills'];
     assert.ok(artifact && Array.isArray(artifact.files), 'npm pack did not return the expected package metadata');
-    assert.ok(artifact.files.every(({ path }) => ['LICENSE', 'NOTICE.md', 'README.md', 'package.json'].includes(path) || path.startsWith('bin/') || path.startsWith('dist/')));
+    assert.ok(artifact.files.every(({ path }) => ['LICENSE', 'NOTICE.md', 'README.md', 'package.json'].includes(path) || path.startsWith('bin/') || path.startsWith('dist/') || path.startsWith('vendor/agent-native/')));
     tarball = join(scratch, artifact.filename);
   }
   npm(['install', '--prefix', consumer, '--no-audit', '--no-fund', tarball], packageRoot);
