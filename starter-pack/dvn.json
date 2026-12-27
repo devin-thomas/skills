@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "skillName": "starter-pack",
-  "skillBlobSha": "e76b8ac0cedfa26c05c26a42cfb74cdd14e1558b",
+  "skillBlobSha": "7f74d387624dad736e2df9b1fea91e958ec0c2e5",
   "auditComplete": true,
   "resources": [
     {
@@ -87,7 +87,7 @@
     {
       "key": "phase-3",
       "path": "3.md",
-      "gitBlobSha": "cb79da380b985f6c4c852c2633c34ddb6a3b37e3",
+      "gitBlobSha": "c2d264cf832fd547ab4d75822734fc5e430665f9",
       "required": "stage",
       "repository": "devin-thomas/starter-pack",
       "root": "content/phases"
