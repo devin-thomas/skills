@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.4.1",
+  "packageVersion": "2.4.2",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",
@@ -793,15 +793,15 @@
       }
     },
     "starter-pack": {
-      "version": "1.2.2",
+      "version": "1.2.3",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "starter-pack/"
       },
-      "tree": "58bae16e0abc6f6f7d5124c12b213aa88994ba94",
+      "tree": "551d5feb4aec047b71ed45ef9b180901d5b1c992",
       "files": {
-        "SKILL.md": "e76b8ac0cedfa26c05c26a42cfb74cdd14e1558b",
-        "dvn.json": "40861ea3b1cac4e226ae8cf64283c57839af49a1"
+        "SKILL.md": "7f74d387624dad736e2df9b1fea91e958ec0c2e5",
+        "dvn.json": "44325cf1102a8541f2f54db4f28ed867540d0425"
       }
     },
     "style": {

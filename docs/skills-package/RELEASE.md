@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.4.2
+
+<!-- prose for 2.4.2: what this release means for users -->
+Starter Pack 1.2.3 points Level 4 of the course at Agent Native 1.5.0.
+<!-- end of prose for 2.4.2 -->
+
+Generated from `manifest/catalog.lock.json` against v2.4.1:
+
+- Skills added: none
+- Skills changed: `starter-pack` 1.2.2 to 1.2.3
+- Skills retired: none
+- Unchanged: 34 skills keep their version
+
 ## 2.4.1
 
 <!-- prose for 2.4.1: what this release means for users -->

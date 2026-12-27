@@ -2,8 +2,8 @@
 
 ## What is already real
 
-`@uppercut-labs/agent-native@1.1.0` is published and provides `createMcpHandler` for Streamable HTTP. npm no longer serves 0.1.0. The published 1.0.3 already depended on 1.1.0, but the repository source still pinned 0.1.0 until 1.0.4.
-Use that exact published dependency; no Agent Native release is needed for this package's MCP mount. [R8]
+`@uppercut-labs/agent-native` provides `createMcpHandler` for Streamable HTTP. Since 2.4.1 the files this package uses ship inside it, in `packages/skills-cli/vendor/agent-native/`, from version 1.5.0.
+No Agent Native release is needed for this package's MCP mount. [R8]
 
 Current docs provide `defineCapability`, `bindCapability`, `executeCapability`, and `runCapabilityCli`.
 They require explicit runtime bindings and per-call authorization. The generated CLI requires `--mode` and uses a
