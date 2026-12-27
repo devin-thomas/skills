@@ -241,7 +241,7 @@ function runGate({ out, sourceRepos }) {
       const artifact = packedEntry(packed);
       tarball = join(outDir, artifact.filename);
       const bytes = readFileSync(tarball);
-      const unexpected = artifact.files.map(({ path }) => path).filter((path) => !PACKAGE_FILES.has(path) && !path.startsWith('bin/') && !path.startsWith('dist/'));
+      const unexpected = artifact.files.map(({ path }) => path).filter((path) => !PACKAGE_FILES.has(path) && !path.startsWith('bin/') && !path.startsWith('dist/') && !path.startsWith('vendor/agent-native/'));
       if (unexpected.length) throw new Error(`Unexpected packed files: ${unexpected.join(', ')}`);
       if (artifact.name !== PACKAGE_NAME || artifact.version !== version) throw new Error(`Packed ${artifact.name}@${artifact.version}`);
       record.artifact = {

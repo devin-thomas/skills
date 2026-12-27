@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage } from 'node:http';
 import { once } from 'node:events';
-import { createMcpHandler } from '@uppercut-labs/agent-native/mcp';
+import { createMcpHandler } from '#agent-native/mcp';
 import { catalogBundle } from '../generated/bundle.js';
 import type { CatalogBundle } from '../catalog/types.js';
 import { readBundledCatalog, resolveSkill } from '../catalog/index.js';
