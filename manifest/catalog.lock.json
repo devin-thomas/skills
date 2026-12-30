@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "description": "Written by `npm run release`; do not edit. The package version and, per catalog skill, its version, source, folder tree id and file blob ids.",
   "package": "@uppercut-labs/skills",
-  "packageVersion": "2.4.2",
+  "packageVersion": "2.4.3",
   "skills": {
     "agent-cli": {
       "version": "1.2.0",
@@ -837,21 +837,21 @@
       }
     },
     "surface-sweep": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "source": {
         "repository": "devin-thomas/skills",
         "path": "surface-sweep/"
       },
-      "tree": "e0d580bf32768b8d93c35a8301e93742bfda309e",
+      "tree": "53ac9c2b3008799d15025fbb2695afc6eeabc0de",
       "files": {
         "README.md": "855381a5d63e57928bd8ee7b38dbef65531a74d9",
-        "SKILL.md": "70c456aa0a587d713a473ae768944fe86fe185fc",
+        "SKILL.md": "e6867d65a67538ad3dd6401af29c399e41e2b8b1",
         "agents/openai.yaml": "7f41cb9ee33e91e41bd40c933c32b28046e239f7",
-        "dvn.json": "14acbdff0df37cd38513bfc85f274ec6d5bcd583",
-        "references/blocked-resources.md": "121845a7d88d8567f5b62438f44543b3786cffd7",
-        "references/browser-checks.md": "fca3be74c5ecd7d9cbf819c46602256d82e3cf27",
-        "references/coverage-and-evidence.md": "c2250762fe2348a7e6fbddcc8926d746a059577b",
-        "scripts/blocked-resources.mjs": "bdf30ee0fecc521534ea66f15a9791737cbc6f4f",
+        "dvn.json": "c1a600fa6fb0e412026abba47841e5ad256c5495",
+        "references/blocked-resources.md": "919d5dab32d7c8c644451d600d8c010f6a91013f",
+        "references/browser-checks.md": "f4f9cfee3e8fdb12bbfc1895e5a9f79201c05997",
+        "references/coverage-and-evidence.md": "77ae4f6aa007e9b144c6d9936e178e097f07b85a",
+        "scripts/blocked-resources.mjs": "8c24ae6ef752e04e23480e38f6d9fbe2da4b43a3",
         "scripts/browser-probes.mjs": "a3cb9eccd53bd8dc65d4e609265508d03e6d2766"
       }
     },
