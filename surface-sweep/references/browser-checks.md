@@ -60,6 +60,31 @@ When extension loading and permitted API injection are both unavailable, record 
 
 `await page.evaluate(waitForAssets, { timeoutMs: 10000 })` waits for document fonts and the images currently present. Its default scope is the document. It rejects broken or undecodable images and times out rather than waiting forever. For a focused crop, pass a selector as `scope`; hidden/offscreen images in that scope are included. Prepare lazy content first. Check CSS backgrounds, SVG external references, canvas/WebGL rendering, and dynamic image insertion with app-specific readiness assertions; the helper cannot prove those ready.
 
+## Capture format
+
+Save review captures as JPEG at quality 90. Chromium spends most of a PNG capture on encoding, so JPEG takes about a third of the time, and clipping, overlap, hairline borders and faint text stay visible.
+
+Save these as PNG, because JPEG changes pixel values and blurs small colored text:
+
+- pixel comparisons and regression baselines
+- crops that judge exact color, or small colored text on a colored ground
+- captures that may become showcase assets
+
+JPEG cannot hold an image over 65,535 pixels on a side, which a long full-page capture at device scale 2 can reach. Fall back to PNG when the JPEG capture fails. This works in Playwright and Puppeteer:
+
+```js
+/** Saves name.jpg, or name.png when JPEG cannot hold the page. Returns the path to record in the manifest. */
+async function saveCapture(page, name, options = {}) {
+  try {
+    await page.screenshot({ ...options, path: `${name}.jpg`, type: 'jpeg', quality: 90 });
+    return `${name}.jpg`;
+  } catch {
+    await page.screenshot({ ...options, path: `${name}.png`, type: 'png' });
+    return `${name}.png`;
+  }
+}
+```
+
 ## Geometry and reachability
 
 Document overflow and internal overflow are different. A child can exceed its button while `document.scrollWidth === clientWidth`. A parent with `overflow:hidden` can also conceal a real defect.

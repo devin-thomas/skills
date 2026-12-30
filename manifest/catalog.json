@@ -145,7 +145,7 @@
       "summary": "Broad visual QA and correction for existing web apps using automated browser probes and manual inspection.",
       "category": "build",
       "order": 4,
-      "version": "1.3.0",
+      "version": "1.4.0",
       "relatedSkills": [
         "surface-sweep-showcase"
       ],

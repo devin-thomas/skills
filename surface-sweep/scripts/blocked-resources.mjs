@@ -185,6 +185,11 @@ async function loadPlaywright() {
   throw new Error('Playwright is not installed in this project (npm i -D playwright, then npx playwright install chromium)');
 }
 
+/** Screenshot options for a path: JPEG at quality 90 for .jpg, lossless PNG for .png. */
+export const shotOptions = (shotPath) => (/\.jpe?g$/i.test(shotPath)
+  ? { path: shotPath, type: 'jpeg', quality: 90 }
+  : { path: shotPath, type: 'png' });
+
 /** Visit a URL on a page and collect the snapshot, errors and blocked requests. */
 export async function visit(page, url, { settleMs = 4000, headline, primary, shotPath } = {}) {
   const errors = [];
@@ -200,7 +205,7 @@ export async function visit(page, url, { settleMs = 4000, headline, primary, sho
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(settleMs);
   const snapshot = await page.evaluate(snapshotSurface, { headline, primary });
-  if (shotPath) await page.screenshot({ path: shotPath, fullPage: false });
+  if (shotPath) await page.screenshot({ ...shotOptions(shotPath), fullPage: false });
   // Unhandled rejections reach the console as "Uncaught (in promise)" in Chromium.
   for (const c of consoleErrors) if (/^Uncaught/.test(c) && !errors.some((e) => e.includes(c.replace(/^Uncaught (\(in promise\) )?/, '')))) errors.push(c);
   return { status: response?.status() ?? null, atLoad, snapshot, errors, consoleErrors, blockedByClient };
@@ -302,20 +307,20 @@ async function main() {
       const base = path.join(o.out, `${slug(url)}-${vpName}`);
       mkdirSync(base, { recursive: true });
       const normalCtx = await browser.newContext(profile);
-      const normal = await visit(await normalCtx.newPage(), url, { settleMs: o.settle, headline: o.headline, primary: o.primary, shotPath: path.join(base, 'normal.png') });
+      const normal = await visit(await normalCtx.newPage(), url, { settleMs: o.settle, headline: o.headline, primary: o.primary, shotPath: path.join(base, 'normal.jpg') });
       await normalCtx.close();
       for (const mode of activeModes) {
         let page; let ctx = null; let routed = [];
         if (mode === 'extension') page = await ubol.context.newPage();
         else { ctx = await browser.newContext(profile); page = await ctx.newPage(); routed = await routeLikeBlockers(page); }
-        const blocked = await visit(page, url, { settleMs: o.settle, headline: o.headline, primary: o.primary, shotPath: path.join(base, `blocked-${mode}.png`) });
+        const blocked = await visit(page, url, { settleMs: o.settle, headline: o.headline, primary: o.primary, shotPath: path.join(base, `blocked-${mode}.jpg`) });
         blocked.headlineStillVisible = normal.snapshot.headline ? await page.evaluate(hasVisibleText, normal.snapshot.headline) : true;
         blocked.primaryStillVisible = normal.snapshot.primaryAction?.text ? await page.evaluate(hasVisibleText, normal.snapshot.primaryAction.text) : true;
         blocked.blockedRequests = mode === 'extension' ? blocked.blockedByClient.map((u) => ({ url: u, rule: 'ubol' })) : routed;
         if (mode === 'extension') await page.close(); else await ctx.close();
         const verdict = compareBlockedRun(normal, blocked);
         run.cases.push({ id: `${slug(url)}-${vpName}-blocked-${mode}`, url, viewport: vpName, mode, verdict, normal, blocked,
-          screenshots: { normal: path.join(base, 'normal.png'), blocked: path.join(base, `blocked-${mode}.png`) } });
+          screenshots: { normal: path.join(base, 'normal.jpg'), blocked: path.join(base, `blocked-${mode}.jpg`) } });
         if (!run.modes.includes(mode)) run.modes.push(mode);
         console.log([verdict.severity || 'pass', mode.padEnd(9), vpName.padEnd(7), `text ${normal.snapshot.textLength} -> ${blocked.snapshot.textLength}`,
           `blocked ${blocked.blockedRequests.length}`, url, verdict.reasons.join('; ')].join('  '));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blockedRule, compareBlockedRun } from '../surface-sweep/scripts/blocked-resources.mjs';
+import { blockedRule, compareBlockedRun, shotOptions } from '../surface-sweep/scripts/blocked-resources.mjs';
 
 const mustBlock = {
   'first-party analytics chunk': 'https://example-realty.org/assets/analytics-events-B7f3kQ2x.js',
@@ -66,4 +66,9 @@ test('an unchanged page passes', () => {
   const v = compareBlockedRun(run({}), run({ textLength: 8990 }));
   assert.equal(v.status, 'passed');
   assert.equal(v.severity, null);
+});
+
+test('review captures are JPEG and a .png path stays lossless', () => {
+  assert.deepEqual(shotOptions('run/normal.jpg'), { path: 'run/normal.jpg', type: 'jpeg', quality: 90 });
+  assert.deepEqual(shotOptions('run/baseline.png'), { path: 'run/baseline.png', type: 'png' });
 });

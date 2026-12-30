@@ -22,7 +22,7 @@ node blocked-resources.mjs https://example.com/ https://example.com/contact \
   --mode auto --extension /path/to/uBOLite.chromium --out blocked-run
 ```
 
-It writes `normal.png` and `blocked-<mode>.png` per surface and viewport, a `blocked-resources.json` report, and exits 1 when any surface breaks at P0. `--headline` and `--primary` take CSS selectors when the page's first `h1` or its first call-to-action link is not the right one.
+It writes `normal.jpg` and `blocked-<mode>.jpg` per surface and viewport, a `blocked-resources.json` report, and exits 1 when any surface breaks at P0. `--headline` and `--primary` take CSS selectors when the page's first `h1` or its first call-to-action link is not the right one.
 
 ## What to measure
 

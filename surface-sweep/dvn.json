@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "skillName": "surface-sweep",
-  "skillBlobSha": "70c456aa0a587d713a473ae768944fe86fe185fc",
+  "skillBlobSha": "e6867d65a67538ad3dd6401af29c399e41e2b8b1",
   "auditComplete": true,
   "resources": [
     {
       "key": "coverage-and-evidence",
       "path": "references/coverage-and-evidence.md",
-      "gitBlobSha": "c2250762fe2348a7e6fbddcc8926d746a059577b",
+      "gitBlobSha": "77ae4f6aa007e9b144c6d9936e178e097f07b85a",
       "required": "mandatory"
     },
     {
       "key": "browser-checks",
       "path": "references/browser-checks.md",
-      "gitBlobSha": "fca3be74c5ecd7d9cbf819c46602256d82e3cf27",
+      "gitBlobSha": "f4f9cfee3e8fdb12bbfc1895e5a9f79201c05997",
       "required": "mandatory"
     },
     {
       "key": "blocked-resources",
       "path": "references/blocked-resources.md",
-      "gitBlobSha": "121845a7d88d8567f5b62438f44543b3786cffd7",
+      "gitBlobSha": "919d5dab32d7c8c644451d600d8c010f6a91013f",
       "required": "mandatory"
     },
     {
@@ -34,7 +34,7 @@
     {
       "key": "blocked-resources-script",
       "path": "scripts/blocked-resources.mjs",
-      "gitBlobSha": "bdf30ee0fecc521534ea66f15a9791737cbc6f4f",
+      "gitBlobSha": "8c24ae6ef752e04e23480e38f6d9fbe2da4b43a3",
       "required": "optional",
       "requires": [
         "blocked-resources"
