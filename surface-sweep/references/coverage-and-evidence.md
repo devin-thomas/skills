@@ -54,7 +54,7 @@ For each case record:
   "readiness": "passed",
   "assertions": { "errorVisible": "passed", "actionsReachable": "failed" },
   "visualReview": "reviewed",
-  "captures": [{ "kind": "viewport", "path": "before/editor-validation-phone.png", "rasterWidth": 780, "rasterHeight": 1688 }],
+  "captures": [{ "kind": "viewport", "path": "before/editor-validation-phone.jpg", "rasterWidth": 780, "rasterHeight": 1688 }],
   "findings": ["UI-003"]
 }
 ```

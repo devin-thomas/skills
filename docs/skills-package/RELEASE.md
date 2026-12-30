@@ -4,6 +4,19 @@ Each release below is accepted by the local [release gate](../../distribution/RE
 
 <!-- releases start below; `npm run release` adds each section here -->
 
+## 2.4.3
+
+<!-- prose for 2.4.3: what this release means for users -->
+Surface Sweep 1.4.0 saves review screenshots as JPEG at quality 90, which took about a third of the time of PNG on a real homepage. Pixel comparisons, exact-color crops and captures meant for a showcase stay PNG. A capture taller than JPEG allows, 65,535 pixels, falls back to PNG.
+<!-- end of prose for 2.4.3 -->
+
+Generated from `manifest/catalog.lock.json` against v2.4.2:
+
+- Skills added: none
+- Skills changed: `surface-sweep` 1.3.0 to 1.4.0
+- Skills retired: none
+- Unchanged: 34 skills keep their version
+
 ## 2.4.2
 
 <!-- prose for 2.4.2: what this release means for users -->
